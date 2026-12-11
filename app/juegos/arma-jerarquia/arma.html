@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arma la jerarquía — Entrena el ojo</title>
+  <link rel="stylesheet" href="../../../assets/fuentes/fuentes.css">
+  <link rel="stylesheet" href="../../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../../assets/css/base.css">
+  <link rel="stylesheet" href="../../../assets/css/componentes.css">
+  <link rel="stylesheet" href="arma.css">
+</head>
+<body>
+  <header class="barra-app">
+    <a class="barra-app__inicio" href="../../index.html"><span data-icono="house"></span>Inicio</a>
+    <h1 class="barra-app__titulo">Arma la jerarquía</h1>
+    <div class="barra-app__acciones">
+      <button class="boton boton--terciario" id="btn-reiniciar"><span data-icono="rotate-ccw"></span>Empezar de nuevo</button>
+      <button class="boton boton--primario" id="btn-mostrar"><span data-icono="eye"></span>Mostrar la tarjeta</button>
+    </div>
+  </header>
+
+  <main class="aj" id="aj">
+    <!-- Bandeja: las piezas de la tarjeta de producto, en varios tamaños y pesos -->
+    <section class="aj-bandeja" aria-labelledby="t-piezas">
+      <div class="aj-bandeja__cabeza">
+        <h2 id="t-piezas">Piezas</h2>
+        <p>Arrastra a la tarjeta las que quieras usar. <strong>Una sola acción principal.</strong> No tienes que usarlas todas. Para quitar una, arrástrala de vuelta aquí.</p>
+      </div>
+      <div class="aj-piezas" id="piezas"></div>
+    </section>
+
+    <!-- La tarjeta que arma el equipo -->
+    <section class="aj-mesa" aria-label="Tu tarjeta">
+      <div class="aj-tarjeta" id="tarjeta" aria-label="Tarjeta de producto"></div>
+      <p class="aj-ayuda" id="ayuda">Las piezas se acomodan solas a una rejilla de 8 px.</p>
+    </section>
+  </main>
+
+  <script src="../../../assets/iconos/iconos.js"></script>
+  <script src="../../../assets/js/utilidades.js"></script>
+  <script src="arma.js"></script>
+</body>
+</html>

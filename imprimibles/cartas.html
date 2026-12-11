@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cartas de leyes y tarjetas de usuario — Entrena el ojo</title>
+  <link rel="stylesheet" href="../assets/fuentes/fuentes.css">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/componentes.css">
+  <link rel="stylesheet" href="imprimible.css">
+  <style>
+    /* 9 cartas por hoja (3 × 3), cada una de 2.5 × 3.33 in. Se recortan por la línea punteada. */
+    .hoja--cartas { padding: 0.5in; }
+    .cartas { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); height: 100%; }
+    .carta { display: flex; flex-direction: column; gap: 8px; padding: 0.2in; border: 1px dashed var(--neutro-500); overflow: hidden; }
+    .carta__tipo { display: flex; justify-content: space-between; align-items: center; font-size: 8pt; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+    .carta__icono { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 8px; }
+    .carta__icono .icono { width: 20px; height: 20px; }
+    .carta__nombre { font-family: var(--fuente-titulos); font-size: 17pt; font-weight: 600; line-height: 1.05; }
+    .carta__frase { font-size: 11.5pt; font-weight: 700; line-height: 1.3; }
+    .carta__mas { font-size: 10pt; line-height: 1.35; color: var(--neutro-700); }
+    .carta__pie { margin-top: auto; padding-top: 6px; border-top: 1px solid var(--neutro-300); font-size: 9.5pt; line-height: 1.3; }
+    .carta__pie b { display: block; font-size: 7.5pt; letter-spacing: 0.08em; text-transform: uppercase; color: var(--neutro-700); }
+
+    /* Leyes: violeta */
+    .carta--ley .carta__tipo { color: var(--color-primario); }
+    .carta--ley .carta__icono { background: var(--color-primario); color: #FFFFFF; }
+    .carta--ley { border-top: 8px solid var(--color-primario); border-top-style: solid; }
+    /* Usuarios: lima con tinta */
+    .carta--usuario .carta__tipo { color: var(--neutro-900); }
+    .carta--usuario .carta__icono { background: var(--color-acento); color: var(--neutro-900); }
+    .carta--usuario { border-top: 8px solid var(--color-acento); border-top-style: solid; }
+    /* Barra en pantalla: dos botones */
+    .barra-impresion .boton--acento { margin-left: auto; }
+    .barra-impresion .boton-claro { margin-left: 0; color: var(--neutro-0); }
+
+    /* Diálogo de la tarjeta al azar (solo en pantalla) */
+    .azar { width: min(560px, 92vw); padding: var(--espacio-3); border: 0; border-radius: var(--radio-3); box-shadow: var(--sombra-2); }
+    .azar::backdrop { background: rgba(22, 19, 43, 0.7); }
+    .azar__carta .carta { border-left: 0; border-right: 0; border-bottom: 0; padding: var(--espacio-3); gap: var(--espacio-2); }
+    .azar__carta .carta__nombre { font-size: var(--texto-6); }
+    .azar__carta .carta__mas { font-size: var(--texto-2); }
+    .azar__carta .carta__pie { font-size: var(--texto-2); margin: var(--espacio-2) calc(var(--espacio-3) * -1) calc(var(--espacio-3) * -1); padding: var(--espacio-2) var(--espacio-3) var(--espacio-3); }
+    .azar__carta .carta__pie b { font-size: var(--texto-base); }
+    .azar__acciones { display: flex; justify-content: flex-end; gap: var(--espacio-1); margin-top: var(--espacio-3); }
+    @media print { .azar { display: none; } }
+
+    .carta--usuario .carta__pie { background: var(--neutro-100); margin: auto -0.2in -0.2in; padding: 8px 0.2in 0.2in; border-top: 0; }
+  </style>
+</head>
+<body>
+  <header class="barra-impresion">
+    <div>
+      <h1>Cartas de leyes y tarjetas de usuario</h1>
+      <p>Consúltenlas aquí en pantalla. Si prefieres papel: hoja 1 (leyes), una por equipo; hoja 2 (usuarios), una.</p>
+    </div>
+    <button class="boton boton--acento" id="btn-azar"><span data-icono="shuffle"></span>Sacar tarjeta de usuario</button>
+    <button class="boton boton--terciario boton-claro" onclick="window.print()"><span data-icono="printer"></span>Imprimir</button>
+  </header>
+  <div id="hojas"></div>
+
+  <!-- Tarjeta de usuario al azar, en grande, para "Usa mi app como…" -->
+  <dialog class="azar" id="azar" aria-labelledby="azar-titulo">
+    <div class="azar__carta" id="azar-carta"></div>
+    <div class="azar__acciones">
+      <button class="boton boton--secundario" id="btn-otra"><span data-icono="shuffle"></span>Sacar otra</button>
+      <button class="boton boton--primario" id="btn-cerrar">Listo</button>
+    </div>
+  </dialog>
+
+  <script src="../assets/iconos/iconos.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      // Leyes del juicio a la pantalla (las mismas que usan los cargos de pantallas acusadas)
+      var LEYES = [
+        { icono: 'layout-grid', nombre: 'Ley de Jakob', frase: 'La gente espera que tu app funcione como las que ya usa.', mas: 'Pasan casi todo su tiempo en otras apps.', evidencia: 'Menú, carrito o botón de atrás donde nadie los busca.' },
+        { icono: 'list-ordered', nombre: 'Ley de Hick', frase: 'Más opciones, más tiempo para decidir.', mas: 'Menús de 5 o 6 opciones; lo demás, agrupado.', evidencia: 'Muchos botones iguales sin una acción principal.' },
+        { icono: 'mouse-pointer-click', nombre: 'Ley de Fitts', frase: 'Lo grande y cercano se toca más rápido.', mas: 'Mínimo 44 a 48 px y en la zona del pulgar.', evidencia: 'Botón importante diminuto o en una esquina lejana.' },
+        { icono: 'star', nombre: 'Estética-usabilidad', frase: 'Lo que se ve cuidado parece más fácil de usar.', mas: 'Y se le perdonan más fallas.', evidencia: 'Desorden, colores al azar, nada alineado.' },
+        { icono: 'eye', nombre: 'Visibilidad del estado', frase: 'La app siempre dice qué está pasando.', mas: 'Cargando, guardado, enviado, en qué paso voy.', evidencia: 'Toco y no pasa nada visible.' },
+        { icono: 'copy', nombre: 'Consistencia', frase: 'Lo igual se ve y funciona igual.', mas: 'Mismo color, mismo lugar, mismas palabras.', evidencia: 'Dos botones para lo mismo, con estilos distintos.' },
+        { icono: 'triangle-alert', nombre: 'Prevención de errores', frase: 'Mejor evitar el error que explicarlo.', mas: 'Confirmar lo grave, limitar lo que se puede escribir.', evidencia: 'Borrar o pagar con un solo toque y sin aviso.' },
+        { icono: 'lightbulb', nombre: 'Reconocer antes que recordar', frase: 'Muéstrame las opciones; no me hagas memorizar.', mas: 'Etiquetas visibles, listas, sugerencias.', evidencia: 'Campos sin etiqueta o códigos que hay que saberse.' },
+        { icono: 'undo-2', nombre: 'Recuperarse de errores', frase: 'El error dice qué pasó y cómo arreglarlo.', mas: 'En palabras humanas y sin culpar a nadie.', evidencia: '"Error 0x3F", "Datos inválidos" o deshacer imposible.' }
+      ];
+      // Tarjetas de "Usa mi app como…": personas inventadas y cómo actuar
+      var USUARIOS = [
+        { icono: 'search', nombre: 'Don Efraín, tendero', quien: '58 años. Tiene la letra del celular en grande y no le gusta "cacharrear".', como: 'Pon el zoom del navegador en 200 % y lee todo en voz alta antes de tocar.' },
+        { icono: 'clock', nombre: 'Valentina, estudiante', quien: 'Le quedan pocos datos y la señal va y viene.', como: 'En DevTools, red en "3G lento". Si algo tarda más de 3 segundos, di qué piensas.' },
+        { icono: 'hand', nombre: 'Lorena, mamá', quien: 'Tiene un bebé dormido en un brazo. Solo le queda una mano libre.', como: 'Usa la app con una sola mano y solo con el pulgar. Nada de mouse con la otra.' },
+        { icono: 'map-pin', nombre: 'Mateo, turista', quien: 'Es de Pereira y es la primera vez que viene a Fusa. No conoce barrios ni nombres.', como: 'No preguntes nada al equipo. Si la app da por hecho algo que no sabes, dilo.' },
+        { icono: 'contrast', nombre: 'Andrés, daltónico', quien: 'No distingue bien el rojo del verde.', como: 'En DevTools, emula deuteranopia. Busca mensajes que dependan solo del color.' },
+        { icono: 'keyboard', nombre: 'Sofía, solo teclado', quien: 'Se lesionó la muñeca y hoy no puede usar el mouse.', como: 'Recorre todo con Tab, Enter y las flechas. ¿Ves siempre dónde estás?' },
+        { icono: 'phone', nombre: 'Jairo, domiciliario', quien: 'Va de afán, parado en la moto, con el sol de frente.', como: 'Sube el brillo al mínimo y haz la tarea principal en menos de 1 minuto.' },
+        { icono: 'user', nombre: 'Doña Rosalba, abuela', quien: '72 años. Su nieta le instaló la app y le dijo "ahí es fácil".', como: 'Duda de cada botón. No toques nada que no diga claramente qué hace.' },
+        { icono: 'eye-off', nombre: 'Camilo, sin lentes', quien: 'Dejó las gafas en la casa. Ve borroso lo pequeño.', como: 'Aléjate a 1 metro de la pantalla y entrecierra los ojos. ¿Qué alcanzas a leer?' }
+      ];
+
+      function carta(tipo, icono, etiqueta, cuerpo, pie) {
+        return '<div class="carta carta--' + tipo + '"><div class="carta__tipo"><span>' + etiqueta + '</span><span class="carta__icono"><span data-icono="' + icono + '"></span></span></div>' + cuerpo + '<div class="carta__pie">' + pie + '</div></div>';
+      }
+      function hoja(titulo, cartas) {
+        return '<section class="hoja hoja--cartas" aria-label="' + titulo + '"><div class="cartas">' + cartas.join('') + '</div></section>';
+      }
+
+      document.getElementById('hojas').innerHTML =
+        hoja('Cartas de leyes', LEYES.map(function (l) {
+          return carta('ley', l.icono, 'Ley de UX',
+            '<p class="carta__nombre">' + l.nombre + '</p><p class="carta__frase">' + l.frase + '</p><p class="carta__mas">' + l.mas + '</p>',
+            '<b>Evidencia típica</b>' + l.evidencia);
+        })) +
+        hoja('Tarjetas de usuario', USUARIOS.map(function (u) {
+          return carta('usuario', u.icono, 'Usa mi app como…',
+            '<p class="carta__nombre">' + u.nombre + '</p><p class="carta__mas">' + u.quien + '</p>',
+            '<b>Cómo usar la app</b>' + u.como);
+        }));
+      Iconos.pintar(document.getElementById('hojas'));
+
+      // Sacar una tarjeta al azar sin repetir hasta que salgan todas
+      var mazo = [];
+      function sacar() {
+        if (!mazo.length) mazo = USUARIOS.map(function (u, i) { return i; }).sort(function () { return Math.random() - 0.5; });
+        var u = USUARIOS[mazo.pop()];
+        var caja = document.getElementById('azar-carta');
+        caja.innerHTML = carta('usuario', u.icono, 'Usa mi app como…',
+          '<p class="carta__nombre" id="azar-titulo">' + u.nombre + '</p><p class="carta__mas">' + u.quien + '</p>',
+          '<b>Cómo usar la app</b>' + u.como);
+        Iconos.pintar(caja);
+      }
+      var dialogo = document.getElementById('azar');
+      document.getElementById('btn-azar').addEventListener('click', function () { sacar(); dialogo.showModal(); });
+      document.getElementById('btn-otra').addEventListener('click', sacar);
+      document.getElementById('btn-cerrar').addEventListener('click', function () { dialogo.close(); });
+    })();
+  </script>
+</body>
+</html>

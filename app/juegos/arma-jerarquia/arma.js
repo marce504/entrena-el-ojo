@@ -1,0 +1,168 @@
+/* arma.js — Arma la jerarquía: arrastrar piezas de una tarjeta de producto a la tarjeta.
+ * Cada pieza se usa una sola vez (como el sobre de papel). Las posiciones se acomodan a una
+ * rejilla de 8 px y se guardan en este navegador. "Mostrar la tarjeta" deja solo la tarjeta,
+ * grande, para que los otros equipos le hagan la prueba de los 5 segundos. */
+(function () {
+  'use strict';
+
+  var CLAVE = 'entrena-el-ojo:arma-jerarquia';
+  var REJILLA = 8;
+  var corazon = Iconos.svg('heart');
+
+  var PIEZAS = [
+    { id: 'foto-g', clase: 'foto foto--g', html: '<span class="mochila"></span>', nombre: 'Foto grande' },
+    { id: 'foto-p', clase: 'foto foto--p', html: '<span class="mochila"></span>', nombre: 'Foto pequeña' },
+    { id: 'nombre-xl', clase: 't-xl', html: 'Mochila Páramo 25 L' },
+    { id: 'nombre-m', clase: 't-m', html: 'Mochila Páramo 25 L' },
+    { id: 'nombre-s', clase: 't-s', html: 'Mochila Páramo 25 L' },
+    { id: 'marca', clase: 't-s', html: 'Cumbre' },
+    { id: 'precio-xl', clase: 'precio-xl', html: '$189.900' },
+    { id: 'precio-m', clase: 'precio-m', html: '$189.900' },
+    { id: 'precio-s', clase: 'precio-s', html: '$189.900' },
+    { id: 'antes', clase: 'tachado', html: 'Antes $229.900' },
+    { id: 'badge', clase: '', html: '<span class="badge">−17 %</span>' },
+    { id: 'oferta', clase: 'oferta-grita', html: '¡¡OFERTA -17%!!' },
+    { id: 'estrellas', clase: 'estrellas', html: '★★★★★ <b>4,6</b>' },
+    { id: 'opiniones', clase: 'opiniones', html: '4,6 de 5 · 128 opiniones' },
+    { id: 'btn-carrito', clase: '', html: '<span class="btn-g">Agregar al carrito</span>' },
+    { id: 'btn-comprar', clase: '', html: '<span class="btn-borde">Comprar ahora</span>' },
+    { id: 'detalles', clase: 'btn-enlace', html: 'Ver detalles' },
+    { id: 'fav-icono', clase: '', html: '<span class="fav-icono">' + corazon + '</span>', nombre: 'Favorito (ícono)' },
+    { id: 'fav-texto', clase: 'fav-texto', html: '♡ GUARDAR EN FAVORITOS' },
+    { id: 'envio', clase: 'envio', html: 'Envío gratis a Fusagasugá' },
+    { id: 'legal-s', clase: 'legal-s', html: 'Precio con IVA incluido. Válido hasta agotar existencias. Imágenes de referencia.' },
+    { id: 'legal-g', clase: 'legal-g', html: 'Precio con IVA incluido. Válido hasta agotar existencias.' }
+  ];
+  var porId = {};
+  PIEZAS.forEach(function (p) { porId[p.id] = p; });
+
+  var bandeja = document.getElementById('piezas');
+  var tarjeta = document.getElementById('tarjeta');
+  var colocadas = Util.Almacen.leer(CLAVE, {}); // id → { x, y }
+
+  function crearPieza(p) {
+    var el = document.createElement('div');
+    el.className = 'pieza ' + p.clase;
+    el.dataset.id = p.id;
+    el.tabIndex = 0;
+    el.innerHTML = p.html;
+    el.setAttribute('aria-label', p.nombre || el.textContent.trim());
+    return el;
+  }
+
+  function pintar() {
+    bandeja.innerHTML = '';
+    tarjeta.innerHTML = '';
+    PIEZAS.forEach(function (p) {
+      var el = crearPieza(p);
+      var pos = colocadas[p.id];
+      if (pos) {
+        el.style.left = pos.x + 'px';
+        el.style.top = pos.y + 'px';
+        tarjeta.appendChild(el);
+      } else {
+        bandeja.appendChild(el);
+      }
+    });
+  }
+
+  function guardar() { Util.Almacen.guardar(CLAVE, colocadas); }
+
+  /* ---------- Arrastrar ---------- */
+  var arrastre = null;
+
+  function dentro(rect, x, y) { return x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom; }
+
+  document.addEventListener('pointerdown', function (ev) {
+    if (document.body.classList.contains('es-mostrando')) return;
+    var el = ev.target.closest('.pieza');
+    if (!el || ev.button !== 0) return;
+    ev.preventDefault();
+    var r = el.getBoundingClientRect();
+    var fantasma = el.cloneNode(true);
+    fantasma.classList.add('es-arrastrada');
+    fantasma.style.left = r.left + 'px';
+    fantasma.style.top = r.top + 'px';
+    fantasma.style.width = r.width + 'px';
+    document.body.appendChild(fantasma);
+    el.style.visibility = 'hidden';
+    arrastre = { id: el.dataset.id, el: el, fantasma: fantasma, dx: ev.clientX - r.left, dy: ev.clientY - r.top, ancho: r.width, alto: r.height };
+  });
+
+  document.addEventListener('pointermove', function (ev) {
+    if (!arrastre) return;
+    arrastre.fantasma.style.left = (ev.clientX - arrastre.dx) + 'px';
+    arrastre.fantasma.style.top = (ev.clientY - arrastre.dy) + 'px';
+    var sobreTarjeta = dentro(tarjeta.getBoundingClientRect(), ev.clientX, ev.clientY);
+    tarjeta.classList.toggle('es-destino', sobreTarjeta);
+    document.querySelector('.aj-bandeja').classList.toggle('es-destino', !sobreTarjeta && dentro(document.querySelector('.aj-bandeja').getBoundingClientRect(), ev.clientX, ev.clientY));
+  });
+
+  function soltar(ev) {
+    if (!arrastre) return;
+    var a = arrastre;
+    arrastre = null;
+    a.fantasma.remove();
+    tarjeta.classList.remove('es-destino');
+    document.querySelector('.aj-bandeja').classList.remove('es-destino');
+    var t = tarjeta.getBoundingClientRect();
+    if (ev.type !== 'pointercancel' && dentro(t, ev.clientX, ev.clientY)) {
+      // Se acomoda a la rejilla y no se sale de la tarjeta
+      var x = Math.round((ev.clientX - a.dx - t.left) / REJILLA) * REJILLA;
+      var y = Math.round((ev.clientY - a.dy - t.top) / REJILLA) * REJILLA;
+      x = Math.max(0, Math.min(x, Math.floor((t.width - a.ancho) / REJILLA) * REJILLA));
+      y = Math.max(0, Math.min(y, Math.floor((t.height - a.alto) / REJILLA) * REJILLA));
+      colocadas[a.id] = { x: x, y: y };
+    } else if (dentro(document.querySelector('.aj-bandeja').getBoundingClientRect(), ev.clientX, ev.clientY)) {
+      delete colocadas[a.id];
+    }
+    guardar();
+    pintar();
+  }
+  document.addEventListener('pointerup', soltar);
+  document.addEventListener('pointercancel', soltar);
+
+  /* ---------- Teclado: flechas mueven 8 px; Supr la devuelve a la bandeja ---------- */
+  tarjeta.addEventListener('keydown', function (ev) {
+    var el = ev.target.closest('.pieza');
+    if (!el) return;
+    var id = el.dataset.id, pos = colocadas[id];
+    var mov = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[ev.key];
+    if (mov) {
+      pos.x = Math.max(0, pos.x + mov[0] * REJILLA);
+      pos.y = Math.max(0, pos.y + mov[1] * REJILLA);
+    } else if (ev.key === 'Delete' || ev.key === 'Backspace') {
+      delete colocadas[id];
+    } else return;
+    ev.preventDefault();
+    guardar();
+    pintar();
+    var nueva = document.querySelector('.pieza[data-id="' + id + '"]');
+    if (nueva) nueva.focus();
+  });
+  // Con teclado, Enter en una pieza de la bandeja la pone arriba a la izquierda de la tarjeta
+  bandeja.addEventListener('keydown', function (ev) {
+    var el = ev.target.closest('.pieza');
+    if (!el || ev.key !== 'Enter') return;
+    colocadas[el.dataset.id] = { x: 16, y: 16 };
+    guardar();
+    pintar();
+  });
+
+  /* ---------- Botones ---------- */
+  var btnMostrar = document.getElementById('btn-mostrar');
+  btnMostrar.addEventListener('click', function () {
+    var mostrando = document.body.classList.toggle('es-mostrando');
+    btnMostrar.innerHTML = mostrando ? '<span data-icono="pencil"></span>Seguir editando' : '<span data-icono="eye"></span>Mostrar la tarjeta';
+    Iconos.pintar(btnMostrar);
+  });
+  document.getElementById('btn-reiniciar').addEventListener('click', function () {
+    if (!Object.keys(colocadas).length || window.confirm('¿Quitar todas las piezas de la tarjeta?')) {
+      colocadas = {};
+      guardar();
+      pintar();
+    }
+  });
+
+  pintar();
+})();

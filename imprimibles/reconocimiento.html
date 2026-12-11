@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reconocimiento Ojo entrenado — Entrena el ojo</title>
+  <link rel="stylesheet" href="../assets/fuentes/fuentes.css">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/componentes.css">
+  <link rel="stylesheet" href="imprimible.css">
+  <style>
+    /* Reconocimiento entre compañeros. A propósito NO dice "certificado" ni lleva logos
+     * institucionales: es un detalle del taller, no un documento oficial. */
+    .nombres { display: flex; gap: var(--espacio-2); align-items: flex-start; padding: var(--espacio-2) var(--espacio-3); background: var(--color-fondo); border-bottom: 1px solid var(--color-borde); }
+    .nombres label { font-weight: 700; }
+    .nombres textarea { flex: 1; min-height: 96px; font: inherit; padding: 8px 12px; border: 2px solid var(--color-borde-fuerte); border-radius: var(--radio-1); }
+    .nombres p { max-width: 280px; color: var(--color-texto-suave); }
+
+    .rec { display: flex; padding: 0; }
+    /* Solo la franja lateral es oscura: así no gasta tanta tinta en 25 hojas */
+    .rec__lado { width: 2.6in; padding: 0.55in 0.4in; display: flex; flex-direction: column; justify-content: space-between; background: var(--neutro-900); color: #FFFFFF; }
+    .rec__ojo { width: 1.5in; height: 1.5in; border-radius: 50%; background: radial-gradient(circle at 50% 50%, var(--neutro-900) 0 22%, var(--color-acento) 23% 46%, var(--color-primario) 47% 100%); }
+    .rec__lado p { font-size: 9pt; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-acento); line-height: 1.5; }
+    .rec__cuerpo { flex: 1; padding: 0.7in 0.8in 0.6in; display: flex; flex-direction: column; background: #FFFFFF; }
+    .rec__rotulo { font-size: 10pt; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-primario); }
+    .rec__titulo { font-family: var(--fuente-titulos); font-size: 50pt; font-weight: 600; line-height: 0.95; margin-top: 10px; }
+    .rec__a { margin-top: 0.45in; font-size: 12pt; color: var(--neutro-700); }
+    .rec__nombre { min-height: 0.7in; margin-top: 6px; padding-bottom: 6px; border-bottom: 2px solid var(--neutro-900); font-family: var(--fuente-titulos); font-size: 30pt; font-weight: 600; line-height: 1.1; }
+    .rec__texto { margin-top: 0.3in; font-size: 12.5pt; line-height: 1.5; max-width: 5.4in; }
+    .rec__lema { margin-top: 10px; font-family: var(--fuente-titulos); font-style: italic; font-size: 13pt; color: var(--color-primario); }
+    .rec__firma { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; font-size: 10pt; }
+    .rec__linea { width: 2.6in; padding-top: 6px; border-top: 1.5px solid var(--neutro-900); }
+    .rec__linea b { display: block; font-size: 11pt; }
+    .rec__lugar { text-align: right; color: var(--neutro-700); }
+    @media print { .nombres { display: none; } }
+  </style>
+</head>
+<body>
+  <header class="barra-impresion">
+    <div>
+      <h1>Reconocimiento "Ojo entrenado"</h1>
+      <p id="ayuda-barra">Uno por persona. Escribe los nombres abajo para imprimirlos ya puestos, o imprime en blanco y escríbelos a mano.</p>
+    </div>
+    <button class="boton boton--acento" id="btn-imprimir" onclick="window.print()"><span data-icono="printer"></span>Imprimir</button>
+  </header>
+  <div class="nombres">
+    <label for="lista" id="lista-etiqueta">Nombres</label>
+    <textarea id="lista" placeholder="Un nombre por línea. Vacío = una hoja en blanco para escribir a mano."></textarea>
+    <p>Los nombres se quedan solo en este computador.</p>
+  </div>
+  <div id="hojas"></div>
+
+  <script src="../assets/iconos/iconos.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var CLAVE = 'entrena-el-ojo:reconocimiento';
+      var lista = document.getElementById('lista');
+
+      // ?mio: versión para cada compañero (en la página publicada). Escribe su nombre y lo guarda en PDF.
+      if (/[?&]mio\b/.test(location.search)) {
+        CLAVE += ':mio';
+        document.getElementById('ayuda-barra').textContent = 'Escribe tu nombre y toca "Guardar en PDF". En la ventana que se abre, en Destino elige "Guardar como PDF".';
+        document.getElementById('lista-etiqueta').textContent = 'Tu nombre';
+        lista.placeholder = 'Escribe tu nombre completo';
+        lista.rows = 1;
+        lista.style.minHeight = '0';
+        lista.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') ev.preventDefault(); });
+        var btn = document.getElementById('btn-imprimir');
+        btn.innerHTML = '<span data-icono="download"></span>Guardar en PDF';
+        Iconos.pintar(btn);
+      }
+      function escapar(t) { return t.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+      function hoja(nombre) {
+        return '<section class="hoja hoja--horizontal rec">' +
+          '<div class="rec__lado"><div class="rec__ojo" aria-hidden="true"></div><p>Entrena el ojo<br>Taller de diseño<br>para desarrolladores</p></div>' +
+          '<div class="rec__cuerpo">' +
+            '<p class="rec__rotulo">Reconocimiento</p>' +
+            '<h1 class="rec__titulo">Ojo entrenado</h1>' +
+            '<p class="rec__a">Para</p>' +
+            '<p class="rec__nombre">' + escapar(nombre) + '</p>' +
+            '<p class="rec__texto">Por entrenar el ojo durante dos jornadas: jerarquía, espacio, tipografía, color, leyes de uso y el rescate de su propio proyecto.</p>' +
+            '<p class="rec__lema">Que se vea tan bien como funciona.</p>' +
+            '<div class="rec__firma"><div class="rec__linea"><b>Marcela</b>Facilitadora · compañera de ADSO</div>' +
+            '<div class="rec__lugar">Fusagasugá<br>14 y 15 de diciembre de 2026</div></div>' +
+          '</div></section>';
+      }
+      function pintar() {
+        var nombres = lista.value.split('\n').map(function (n) { return n.trim(); }).filter(Boolean);
+        document.getElementById('hojas').innerHTML = (nombres.length ? nombres : ['']).map(hoja).join('');
+      }
+      try { lista.value = localStorage.getItem(CLAVE) || ''; } catch (e) { /* sin almacenamiento */ }
+      lista.addEventListener('input', function () {
+        try { localStorage.setItem(CLAVE, lista.value); } catch (e) { /* sin almacenamiento */ }
+        pintar();
+      });
+      pintar();
+    })();
+  </script>
+</body>
+</html>
