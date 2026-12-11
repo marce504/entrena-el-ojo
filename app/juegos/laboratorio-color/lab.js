@@ -162,6 +162,11 @@
       return '<tr><td><span class="lab-muestra" style="background:' + p[2] + ';color:' + p[1] + '">Aa</span>' + p[0] + '</td>' +
         '<td class="lab-relacion">' + r.toFixed(1) + ':1</td><td>' + aa + '</td><td>' + nota(r, 7, '') + '</td></tr>';
     }).join('');
+    // Resumen para la calificación: cuántas parejas pasan AA (texto 4.5:1, componentes 3:1)
+    var pasan = parejas.filter(function (p) { return C.contraste(p[1], p[2]) >= (p[3] ? 3 : 4.5); }).length;
+    $('contraste-resumen').innerHTML = '<strong>' + pasan + ' de ' + parejas.length + '</strong> parejas pasan AA' +
+      (pasan === parejas.length ? ' · ¡todo se lee!' : ' · arreglen las que dicen "No" o "Grande"');
+    $('contraste-resumen').className = 'lab-resumen' + (pasan === parejas.length ? ' es-ok' : '');
   }
 
   /* ---------- Escala 50–900 y armonías ---------- */

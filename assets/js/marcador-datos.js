@@ -21,7 +21,7 @@
   // Sistema de puntos del plan del taller
   var MOTIVOS = [
     { id: 'galeria',   texto: 'Categoría ganada en la galería', puntos: 5 },
-    { id: 'actividad', texto: 'Ganar una actividad, un juicio o el peor formulario', puntos: 3 },
+    { id: 'actividad', texto: 'Ganar una actividad, un juicio o el pasaje más barato', puntos: 3 },
     { id: 'segundo',   texto: 'Segundo lugar', puntos: 2 },
     { id: 'error',     texto: 'Error encontrado en Caza errores', puntos: 1 },
     { id: 'aporte',    texto: 'Buen aporte', puntos: 1 }

@@ -18,6 +18,7 @@
     <h1 class="barra-app__titulo">Diapositivas monstruo</h1>
     <nav class="mon-pestanas" id="pestanas" aria-label="Escoge el monstruo de tu equipo"></nav>
     <div class="barra-app__acciones">
+      <button class="boton boton--secundario" id="btn-rescate" aria-pressed="false"><span data-icono="eye"></span><span>Ver la versión rescatada</span></button>
       <button class="boton boton--primario" id="btn-copiar"><span data-icono="copy"></span>Copiar textos</button>
       <button class="boton boton--terciario" id="btn-completa"><span data-icono="maximize"></span>Pantalla completa</button>
     </div>
@@ -28,14 +29,21 @@
     <aside class="mon-panel">
       <p class="rotulo" id="mon-numero"></p>
       <h2 class="mon-panel__tema" id="mon-tema"></h2>
-      <p class="mon-panel__ayuda">Rescátenla en Slides, Canva, PowerPoint o papel. Con "Copiar textos" se llevan el contenido limpio, sin el formato feo.</p>
+      <p class="mon-panel__ayuda"><strong>La tarea:</strong> rehacer esta diapositiva para que se entienda y se vea bien. Rescátenla en Slides, Canva, PowerPoint o papel. Con "Copiar textos" se llevan el contenido limpio, sin el formato feo.</p>
+      <p class="mon-panel__tarea" id="mon-tarea" hidden></p>
       <details class="mon-pistas">
         <summary>Ver pistas: ¿qué está mal?</summary>
         <ul id="mon-pecados"></ul>
       </details>
       <div class="mon-reglas">
-        <p class="mon-reglas__titulo">Al presentar, nombren 3 reglas que aplicaron</p>
-        <p>Jerarquía · Espacio · Tipografía · Color</p>
+        <p class="mon-reglas__titulo">Así se califica (1 punto cada uno)</p>
+        <ol>
+          <li>El título dice la idea, no el tema.</li>
+          <li>Máximo dos fuentes y nada por debajo de 24 pt.</li>
+          <li>Todo alineado a un eje, con aire en los bordes.</li>
+          <li>Se lee bien: buen contraste y un solo color de acento.</li>
+          <li>Al presentar, nombran 3 reglas que aplicaron.</li>
+        </ol>
       </div>
     </aside>
   </main>

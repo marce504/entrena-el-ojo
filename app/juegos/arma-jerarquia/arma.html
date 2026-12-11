@@ -16,7 +16,8 @@
     <h1 class="barra-app__titulo">Arma la jerarquía</h1>
     <div class="barra-app__acciones">
       <button class="boton boton--terciario" id="btn-reiniciar"><span data-icono="rotate-ccw"></span>Empezar de nuevo</button>
-      <button class="boton boton--primario" id="btn-mostrar"><span data-icono="eye"></span>Mostrar la tarjeta</button>
+      <button class="boton boton--terciario" id="btn-solucion"><span data-icono="lightbulb"></span>Ver una solución</button>
+      <button class="boton boton--secundario" id="btn-mostrar"><span data-icono="eye"></span>Mostrar la tarjeta</button>
     </div>
   </header>
 
@@ -25,7 +26,7 @@
     <section class="aj-bandeja" aria-labelledby="t-piezas">
       <div class="aj-bandeja__cabeza">
         <h2 id="t-piezas">Piezas</h2>
-        <p>Arrastra a la tarjeta las que quieras usar. <strong>Una sola acción principal.</strong> No tienes que usarlas todas. Para quitar una, arrástrala de vuelta aquí.</p>
+        <p>Arrastra a la tarjeta las que quieras usar. No tienes que usarlas todas: elegir qué dejar por fuera también es diseñar. Para quitar una, arrástrala de vuelta aquí.</p>
       </div>
       <div class="aj-piezas" id="piezas"></div>
     </section>
@@ -34,8 +35,43 @@
     <section class="aj-mesa" aria-label="Tu tarjeta">
       <div class="aj-tarjeta" id="tarjeta" aria-label="Tarjeta de producto"></div>
       <p class="aj-ayuda" id="ayuda">Las piezas se acomodan solas a una rejilla de 8 px.</p>
+      <button class="boton boton--primario" id="btn-revisar"><span data-icono="list-checks"></span>Revisar mi tarjeta</button>
+    </section>
+
+    <!-- Así se califica: 7 criterios, 1 punto cada uno. Al revisar, aquí sale el resultado. -->
+    <section class="aj-revision" id="revision" aria-live="polite">
+      <h2 class="aj-revision__titulo">Así se califica</h2>
+      <p class="aj-revision__ayuda">Cada criterio vale 1. Cuando terminen, toquen <strong>Revisar mi tarjeta</strong>.</p>
+      <ol class="aj-criterios aj-criterios--guia">
+        <li>Foto grande arriba</li>
+        <li>Orden: nombre, precio y al final el botón</li>
+        <li>Una sola acción principal</li>
+        <li>Lo importante se lee y nada grita</li>
+        <li>Cada dato una sola vez</li>
+        <li>Todo alineado a un eje</li>
+        <li>Nada se choca y hay aire en los bordes</li>
+      </ol>
     </section>
   </main>
+
+  <!-- Una solución de referencia (hay varias correctas) -->
+  <dialog class="aj-solucion" id="solucion" aria-labelledby="t-solucion">
+    <div class="aj-tarjeta aj-tarjeta--solucion" id="solucion-tarjeta"></div>
+    <div class="aj-solucion__texto">
+      <p class="aj-solucion__rotulo">Una solución</p>
+      <h2 id="t-solucion">Por qué funciona</h2>
+      <ol>
+        <li><strong>La foto manda.</strong> Es lo más grande y va arriba: en una tienda, primero se mira el producto.</li>
+        <li><strong>Nombre, precio, botón.</strong> El ojo baja leyendo y la última parada es la acción.</li>
+        <li><strong>Un solo botón lleno.</strong> "Agregar al carrito". El favorito baja a ícono y "Comprar ahora" se queda por fuera.</li>
+        <li><strong>El descuento no grita.</strong> Una etiqueta sobre la foto y el precio de antes tachado, pequeño, al lado.</li>
+        <li><strong>Un eje.</strong> Todo arranca en la misma línea a la izquierda, con 32 px de aire en los bordes.</li>
+        <li><strong>Lo que sobra, afuera.</strong> Sin "¡¡OFERTA!!", sin estrellas y opiniones repetidas, legal pequeño al final.</li>
+      </ol>
+      <p class="aj-solucion__nota">Hay más formas correctas: si cumple los 7 criterios, está bien.</p>
+      <button class="boton boton--primario" id="cerrar-solucion">Cerrar</button>
+    </div>
+  </dialog>
 
   <script src="../../../assets/iconos/iconos.js"></script>
   <script src="../../../assets/js/utilidades.js"></script>

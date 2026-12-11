@@ -2,7 +2,7 @@
  * Las piezas copian a propósito los tamaños de la versión impresa (Mochila Páramo, marca Cumbre). */
 
 body { min-height: 100vh; background: var(--color-superficie); }
-.aj { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--espacio-3); padding: var(--espacio-3); align-items: start; }
+.aj { display: grid; grid-template-columns: minmax(0, 1fr) auto 300px; gap: var(--espacio-3); padding: var(--espacio-3); align-items: start; }
 
 /* ---------- Bandeja ---------- */
 .aj-bandeja { display: flex; flex-direction: column; gap: var(--espacio-2); padding: var(--espacio-3); border-radius: var(--radio-3); background: var(--color-fondo); min-width: 0; }
@@ -24,7 +24,8 @@ body { min-height: 100vh; background: var(--color-superficie); }
 
 /* Modo mostrar: solo la tarjeta, grande y sin rejilla, para la prueba de los 5 segundos */
 .es-mostrando .aj { grid-template-columns: 1fr; justify-items: center; }
-.es-mostrando .aj-bandeja, .es-mostrando .aj-ayuda, .es-mostrando #btn-reiniciar { display: none; }
+.es-mostrando .aj-bandeja, .es-mostrando .aj-ayuda, .es-mostrando #btn-reiniciar,
+.es-mostrando #btn-revisar, .es-mostrando #btn-solucion, .es-mostrando .aj-revision { display: none; }
 .es-mostrando .aj-tarjeta { background-image: none; transform: scale(1.25); transform-origin: top center; margin-bottom: 160px; }
 .es-mostrando .aj-tarjeta .pieza { cursor: default; }
 
@@ -32,7 +33,7 @@ body { min-height: 100vh; background: var(--color-superficie); }
 .pieza { padding: 8px 12px; color: #16132B; line-height: 1.15; cursor: grab; user-select: none; touch-action: none; border-radius: 6px; }
 .aj-piezas .pieza { background: #FFFFFF; border: 1px dashed var(--neutro-400); }
 .aj-piezas .pieza:hover { border-color: var(--color-primario); }
-.aj-tarjeta .pieza { position: absolute; }
+.aj-tarjeta .pieza { position: absolute; padding: 0; } /* en la tarjeta, el borde de la pieza es el borde de lo que se ve */
 .aj-tarjeta .pieza:hover { outline: 2px dashed var(--color-primario); outline-offset: 2px; }
 .pieza.es-arrastrada { position: fixed; z-index: 50; cursor: grabbing; pointer-events: none; box-shadow: var(--sombra-2); background: #FFFFFF; }
 .pieza:focus-visible { outline: 3px solid var(--color-primario); outline-offset: 2px; }
@@ -65,7 +66,41 @@ body { min-height: 100vh; background: var(--color-superficie); }
 .legal-s { width: 250px; font-size: 10px; color: #4A4668; }
 .legal-g { width: 330px; font-size: 16px; font-weight: 700; }
 
+/* ---------- Revisión ---------- */
+.aj-revision { position: sticky; top: var(--espacio-2); display: flex; flex-direction: column; gap: var(--espacio-1); padding: var(--espacio-3); border-radius: var(--radio-3); background: var(--color-fondo); }
+.aj-revision__titulo { font-size: var(--texto-2); }
+.aj-revision__ayuda { color: var(--color-texto-suave); font-size: 16px; }
+.aj-nota { font-family: var(--fuente-titulos); font-size: 24px; }
+.aj-nota strong { font-size: 56px; line-height: 1; }
+.aj-criterios { display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 0; list-style: none; font-size: 16px; }
+.aj-criterios--guia { list-style: decimal; padding-left: 24px; }
+.aj-criterios li { display: flex; gap: 8px; align-items: flex-start; }
+.aj-criterios--guia li { display: list-item; }
+.aj-criterios .icono { flex: none; width: 22px; height: 22px; margin-top: 1px; }
+.aj-criterios .es-ok .icono { color: var(--exito); }
+.aj-criterios .es-mal .icono { color: var(--error); }
+.aj-criterios p { margin-top: 2px; color: var(--color-texto-suave); font-size: 15px; line-height: 1.4; }
+#btn-revisar { margin-top: var(--espacio-1); }
+
+/* ---------- Solución ---------- */
+.aj-solucion { max-width: 1000px; padding: var(--espacio-4); border: 0; border-radius: var(--radio-3); box-shadow: var(--sombra-3, 0 16px 48px rgba(0,0,0,.25)); }
+.aj-solucion[open] { display: flex; gap: var(--espacio-4); align-items: flex-start; }
+.aj-solucion::backdrop { background: rgba(22, 19, 43, 0.6); }
+.aj-tarjeta--solucion { flex: none; background-image: none; }
+.aj-tarjeta--solucion .pieza { cursor: default; }
+.aj-tarjeta--solucion .pieza:hover { outline: none; }
+.aj-solucion__texto { display: flex; flex-direction: column; gap: var(--espacio-2); }
+.aj-solucion__rotulo { font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-primario); font-size: 14px; }
+.aj-solucion__texto h2 { font-size: var(--texto-4); }
+.aj-solucion__texto ol { display: flex; flex-direction: column; gap: 8px; padding-left: 24px; }
+.aj-solucion__nota { color: var(--color-texto-suave); }
+.aj-solucion__texto .boton { align-self: flex-start; }
+
 /* Pantallas angostas: la tarjeta pasa arriba */
+@media (max-width: 1280px) {
+  .aj { grid-template-columns: minmax(0, 1fr) auto; }
+  .aj-revision { grid-column: 1 / -1; position: static; }
+}
 @media (max-width: 1000px) {
   .aj { grid-template-columns: 1fr; }
   .aj-mesa { position: static; order: -1; }

@@ -24,3 +24,5 @@
 
 .mon-reglas { margin-top: auto; padding: var(--espacio-2); border-radius: var(--radio-2); background: var(--color-acento); color: var(--color-sobre-acento); }
 .mon-reglas__titulo { font-weight: 700; }
+.mon-reglas ol { margin: 8px 0 0; padding-left: 22px; display: flex; flex-direction: column; gap: 4px; font-size: 16px; }
+.mon-panel__tarea { padding: var(--espacio-2); border-radius: var(--radio-2); background: var(--advertencia-suave); color: var(--neutro-900); border-left: 4px solid var(--advertencia); font-weight: 600; }

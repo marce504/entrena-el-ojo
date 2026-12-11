@@ -118,6 +118,7 @@
     }
     guardar();
     pintar();
+    if (panel) volverAlInicio();
   }
   document.addEventListener('pointerup', soltar);
   document.addEventListener('pointercancel', soltar);
@@ -149,6 +150,141 @@
     pintar();
   });
 
+
+  /* ---------- Revisión: 7 criterios objetivos, 1 punto cada uno ----------
+   * Así nadie califica "a ojo": la app dice qué cumple la tarjeta y qué no. */
+  var GRUPOS = {
+    'la foto': ['foto-g', 'foto-p'], 'el nombre': ['nombre-xl', 'nombre-m', 'nombre-s'], 'el precio': ['precio-xl', 'precio-m', 'precio-s'],
+    'las estrellas y las opiniones': ['estrellas', 'opiniones'], 'el descuento': ['badge', 'oferta'], 'el favorito': ['fav-icono', 'fav-texto'], 'el texto legal': ['legal-s', 'legal-g']
+  };
+  var FLOTANTES = ['badge', 'fav-icono'];   // pueden ir encima de la foto o al lado del botón
+
+  // Caja visible de cada pieza colocada (sin el relleno de la pieza)
+  function cajas() {
+    var c = {};
+    tarjeta.querySelectorAll('.pieza').forEach(function (el) {
+      var cs = getComputedStyle(el);
+      var pl = parseFloat(cs.paddingLeft), pt = parseFloat(cs.paddingTop);
+      var hijo = el.firstElementChild && !el.classList.contains('foto') ? el.firstElementChild : null;
+      var ancho = hijo ? hijo.offsetWidth : el.offsetWidth - pl - parseFloat(cs.paddingRight);
+      var alto = hijo ? hijo.offsetHeight : el.offsetHeight - pt - parseFloat(cs.paddingBottom);
+      var x = el.offsetLeft + pl, y = el.offsetTop + pt;
+      c[el.dataset.id] = { x: x, y: y, d: x + ancho, b: y + alto };
+    });
+    return c;
+  }
+  function tiene(c, id) { return !!c[id]; }
+  function chocan(a, b) { return a.x < b.d - 1 && b.x < a.d - 1 && a.y < b.b - 1 && b.y < a.b - 1; }
+  function adentro(a, b) { return a.x >= b.x && a.d <= b.d && a.y >= b.y && a.b <= b.b; }
+
+  function revisar() {
+    var c = cajas();
+    var ids = Object.keys(c);
+    var r = [];
+
+    // 1. Foto grande arriba
+    var arriba = ids.filter(function (id) { return FLOTANTES.indexOf(id) < 0; })
+      .sort(function (a, b) { return c[a].y - c[b].y; })[0];
+    r.push({ titulo: 'Foto grande arriba', ok: tiene(c, 'foto-g') && !tiene(c, 'foto-p') && arriba === 'foto-g',
+      mal: !tiene(c, 'foto-g') ? 'Falta la foto grande: en una tienda, la foto es lo primero que se mira.'
+        : tiene(c, 'foto-p') ? 'Hay dos fotos del mismo producto: sobra una.'
+        : 'La foto no es lo primero de arriba.' });
+
+    // 2. Orden de lectura: nombre → precio → botón
+    var nom = GRUPOS['el nombre'].filter(function (id) { return c[id]; })[0];
+    var pre = GRUPOS['el precio'].filter(function (id) { return c[id]; })[0];
+    var btn = c['btn-carrito'];
+    var orden = nom && pre && btn && c[nom].y < c[pre].y && c[pre].y < btn.y;
+    r.push({ titulo: 'Orden: nombre, precio y al final el botón', ok: !!orden,
+      mal: !nom ? 'Falta el nombre del producto.' : !pre ? 'Falta el precio.' : !btn ? 'Falta el botón "Agregar al carrito".'
+        : 'El orden no es nombre → precio → botón. El ojo baja leyendo y el botón es la última parada.' });
+
+    // 3. Una sola acción principal
+    var otros = ['btn-comprar', 'fav-texto'].filter(function (id) { return c[id]; });
+    r.push({ titulo: 'Una sola acción principal', ok: !!btn && !otros.length,
+      mal: !btn ? 'No hay acción principal: falta "Agregar al carrito".'
+        : 'Compiten varios llamados: ' + otros.map(function (id) { return id === 'btn-comprar' ? '"Comprar ahora"' : '"GUARDAR EN FAVORITOS"'; }).join(' y ') + '. Si dos botones gritan, ninguno gana. El favorito va como ícono.' });
+
+    // 4. Lo importante se lee y nada grita
+    var gritan = [];
+    if (c.oferta) gritan.push('"¡¡OFERTA!!"');
+    if (c['legal-g']) gritan.push('el texto legal grande');
+    if (c['nombre-s']) gritan.push('el nombre diminuto');
+    if (c['precio-s']) gritan.push('el precio diminuto');
+    r.push({ titulo: 'Lo importante se lee y nada grita', ok: !gritan.length,
+      mal: 'Revisen ' + gritan.join(', ') + '. El tamaño tiene que ir de acuerdo con la importancia.' });
+
+    // 5. Nada repetido
+    var repetidos = Object.keys(GRUPOS).filter(function (g) { return GRUPOS[g].filter(function (id) { return c[id]; }).length > 1; });
+    r.push({ titulo: 'Cada dato una sola vez', ok: !repetidos.length,
+      mal: 'Está repetido: ' + repetidos.join(', ') + '. Decir lo mismo dos veces es ruido.' });
+
+    // 6. Un eje: los bordes izquierdos coinciden (las piezas que van al lado de otra en la misma fila no cuentan)
+    var enEje = ids.filter(function (id) {
+      if (FLOTANTES.indexOf(id) >= 0) return false;
+      return !ids.some(function (o) { return o !== id && FLOTANTES.indexOf(o) < 0 && c[o].d <= c[id].x + 1 && c[o].y < c[id].b && c[id].y < c[o].b; });
+    });
+    var bordes = enEje.map(function (id) { return c[id].x; });
+    var alineado = bordes.length > 1 && Math.max.apply(null, bordes) - Math.min.apply(null, bordes) <= 4;
+    r.push({ titulo: 'Todo alineado a un eje', ok: alineado,
+      mal: 'Los bordes izquierdos no coinciden. Escojan una línea vertical y pongan todo a partir de ella.' });
+
+    // 7. Sin choques y con aire en los bordes
+    var choque = false, borde = false;
+    ids.forEach(function (a, i) {
+      var A = c[a];
+      if (A.x < 16 || A.y < 16 || A.d > 384 || A.b > 624) borde = true;
+      ids.slice(i + 1).forEach(function (b) {
+        var B = c[b];
+        if (!chocan(A, B)) return;
+        var encima = (FLOTANTES.indexOf(a) >= 0 && c['foto-g'] && b === 'foto-g' && adentro(A, B)) ||
+                     (FLOTANTES.indexOf(b) >= 0 && c['foto-g'] && a === 'foto-g' && adentro(B, A));
+        if (!encima) choque = true;
+      });
+    });
+    r.push({ titulo: 'Nada se choca y hay aire en los bordes', ok: ids.length > 0 && !choque && !borde,
+      mal: choque ? 'Hay piezas encimadas. Solo el descuento o el corazón pueden ir sobre la foto.' : 'Hay piezas pegadas al borde. Dejen al menos 16 px de aire.' });
+
+    return r;
+  }
+
+  var panel = document.getElementById('revision');
+  var estatico = panel.innerHTML;   // la lista de criterios sin calificar
+  function volverAlInicio() { panel.innerHTML = estatico; }
+  function pintarRevision() {
+    var r = revisar();
+    var puntos = r.filter(function (x) { return x.ok; }).length;
+    panel.innerHTML = '<h2 class="aj-revision__titulo">Resultado</h2><p class="aj-nota"><strong>' + puntos + '</strong> de 7</p><ol class="aj-criterios">' +
+      r.map(function (x) {
+        return '<li class="' + (x.ok ? 'es-ok' : 'es-mal') + '"><span data-icono="' + (x.ok ? 'circle-check' : 'circle-x') + '"></span>' +
+          '<div><strong>' + x.titulo + '</strong>' + (x.ok ? '' : '<p>' + Util.escapar(x.mal) + '</p>') + '</div></li>';
+      }).join('') + '</ol>';
+    Iconos.pintar(panel);
+  }
+  document.getElementById('btn-revisar').addEventListener('click', pintarRevision);
+
+  /* ---------- Una solución de referencia ---------- */
+  var SOLUCION = {
+    'foto-g': { x: 32, y: 32 }, badge: { x: 40, y: 40 }, 'fav-icono': { x: 296, y: 32 },
+    marca: { x: 32, y: 288 }, 'nombre-xl': { x: 32, y: 312 }, opiniones: { x: 32, y: 360 },
+    'precio-xl': { x: 32, y: 400 }, antes: { x: 232, y: 416 }, envio: { x: 32, y: 456 },
+    'btn-carrito': { x: 32, y: 504 }, 'legal-s': { x: 32, y: 576 }
+  };
+  function pintarSolucion() {
+    var caja = document.getElementById('solucion-tarjeta');
+    caja.innerHTML = '';
+    Object.keys(SOLUCION).forEach(function (id) {
+      var el = crearPieza(porId[id]);
+      el.tabIndex = -1;
+      el.style.left = SOLUCION[id].x + 'px';
+      el.style.top = SOLUCION[id].y + 'px';
+      caja.appendChild(el);
+    });
+    document.getElementById('solucion').showModal();
+  }
+  document.getElementById('btn-solucion').addEventListener('click', pintarSolucion);
+  document.getElementById('cerrar-solucion').addEventListener('click', function () { document.getElementById('solucion').close(); });
+
   /* ---------- Botones ---------- */
   var btnMostrar = document.getElementById('btn-mostrar');
   btnMostrar.addEventListener('click', function () {
@@ -161,6 +297,7 @@
       colocadas = {};
       guardar();
       pintar();
+      volverAlInicio();
     }
   });
 

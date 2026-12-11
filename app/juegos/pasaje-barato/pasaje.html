@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RutaSur — Compra tu pasaje</title>
+  <link rel="stylesheet" href="../../../assets/fuentes/fuentes.css">
+  <link rel="stylesheet" href="../../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../../assets/css/base.css">
+  <link rel="stylesheet" href="../../../assets/css/componentes.css">
+  <link rel="stylesheet" href="pasaje.css">
+</head>
+<body data-modo="jugar">
+  <!-- El pasaje más barato: RutaSur es una empresa de buses INVENTADA.
+       La app se ve bonita a propósito: las trampas (patrones oscuros) están en los detalles. -->
+
+  <!-- ================= Misión (fuera de la app) ================= -->
+  <header class="mision" data-solo="jugar">
+    <div class="mision__texto">
+      <p class="mision__rotulo">Misión del estudio</p>
+      <p class="mision__frase">Compren <strong>1 pasaje Fusagasugá → Bogotá</strong> para el <strong>sábado 19 a las 7:00 a. m.</strong> y paguen <strong>lo menos posible</strong>.</p>
+    </div>
+    <p class="mision__reloj" aria-live="off"><span data-icono="clock"></span><span id="reloj">0:00</span></p>
+  </header>
+
+  <!-- ================= La app de RutaSur ================= -->
+  <main class="rs" data-solo="jugar">
+    <div class="rs__barra">
+      <span class="rs__logo">Ruta<b>Sur</b></span>
+      <span class="rs__urgencia" id="urgencia"><span data-icono="hourglass"></span>Tu reserva expira en <b id="cuenta">04:59</b></span>
+    </div>
+
+    <ol class="rs__pasos" id="pasos">
+      <li>Viaje</li><li>Silla</li><li>Extras</li><li>Pago</li>
+    </ol>
+
+    <div class="rs__cuerpo">
+      <!-- Paso 1: viaje -->
+      <section class="rs__paso" data-paso="1">
+        <h1 class="rs__titulo">Fusagasugá → Bogotá</h1>
+        <p class="rs__sub">Sábado 19 de diciembre · 1 pasajero</p>
+        <div class="rs__viajes">
+          <label class="rs-viaje rs-viaje--destacado">
+            <input type="radio" name="viaje" value="plus" checked>
+            <span class="rs-viaje__sello">Recomendado</span>
+            <span class="rs-viaje__hora">7:00 a. m.</span>
+            <span class="rs-viaje__tipo">Ejecutivo Plus · wifi · silla reclinable</span>
+            <span class="rs-viaje__precio">$19.000</span>
+          </label>
+          <label class="rs-viaje">
+            <input type="radio" name="viaje" value="clasico">
+            <span class="rs-viaje__hora">7:00 a. m.</span>
+            <span class="rs-viaje__tipo">Clásico</span>
+            <span class="rs-viaje__precio">$14.000</span>
+          </label>
+          <label class="rs-viaje">
+            <input type="radio" name="viaje" value="tarde">
+            <span class="rs-viaje__hora">9:30 a. m.</span>
+            <span class="rs-viaje__tipo">Clásico</span>
+            <span class="rs-viaje__precio">$14.000</span>
+          </label>
+        </div>
+        <button class="rs-boton" data-siguiente>Continuar</button>
+      </section>
+
+      <!-- Paso 2: silla -->
+      <section class="rs__paso" data-paso="2" hidden>
+        <h1 class="rs__titulo">Tu silla</h1>
+        <p class="rs__aviso"><span data-icono="star"></span>¡Te asignamos la mejor silla del bus!</p>
+        <div class="rs-bus" id="bus" aria-label="Mapa de sillas"></div>
+        <p class="rs__leyenda"><span class="rs-muestra rs-muestra--pref"></span>Preferencial +$4.000 <span class="rs-muestra"></span>Normal <span class="rs-muestra rs-muestra--ocupada"></span>Ocupada</p>
+        <button class="rs-boton" data-siguiente>Continuar con la silla <span id="silla-nombre">3</span></button>
+      </section>
+
+      <!-- Paso 3: extras -->
+      <section class="rs__paso" data-paso="3" hidden>
+        <h1 class="rs__titulo">Mejora tu viaje</h1>
+        <label class="rs-extra">
+          <input type="checkbox" id="seguro" checked>
+          <span><strong>Seguro de viaje RutaSur</strong> · $3.500<br><small>Recomendado por 9 de cada 10 viajeros</small></span>
+        </label>
+        <div class="rs-kit">
+          <span class="rs-kit__icono" data-icono="heart"></span>
+          <p class="rs-kit__titulo">Kit viajero: cojín, cobija y snack</p>
+          <p class="rs-kit__precio">Solo $6.000</p>
+          <button class="rs-boton rs-boton--grande" id="kit-si">¡Sí, quiero viajar cómodo!</button>
+          <button class="rs-enlace" id="kit-no">No, prefiero viajar incómodo</button>
+        </div>
+      </section>
+
+      <!-- Paso 4: pago -->
+      <section class="rs__paso" data-paso="4" hidden>
+        <h1 class="rs__titulo">Datos y pago</h1>
+        <label class="rs-campo"><span>Nombre del pasajero</span><input id="nombre" autocomplete="off" placeholder="Como aparece en tu documento"></label>
+        <fieldset class="rs-pagos">
+          <legend>Medio de pago</legend>
+          <label class="rs-pago"><input type="radio" name="pago" value="tarjeta" checked> Tarjeta de crédito o débito <small>Aplica tarifa de servicio</small></label>
+          <details class="rs-otros">
+            <summary>Ver otros medios de pago</summary>
+            <label class="rs-pago"><input type="radio" name="pago" value="transferencia"> Transferencia bancaria</label>
+          </details>
+        </fieldset>
+        <label class="rs-check"><input type="checkbox" id="terminos"> Acepto los términos y condiciones</label>
+        <label class="rs-check rs-check--chico"><input type="checkbox" id="plus" checked> Activar RutaSur Plus: sillas preferenciales gratis por $9.900 al mes</label>
+        <label class="rs-check rs-check--chico"><input type="checkbox" id="ofertas"> No quiero dejar de recibir ofertas</label>
+        <p class="rs__error" id="error-pago" hidden></p>
+        <button class="rs-boton" id="pagar">Pagar</button>
+      </section>
+    </div>
+
+    <aside class="rs__resumen" aria-live="polite">
+      <p class="rs__resumen-titulo">Tu compra</p>
+      <dl id="resumen"></dl>
+      <p class="rs__total"><span>Total</span><strong id="total">$0</strong></p>
+    </aside>
+  </main>
+
+  <!-- Ventana de urgencia falsa (aparece al llegar a los extras) -->
+  <dialog class="rs-modal" id="modal">
+    <span class="rs-modal__icono" data-icono="triangle-alert"></span>
+    <p class="rs-modal__titulo">¡Solo quedan 2 sillas!</p>
+    <p>14 personas están viendo este viaje ahora mismo.</p>
+    <button class="rs-boton" id="modal-ok">Entendido, me apuro</button>
+  </dialog>
+
+  <!-- ================= Resultado ================= -->
+  <main class="resultado" data-solo="listo">
+    <p class="resultado__rotulo">¡Compra lista! Levanten la mano y muestren esta pantalla.</p>
+    <p class="resultado__total">Pagaron <strong id="r-total">$0</strong></p>
+    <p class="resultado__tiempo">en <strong id="r-tiempo">0:00</strong> · el mínimo posible era <strong>$14.000</strong></p>
+    <div class="resultado__caidas" id="r-caidas"></div>
+    <div class="resultado__acciones">
+      <a class="boton boton--primario" href="#trampas"><span data-icono="eye"></span>Ver todas las trampas</a>
+      <button class="boton boton--secundario" id="otra-vez"><span data-icono="rotate-ccw"></span>Jugar de nuevo</button>
+    </div>
+  </main>
+
+  <!-- ================= Las trampas, explicadas (para proyectar) ================= -->
+  <main class="trampas" data-solo="trampas">
+    <header class="trampas__cabeza">
+      <p class="trampas__rotulo">El pasaje más barato</p>
+      <h1>Las 8 trampas de RutaSur</h1>
+      <p>Se llaman <strong>patrones oscuros</strong>: diseño que engaña a la persona para que haga algo que no quería. Funcionan porque nadie lee todo: escaneamos.</p>
+    </header>
+    <ol class="trampas__lista" id="lista-trampas"></ol>
+    <div class="resultado__acciones">
+      <a class="boton boton--secundario" href="#"><span data-icono="arrow-left"></span>Volver a la app</a>
+    </div>
+  </main>
+
+  <script src="../../../assets/iconos/iconos.js"></script>
+  <script src="../../../assets/js/utilidades.js"></script>
+  <script src="pasaje.js"></script>
+</body>
+</html>

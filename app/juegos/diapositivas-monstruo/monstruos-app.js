@@ -5,6 +5,7 @@
 
   var $ = function (id) { return document.getElementById(id); };
   var actual = null;
+  var rescatada = false;   // muestra la versión corregida (para el cierre)
 
   $('pestanas').innerHTML = Monstruos.lista.map(function (m) {
     return '<button data-id="' + m.id + '" aria-label="Monstruo ' + m.id + ': ' + m.tema + '">' + m.id + '</button>';
@@ -13,7 +14,9 @@
   function mostrar(id) {
     actual = Monstruos.lista.filter(function (m) { return m.id === id; })[0] || Monstruos.lista[0];
     $('lienzo').innerHTML = '';
-    $('lienzo').appendChild(Monstruos.crear(actual));
+    $('lienzo').appendChild(Monstruos.crear(actual, rescatada));
+    $('mon-tarea').hidden = !actual.tarea;
+    $('mon-tarea').textContent = actual.tarea || '';
     $('mon-numero').textContent = 'Monstruo ' + actual.id + ' de ' + Monstruos.lista.length;
     $('mon-tema').textContent = actual.tema;
     $('mon-pecados').innerHTML = actual.pecados.map(function (p) { return '<li>' + Util.escapar(p) + '</li>'; }).join('');
@@ -45,6 +48,12 @@
   $('pestanas').addEventListener('click', function (ev) {
     var b = ev.target.closest('[data-id]');
     if (b) mostrar(Number(b.dataset.id));
+  });
+  $('btn-rescate').addEventListener('click', function () {
+    rescatada = !rescatada;
+    this.setAttribute('aria-pressed', String(rescatada));
+    this.lastElementChild.textContent = rescatada ? 'Ver el monstruo' : 'Ver la versión rescatada';
+    mostrar(actual.id);
   });
   $('btn-copiar').addEventListener('click', function () {
     copiar(actual.textos).then(function (ok) {
