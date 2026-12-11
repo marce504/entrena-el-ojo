@@ -1,0 +1,32 @@
+/* juego.css — Estructura común de los juegos: barra arriba, área de juego que llena la pantalla. */
+
+.pagina-juego {
+  height: 100vh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  overflow: hidden;
+  background: var(--color-superficie);
+}
+
+/* Área que contiene un lienzo de tamaño fijo escalado con Util.escalarLienzo */
+.area-lienzo { position: relative; overflow: hidden; }
+.lienzo { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
+
+/* Panel de instrucciones o resultado, centrado */
+.pantalla-mensaje {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacio-3);
+  padding: var(--espacio-5);
+  text-align: center;
+}
+.pantalla-mensaje h2 { font-size: var(--texto-6); max-width: 18ch; }
+.pantalla-mensaje p { font-size: var(--texto-2); color: var(--color-texto-suave); }
+.pantalla-mensaje .acciones { display: flex; flex-wrap: wrap; gap: var(--espacio-1); justify-content: center; }
+.boton--grande { min-height: 64px; padding: var(--espacio-2) var(--espacio-4); font-size: var(--texto-2); }
+
+.ayuda-teclas { font-size: var(--texto-base); color: var(--color-texto-suave); }

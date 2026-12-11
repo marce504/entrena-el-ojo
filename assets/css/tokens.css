@@ -1,0 +1,130 @@
+/* =========================================================
+ * tokens.css — Las decisiones de diseño del taller, tomadas una sola vez.
+ * Todo el material lee de aquí. Cambia un valor y cambia todo.
+ * Contraste medido contra blanco (#FFFFFF) salvo que se indique otra cosa.
+ * ========================================================= */
+
+:root {
+  /* ---------- Color: neutros (escala 50–900, gris violáceo frío) ---------- */
+  --neutro-0:   #FFFFFF;
+  --neutro-50:  #F7F6FB;
+  --neutro-100: #F3F2F8;   /* superficie */
+  --neutro-200: #E4E2EE;   /* bordes decorativos */
+  --neutro-300: #C9C6D9;
+  --neutro-400: #8C8AA3;   /* 3.3:1 — bordes de componentes (mín. 3:1) */
+  --neutro-500: #6B6688;   /* 5.4:1 — texto terciario */
+  --neutro-600: #5A5578;
+  --neutro-700: #4A4668;   /* 8.9:1 — texto secundario */
+  --neutro-800: #2E2A47;
+  --neutro-900: #16132B;   /* 18:1 — tinta */
+
+  /* ---------- Color: marca ---------- */
+  --violeta-50:  #F1EEFF;
+  --violeta-100: #E3DDFF;
+  --violeta-500: #5B3DF5;  /* 6.1:1 — primario */
+  --violeta-700: #4327D9;  /* 8.3:1 — primario al pasar el cursor */
+  --violeta-900: #24157A;
+
+  --lima-300: #DDF78F;
+  --lima-500: #C6F24E;     /* acento: solo como fondo con tinta encima (14:1) */
+  --lima-700: #8DB31A;
+
+  /* ---------- Color: estados (cada uno con su fondo suave) ---------- */
+  --exito:             #0E7A4E;  /* 5.4:1 */
+  --exito-suave:       #E3F4EC;
+  --error:             #C42B2B;  /* 5.6:1 */
+  --error-suave:       #FCE9E9;
+  --advertencia:       #8A5800;  /* 6.0:1 — para texto */
+  --advertencia-fondo: #FFB21E;  /* con tinta encima: 10:1 */
+  --advertencia-suave: #FFF4DB;
+  --info:              #1F5FCC;  /* 5.9:1 */
+  --info-suave:        #E6EEFB;
+
+  /* ---------- Roles (lo que usan los componentes) ---------- */
+  --color-fondo:        var(--neutro-0);
+  --color-superficie:   var(--neutro-100);
+  --color-texto:        var(--neutro-900);
+  --color-texto-suave:  var(--neutro-700);
+  --color-texto-tenue:  var(--neutro-500);
+  --color-borde:        var(--neutro-200);
+  --color-borde-fuerte: var(--neutro-400);
+  --color-primario:     var(--violeta-500);
+  --color-primario-hover: var(--violeta-700);
+  --color-primario-suave: var(--violeta-50);
+  --color-sobre-primario: var(--neutro-0);
+  --color-acento:       var(--lima-500);
+  --color-sobre-acento: var(--neutro-900);
+  --color-oscuro:       var(--neutro-900);  /* paneles oscuros */
+  --color-sobre-oscuro: var(--neutro-0);
+  --color-foco:         var(--violeta-500);
+
+  /* ---------- Colores por defecto de los equipos (todos ≥5.3:1 con blanco) ---------- */
+  --equipo-1: #5B3DF5;  /* violeta */
+  --equipo-2: #C2187A;  /* magenta */
+  --equipo-3: #0B6B75;  /* petróleo */
+  --equipo-4: #B23E14;  /* teja */
+  --equipo-5: #1F5FCC;  /* cobalto */
+  --equipo-6: #0E7A4E;  /* verde */
+
+  /* ---------- Tipografía ---------- */
+  --fuente-titulos: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --fuente-texto:   'Source Sans 3', 'Segoe UI', system-ui, sans-serif;
+  --fuente-codigo:  'IBM Plex Mono', Consolas, monospace;
+
+  /* Escala ×1.25 para pantallas (base 16 px) */
+  --texto-base: 16px;  /* nada por debajo de esto */
+  --texto-1:   20px;
+  --texto-2:   25px;
+  --texto-3:   31px;
+  --texto-4:   39px;
+  --texto-5:   49px;
+  --texto-6:   61px;
+  --texto-7:   76px;
+  --texto-8:   95px;
+
+  /* Escala ×1.25 para diapositivas (lienzo 1920 × 1080, base 28 px) */
+  --diapo-base: 28px;
+  --diapo-1:  35px;
+  --diapo-2:  44px;
+  --diapo-3:  55px;
+  --diapo-4:  69px;
+  --diapo-5:  86px;
+  --diapo-6: 108px;
+  --diapo-7: 135px;
+  --diapo-8: 169px;
+  --diapo-9: 211px;
+
+  --interlineado-titulo: 1.1;
+  --interlineado-texto:  1.5;
+  --ancho-lectura: 65ch;   /* entre 45 y 75 caracteres */
+
+  /* ---------- Espacio: sistema de 8 (4 para ajustes finos) ---------- */
+  --espacio-05: 4px;
+  --espacio-1:  8px;
+  --espacio-2: 16px;
+  --espacio-3: 24px;
+  --espacio-4: 32px;
+  --espacio-5: 48px;
+  --espacio-6: 64px;
+  --espacio-7: 96px;
+  --espacio-8: 128px;
+
+  /* ---------- Forma ---------- */
+  --radio-1: 4px;
+  --radio-2: 8px;
+  --radio-3: 16px;
+  --radio-4: 24px;
+  --radio-pildora: 999px;
+  --borde: 1px solid var(--color-borde);
+  --borde-fuerte: 2px solid var(--color-borde-fuerte);
+  --sombra-1: 0 1px 2px rgba(22, 19, 43, 0.08), 0 2px 8px rgba(22, 19, 43, 0.06);
+  --sombra-2: 0 4px 16px rgba(22, 19, 43, 0.10), 0 16px 48px rgba(22, 19, 43, 0.08);
+
+  /* ---------- Tamaños de toque (Ley de Fitts) ---------- */
+  --toque-min: 48px;
+
+  /* ---------- Movimiento ---------- */
+  --duracion-rapida: 120ms;
+  --duracion-media: 240ms;
+  --curva: cubic-bezier(0.2, 0.7, 0.2, 1);
+}

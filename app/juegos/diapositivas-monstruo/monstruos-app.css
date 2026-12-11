@@ -1,0 +1,26 @@
+/* monstruos-app.css — Visor de las diapositivas monstruo (los monstruos están en assets/css/monstruos.css). */
+
+.mon { display: grid; grid-template-columns: minmax(0, 1fr) 360px; min-height: 0; }
+
+.mon-pestanas { display: flex; gap: var(--espacio-05); margin-left: var(--espacio-2); }
+.mon-pestanas button {
+  min-width: var(--toque-min); min-height: 40px;
+  border: 2px solid var(--color-borde-fuerte);
+  border-radius: var(--radio-2);
+  background: var(--color-fondo);
+  font: inherit; font-weight: 700;
+  cursor: pointer;
+}
+.mon-pestanas button:hover { border-color: var(--color-primario); }
+.mon-pestanas button[aria-current='true'] { border-color: var(--color-primario); background: var(--color-primario); color: var(--color-sobre-primario); }
+
+.mon-panel { display: flex; flex-direction: column; gap: var(--espacio-2); padding: var(--espacio-3); border-left: var(--borde); overflow-y: auto; }
+.mon-panel__tema { font-size: var(--texto-4); line-height: 1.15; }
+.mon-panel__ayuda { color: var(--color-texto-suave); }
+
+.mon-pistas { padding: var(--espacio-2); border-radius: var(--radio-2); background: var(--color-superficie); }
+.mon-pistas summary { font-weight: 700; cursor: pointer; }
+.mon-pistas ul { margin: var(--espacio-1) 0 0; padding-left: var(--espacio-3); display: flex; flex-direction: column; gap: var(--espacio-05); }
+
+.mon-reglas { margin-top: auto; padding: var(--espacio-2); border-radius: var(--radio-2); background: var(--color-acento); color: var(--color-sobre-acento); }
+.mon-reglas__titulo { font-weight: 700; }

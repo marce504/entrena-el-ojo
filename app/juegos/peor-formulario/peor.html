@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Regístrate en VeciRed</title>
+  <link rel="stylesheet" href="../../../assets/fuentes/fuentes.css">
+  <link rel="stylesheet" href="../../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../../assets/css/base.css">
+  <link rel="stylesheet" href="../../../assets/css/componentes.css">
+  <link rel="stylesheet" href="peor.css">
+</head>
+<body data-modo="mal">
+  <!-- ============ El peor formulario (VeciRed, red vecinal inventada) ============ -->
+  <main class="mal" data-solo="mal">
+    <div class="mal__caja">
+      <h1 class="mal__titulo">Bienvenido a VeciRed!!</h1>
+      <p class="mal__sub">Por favor diligencie TODOS los campos del formulario para poder continuar con el proceso de registro en la plataforma.</p>
+      <p class="mal__error" id="mal-error" hidden></p>
+
+      <form id="form-mal" novalidate autocomplete="off">
+        <div class="mal__fila">
+          <input class="mal__campo" name="nombres" placeholder="Nombres">
+          <input class="mal__campo" name="apellidos" placeholder="Apellidos">
+        </div>
+        <input class="mal__campo" name="correo" placeholder="E-mail">
+        <input class="mal__campo" name="celular" placeholder="Móvil">
+        <input class="mal__campo" name="nacimiento" placeholder="F. Nac.">
+        <input class="mal__campo" name="clave" type="password" placeholder="Password">
+        <input class="mal__campo" name="clave2" type="password" placeholder="Repetir">
+        <input class="mal__campo mal__campo--corto" name="suma" placeholder="7+5=?">
+        <label class="mal__check"><input type="checkbox" name="publicidad"> No deseo dejar de recibir publicidad de aliados</label>
+        <label class="mal__check"><input type="checkbox" name="terminos"> Acepto T&amp;C</label>
+        <p class="mal__reglas" id="mal-reglas" hidden>*La contraseña debe tener mín. 10 caracteres, 1 mayúscula, 1 número y 1 símbolo. La fecha en formato DD/MM/AAAA. Móvil sin espacios.</p>
+
+        <div class="mal__botones">
+          <button type="button" class="mal__cancelar" id="btn-cancelar">CANCELAR</button>
+          <button type="submit" class="mal__enviar">enviar</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <!-- ============ Lo lograron ============ -->
+  <main class="listo" data-solo="listo">
+    <span class="listo__icono" data-icono="circle-check"></span>
+    <h1>¡Cuenta creada!</h1>
+    <p class="listo__dato">Tiempo: <strong id="listo-tiempo"></strong> · Intentos: <strong id="listo-intentos"></strong></p>
+    <p class="listo__aviso">Levanten la mano y muéstrenle esta pantalla a la facilitadora.</p>
+    <button class="boton boton--secundario" id="btn-ver-bien"><span data-icono="eye"></span>Ver cómo debió ser</button>
+  </main>
+
+  <!-- ============ La versión arreglada (para la discusión) ============ -->
+  <main class="bien" data-solo="bien">
+    <form class="bien__caja" id="form-bien" novalidate>
+      <p class="rotulo">VeciRed · Crear cuenta</p>
+      <h1 class="bien__titulo">Únete a tu red de vecinos</h1>
+      <p class="bien__sub">Te toma un minuto. Todos los campos son obligatorios.</p>
+
+      <div class="bien__fila">
+        <div class="campo"><label class="campo__etiqueta" for="b-nombres">Nombres</label><input class="campo__control" id="b-nombres" name="nombres" autocomplete="given-name"></div>
+        <div class="campo"><label class="campo__etiqueta" for="b-apellidos">Apellidos</label><input class="campo__control" id="b-apellidos" name="apellidos" autocomplete="family-name"></div>
+      </div>
+      <div class="campo"><label class="campo__etiqueta" for="b-correo">Correo</label><input class="campo__control" id="b-correo" name="correo" type="email" autocomplete="email"><p class="bien__ayuda" data-error-de="correo"></p></div>
+      <div class="campo"><label class="campo__etiqueta" for="b-celular">Celular</label><input class="campo__control" id="b-celular" name="celular" type="tel" inputmode="numeric" autocomplete="tel" placeholder="310 555 0198"><p class="bien__ayuda" data-error-de="celular"></p></div>
+      <div class="campo"><label class="campo__etiqueta" for="b-nacimiento">Fecha de nacimiento</label><input class="campo__control" id="b-nacimiento" name="nacimiento" type="date"></div>
+      <div class="campo">
+        <label class="campo__etiqueta" for="b-clave">Contraseña</label>
+        <input class="campo__control" id="b-clave" name="clave" type="password" autocomplete="new-password" aria-describedby="b-reglas">
+        <ul class="bien__reglas" id="b-reglas">
+          <li data-regla="largo">Mínimo 8 caracteres</li>
+          <li data-regla="numero">Al menos un número</li>
+        </ul>
+      </div>
+      <label class="bien__check"><input type="checkbox" name="terminos"> Acepto los <span class="bien__enlace">términos y condiciones</span></label>
+      <p class="bien__ayuda" data-error-de="terminos"></p>
+
+      <button type="submit" class="boton boton--primario bien__enviar">Crear mi cuenta</button>
+      <button type="button" class="boton boton--terciario" id="btn-volver-mal">Volver al formulario malo</button>
+    </form>
+  </main>
+
+  <script src="../../../assets/iconos/iconos.js"></script>
+  <script src="../../../assets/js/utilidades.js"></script>
+  <script src="peor.js"></script>
+</body>
+</html>

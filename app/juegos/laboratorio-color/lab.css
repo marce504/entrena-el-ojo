@@ -1,0 +1,112 @@
+/* lab.css — Laboratorio de color: tres columnas (paleta, vista previa, contraste). */
+
+body { min-height: 100vh; background: var(--color-superficie); }
+.lab-guardar .campo__control { min-width: 180px; font-size: var(--texto-base); }
+
+.lab {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr) 420px;
+  gap: var(--espacio-2);
+  padding: var(--espacio-2);
+}
+.lab-col { display: flex; flex-direction: column; gap: var(--espacio-2); padding: var(--espacio-3); border-radius: var(--radio-3); background: var(--color-fondo); min-width: 0; }
+.lab-titulo { font-size: var(--texto-2); }
+.lab-subtitulo { font-family: var(--fuente-texto); font-size: var(--texto-base); font-weight: 700; margin-top: var(--espacio-1); }
+.lab-ayuda { font-size: var(--texto-base); color: var(--color-texto-suave); font-weight: 400; }
+
+/* ---------- Roles ---------- */
+.lab-roles { display: flex; flex-direction: column; gap: var(--espacio-05); }
+.lab-rol {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 96px;
+  align-items: center;
+  gap: var(--espacio-1);
+  padding: var(--espacio-05) var(--espacio-1);
+  border: 2px solid transparent;
+  border-radius: var(--radio-2);
+  cursor: pointer;
+}
+.lab-rol:hover { background: var(--neutro-50); }
+.lab-rol.es-activo { border-color: var(--color-primario); background: var(--color-primario-suave); }
+.lab-rol input[type='radio'] { position: absolute; opacity: 0; pointer-events: none; }
+.lab-rol input[type='color'] { width: 48px; height: 48px; padding: 0; border: 2px solid var(--color-borde-fuerte); border-radius: var(--radio-2); background: none; cursor: pointer; }
+.lab-rol__nombre { font-weight: 600; font-size: var(--texto-base); line-height: 1.2; }
+.lab-rol__nombre small { display: block; font-weight: 400; color: var(--color-texto-suave); }
+.lab-rol__hex { width: 96px; min-height: 40px; padding: 4px 8px; font-family: var(--fuente-codigo); font-size: var(--texto-base); border: 2px solid var(--color-borde-fuerte); border-radius: var(--radio-1); }
+.lab-rol__hex[aria-invalid='true'] { border-color: var(--error); }
+
+.lab-foto { display: flex; flex-direction: column; gap: var(--espacio-1); padding-top: var(--espacio-2); border-top: var(--borde); }
+.lab-foto__cabeza { display: flex; align-items: center; justify-content: space-between; gap: var(--espacio-1); }
+.lab-foto__lienzo { width: 100%; height: auto; border-radius: var(--radio-2); cursor: crosshair; }
+
+/* ---------- Vista previa ---------- */
+.lab-col--centro { align-items: center; }
+.lab-vista__cabeza { align-self: stretch; display: flex; justify-content: space-between; align-items: center; }
+.lab-interruptor { display: inline-flex; align-items: center; gap: var(--espacio-1); font-size: var(--texto-base); font-weight: 600; cursor: pointer; }
+.lab-interruptor input { width: 20px; height: 20px; accent-color: var(--color-primario); }
+
+.lab-sim { display: flex; flex-wrap: wrap; gap: var(--espacio-05); padding: var(--espacio-05); border-radius: var(--radio-2); background: var(--color-superficie); }
+.lab-sim__op { min-height: 40px; padding: 0 var(--espacio-2); border: 0; border-radius: var(--radio-1); background: transparent; font-size: var(--texto-base); font-weight: 600; color: var(--color-texto-suave); cursor: pointer; }
+.lab-sim__op:hover { color: var(--color-texto); }
+.lab-sim__op.es-activa { background: var(--color-fondo); color: var(--color-primario); box-shadow: var(--sombra-1); }
+
+.lab-vista { display: flex; justify-content: center; }
+
+/* El teléfono lee sus colores de variables que pone lab.js */
+.tel {
+  width: 320px;
+  border: 8px solid var(--neutro-900);
+  border-radius: 32px;
+  overflow: hidden;
+  background: var(--p-fondo);
+  color: var(--p-texto);
+  font-size: 16px;
+  line-height: 1.35;
+}
+.tel .icono { width: 20px; height: 20px; }
+.tel__cabeza { display: flex; align-items: center; justify-content: space-between; padding: 16px; background: var(--p-primario); color: var(--p-sobre-primario); font-size: 20px; }
+.tel__cuerpo { display: flex; flex-direction: column; gap: 8px; padding: 16px; }
+.tel__buscar { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border: 2px solid color-mix(in srgb, var(--p-texto) 30%, var(--p-fondo)); border-radius: 8px; color: color-mix(in srgb, var(--p-texto) 75%, var(--p-fondo)); }
+.tel__chips { display: flex; gap: 8px; }
+.tel__chip { padding: 4px 12px; border-radius: 999px; border: 2px solid var(--p-primario); color: var(--p-texto); font-size: 14px; font-weight: 600; }
+.tel__chip.es-activo { background: var(--p-primario); color: var(--p-sobre-primario); }
+.tel__producto { position: relative; display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: 12px; background: color-mix(in srgb, var(--p-texto) 6%, var(--p-fondo)); }
+.tel__foto { width: 56px; height: 56px; flex: none; border-radius: 8px; background: color-mix(in srgb, var(--p-primario) 25%, var(--p-fondo)); }
+.tel__foto--2 { background: color-mix(in srgb, var(--p-acento) 35%, var(--p-fondo)); }
+.tel__oferta { position: absolute; top: 8px; right: 8px; padding: 2px 8px; border-radius: 4px; background: var(--p-acento); color: var(--p-sobre-acento); font-size: 14px; font-weight: 700; }
+.tel__alerta { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 8px; font-size: 14px; font-weight: 600; }
+.tel__alerta--exito { color: var(--p-exito); background: color-mix(in srgb, var(--p-exito) 12%, var(--p-fondo)); }
+.tel__alerta--error { color: var(--p-error); background: color-mix(in srgb, var(--p-error) 12%, var(--p-fondo)); }
+.tel__boton { margin-top: 8px; padding: 14px; border-radius: 12px; background: var(--p-acento); color: var(--p-sobre-acento); text-align: center; font-weight: 700; font-size: 18px; }
+.tel__nav { display: flex; justify-content: space-around; padding: 12px; background: var(--p-primario); color: var(--p-sobre-primario); }
+
+/* Barra de proporción */
+.lab-proporcion { display: flex; width: 100%; max-width: 480px; height: 56px; border-radius: var(--radio-2); overflow: hidden; border: 2px solid var(--neutro-900); }
+.lab-proporcion__b { display: flex; flex-direction: column; justify-content: center; padding: 0 var(--espacio-1); font-weight: 700; font-size: var(--texto-base); line-height: 1.1; overflow: hidden; white-space: nowrap; }
+.lab-proporcion__b small { font-weight: 400; font-size: var(--texto-base); }
+
+/* ---------- Contraste ---------- */
+.lab-tabla { width: 100%; border-collapse: collapse; font-size: var(--texto-base); }
+.lab-tabla th { text-align: left; padding: var(--espacio-05) var(--espacio-05) var(--espacio-1); color: var(--color-texto-suave); font-weight: 600; border-bottom: var(--borde); }
+.lab-tabla td { padding: var(--espacio-05); border-bottom: var(--borde); vertical-align: middle; }
+.lab-muestra { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 32px; margin-right: var(--espacio-1); border-radius: var(--radio-1); font-weight: 700; box-shadow: inset 0 0 0 1px rgba(22, 19, 43, 0.15); vertical-align: middle; }
+.lab-relacion { font-family: var(--fuente-codigo); font-weight: 500; white-space: nowrap; }
+.lab-nota { display: inline-flex; align-items: center; gap: 2px; padding: 2px 6px; border-radius: var(--radio-1); font-weight: 700; white-space: nowrap; }
+.lab-nota .icono { width: 16px; height: 16px; }
+.lab-nota--si { background: var(--exito-suave); color: var(--exito); }
+.lab-nota--no { background: var(--error-suave); color: var(--error); }
+.lab-nota--medio { background: var(--advertencia-suave); color: var(--advertencia); }
+
+.lab-escala { display: grid; grid-template-columns: repeat(10, 1fr); border-radius: var(--radio-2); overflow: hidden; }
+.lab-escala span { display: flex; align-items: flex-end; justify-content: center; height: 56px; padding-bottom: 4px; font-size: var(--texto-base); font-weight: 600; }
+
+.lab-armonias { display: flex; flex-direction: column; gap: var(--espacio-1); }
+.lab-armonia { display: grid; grid-template-columns: 136px 1fr; align-items: center; gap: var(--espacio-1); font-size: var(--texto-base); }
+.lab-armonia__colores { display: flex; gap: var(--espacio-05); }
+.lab-armonia__colores button { flex: 1; height: 40px; border: 2px solid transparent; border-radius: var(--radio-1); cursor: pointer; box-shadow: inset 0 0 0 1px rgba(22, 19, 43, 0.15); }
+.lab-armonia__colores button:hover { border-color: var(--neutro-900); }
+
+@media (max-width: 1280px) {
+  .lab { grid-template-columns: 340px minmax(0, 1fr); }
+  .lab-col:last-child { grid-column: 1 / -1; }
+}

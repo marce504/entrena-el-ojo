@@ -1,0 +1,314 @@
+/* lab.js — Laboratorio de color: roles, 60-30-10 en vivo, contraste WCAG, daltonismo,
+ * escala 50–900, armonías y colores tomados de una foto. */
+(function () {
+  'use strict';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var C = Util.Color;
+  var CLAVE = 'entrena-el-ojo:laboratorio';
+
+  var ROLES = [
+    { id: 'fondo', nombre: 'Fondo', ayuda: 'Neutro claro · 60 %' },
+    { id: 'texto', nombre: 'Texto', ayuda: 'Neutro oscuro' },
+    { id: 'primario', nombre: 'Primario', ayuda: 'Marca · 30 %' },
+    { id: 'acento', nombre: 'Acento', ayuda: 'Lo que se toca · 10 %' },
+    { id: 'exito', nombre: 'Éxito', ayuda: 'Estado' },
+    { id: 'error', nombre: 'Error', ayuda: 'Estado' },
+    { id: 'advertencia', nombre: 'Advertencia', ayuda: 'Estado' },
+    { id: 'info', nombre: 'Información', ayuda: 'Estado' }
+  ];
+
+  var PRESETS = {
+    taller: { nombre: 'Tinta eléctrica (la del taller)', colores: { fondo: '#FFFFFF', texto: '#16132B', primario: '#5B3DF5', acento: '#C6F24E', exito: '#0E7A4E', error: '#C42B2B', advertencia: '#8A5800', info: '#1F5FCC' } },
+    niebla: { nombre: 'Bosque de niebla', colores: { fondo: '#F4F7F5', texto: '#13261D', primario: '#1F6E4A', acento: '#FF8A3D', exito: '#1B7A3E', error: '#B3261E', advertencia: '#8A5300', info: '#1D5FA8' } },
+    mal: { nombre: 'Ejemplo con problemas', colores: { fondo: '#FFFFFF', texto: '#9E9E9E', primario: '#7FD1FF', acento: '#FFE14D', exito: '#7ED957', error: '#FF6B6B', advertencia: '#FFC94D', info: '#8EC9FF' } }
+  };
+
+  var guardado = Util.Almacen.leer(CLAVE, null);
+  var colores = Object.assign({}, PRESETS.taller.colores, guardado && guardado.colores);
+  var activo = 'primario';
+
+  /* ---------- Utilidades de color ---------- */
+  function mezclar(a, b, t) { // t = cuánto de b
+    var x = C.hexARgb(a), y = C.hexARgb(b);
+    return '#' + [0, 1, 2].map(function (i) { return Math.round(x[i] + (y[i] - x[i]) * t).toString(16).padStart(2, '0'); }).join('').toUpperCase();
+  }
+  function aHsl(hex) {
+    var rgb = C.hexARgb(hex).map(function (v) { return v / 255; });
+    var max = Math.max.apply(null, rgb), min = Math.min.apply(null, rgb), l = (max + min) / 2, h = 0, s = 0, d = max - min;
+    if (d) {
+      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+      if (max === rgb[0]) h = (rgb[1] - rgb[2]) / d + (rgb[1] < rgb[2] ? 6 : 0);
+      else if (max === rgb[1]) h = (rgb[2] - rgb[0]) / d + 2;
+      else h = (rgb[0] - rgb[1]) / d + 4;
+      h *= 60;
+    }
+    return [h, s, l];
+  }
+  function deHsl(h, s, l) {
+    h = ((h % 360) + 360) % 360;
+    var k = function (n) { return (n + h / 30) % 12; };
+    var a = s * Math.min(l, 1 - l);
+    var f = function (n) { return l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1))); };
+    return '#' + [f(0), f(8), f(4)].map(function (v) { return Math.round(v * 255).toString(16).padStart(2, '0'); }).join('').toUpperCase();
+  }
+  // Texto que mejor se lee sobre un fondo: blanco o el color de texto de la paleta
+  function sobre(fondo) {
+    return C.contraste(fondo, '#FFFFFF') >= C.contraste(fondo, colores.texto) ? '#FFFFFF' : colores.texto;
+  }
+
+  /* ---------- Roles ---------- */
+  function pintarRoles() {
+    $('roles').innerHTML = ROLES.map(function (r) {
+      return '<label class="lab-rol' + (r.id === activo ? ' es-activo' : '') + '" data-rol="' + r.id + '">' +
+        '<input type="radio" name="rol" value="' + r.id + '"' + (r.id === activo ? ' checked' : '') + '>' +
+        '<input type="color" value="' + colores[r.id] + '" aria-label="Color ' + r.nombre + '">' +
+        '<span class="lab-rol__nombre">' + r.nombre + '<small>' + r.ayuda + '</small></span>' +
+        '<input class="lab-rol__hex" value="' + colores[r.id] + '" maxlength="7" spellcheck="false" aria-label="Hexadecimal ' + r.nombre + '">' +
+      '</label>';
+    }).join('');
+  }
+
+  function fijarActivo(id) {
+    activo = id;
+    document.querySelectorAll('.lab-rol').forEach(function (el) { el.classList.toggle('es-activo', el.dataset.rol === id); });
+  }
+
+  function fijarColor(rol, hex, desdeHex) {
+    colores[rol] = hex;
+    var fila = document.querySelector('.lab-rol[data-rol="' + rol + '"]');
+    if (fila) {
+      fila.querySelector('input[type="color"]').value = hex;
+      if (!desdeHex) fila.querySelector('.lab-rol__hex').value = hex;
+    }
+    Util.Almacen.guardar(CLAVE, { colores: colores });
+    pintar();
+  }
+
+  $('roles').addEventListener('input', function (ev) {
+    var fila = ev.target.closest('.lab-rol');
+    if (!fila) return;
+    var rol = fila.dataset.rol;
+    if (ev.target.type === 'color') { fijarActivo(rol); fijarColor(rol, ev.target.value.toUpperCase()); }
+    if (ev.target.classList.contains('lab-rol__hex')) {
+      var hex = C.normalizarHex(ev.target.value);
+      ev.target.setAttribute('aria-invalid', String(!hex));
+      if (hex) fijarColor(rol, hex, true);
+    }
+  });
+  $('roles').addEventListener('click', function (ev) {
+    var fila = ev.target.closest('.lab-rol');
+    if (fila) fijarActivo(fila.dataset.rol);
+  });
+
+  /* ---------- Vista previa y 60-30-10 ---------- */
+  function pintarVista() {
+    var invertir = $('chk-invertir').checked;
+    var fondo = invertir ? colores.acento : colores.fondo;
+    var acento = invertir ? colores.fondo : colores.acento;
+    var tel = $('tel').style;
+    tel.setProperty('--p-fondo', fondo);
+    tel.setProperty('--p-texto', sobre(fondo) === '#FFFFFF' && invertir ? '#FFFFFF' : colores.texto);
+    tel.setProperty('--p-primario', colores.primario);
+    tel.setProperty('--p-sobre-primario', sobre(colores.primario));
+    tel.setProperty('--p-acento', acento);
+    tel.setProperty('--p-sobre-acento', sobre(acento));
+    tel.setProperty('--p-exito', colores.exito);
+    tel.setProperty('--p-error', colores.error);
+
+    var partes = invertir
+      ? [['prop-60', colores.acento, '60 %', 'acento'], ['prop-30', colores.primario, '30 %', 'secundario'], ['prop-10', colores.fondo, '10 %', 'fondo']]
+      : [['prop-60', colores.fondo, '60 %', 'dominante'], ['prop-30', colores.primario, '30 %', 'secundario'], ['prop-10', colores.acento, '10 %', 'acento']];
+    var anchos = [60, 30, 10];
+    partes.forEach(function (p, i) {
+      var el = $(p[0]);
+      el.style.flex = '0 0 ' + anchos[i] + '%';
+      el.style.background = p[1];
+      el.style.color = sobre(p[1]);
+      el.innerHTML = p[2] + (i < 2 ? '<small>' + p[3] + '</small>' : '');
+    });
+  }
+
+  document.querySelector('.lab-sim').addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-sim]');
+    if (!b) return;
+    document.querySelectorAll('.lab-sim__op').forEach(function (x) { x.classList.toggle('es-activa', x === b); });
+    $('vista').style.filter = b.dataset.sim ? 'url(#' + b.dataset.sim + ')' : '';
+  });
+  $('chk-invertir').addEventListener('change', pintarVista);
+
+  /* ---------- Contraste ---------- */
+  function nota(r, minimo, etiqueta) {
+    var ok = r >= minimo;
+    return '<span class="lab-nota lab-nota--' + (ok ? 'si' : 'no') + '">' + Iconos.svg(ok ? 'check' : 'x') + etiqueta + '</span>';
+  }
+
+  function pintarContraste() {
+    var parejas = [
+      ['Texto sobre fondo', colores.texto, colores.fondo, false],
+      ['Texto sobre primario', sobre(colores.primario), colores.primario, false],
+      ['Texto sobre acento', sobre(colores.acento), colores.acento, false],
+      ['Primario sobre fondo (enlaces)', colores.primario, colores.fondo, false],
+      ['Acento sobre fondo (bordes, íconos)', colores.acento, colores.fondo, true],
+      ['Éxito sobre fondo', colores.exito, colores.fondo, false],
+      ['Error sobre fondo', colores.error, colores.fondo, false],
+      ['Advertencia sobre fondo', colores.advertencia, colores.fondo, false],
+      ['Información sobre fondo', colores.info, colores.fondo, false]
+    ];
+    $('contraste').innerHTML = parejas.map(function (p) {
+      var r = C.contraste(p[1], p[2]);
+      // Para componentes (no texto) el mínimo es 3:1
+      var aa = p[3] ? nota(r, 3, '3:1') : (r >= 4.5 ? nota(r, 4.5, 'Sí') : (r >= 3 ? '<span class="lab-nota lab-nota--medio">' + Iconos.svg('triangle-alert') + 'Grande</span>' : nota(r, 4.5, 'No')));
+      return '<tr><td><span class="lab-muestra" style="background:' + p[2] + ';color:' + p[1] + '">Aa</span>' + p[0] + '</td>' +
+        '<td class="lab-relacion">' + r.toFixed(1) + ':1</td><td>' + aa + '</td><td>' + nota(r, 7, '') + '</td></tr>';
+    }).join('');
+  }
+
+  /* ---------- Escala 50–900 y armonías ---------- */
+  function pintarEscala() {
+    var p = colores.primario;
+    var pasos = [['50', '#FFFFFF', 0.92], ['100', '#FFFFFF', 0.84], ['200', '#FFFFFF', 0.68], ['300', '#FFFFFF', 0.48], ['400', '#FFFFFF', 0.24],
+      ['500', null, 0], ['600', '#000000', 0.16], ['700', '#000000', 0.32], ['800', '#000000', 0.48], ['900', '#000000', 0.64]];
+    $('escala').innerHTML = pasos.map(function (x) {
+      var c = x[1] ? mezclar(p, x[1], x[2]) : p;
+      return '<span style="background:' + c + ';color:' + sobre(c) + '" title="' + x[0] + ': ' + c + '">' + x[0] + '</span>';
+    }).join('');
+  }
+
+  function pintarArmonias() {
+    var hsl = aHsl(colores.primario), h = hsl[0], s = hsl[1], l = hsl[2];
+    var grupos = [
+      ['Monocromática', [deHsl(h, s, Math.min(0.92, l + 0.3)), deHsl(h, s, Math.min(0.85, l + 0.15)), deHsl(h, s, Math.max(0.1, l - 0.15))]],
+      ['Análoga', [deHsl(h - 30, s, l), deHsl(h + 30, s, l)]],
+      ['Complementaria', [deHsl(h + 180, s, l), deHsl(h + 180, s, Math.min(0.85, l + 0.25))]],
+      ['Triádica', [deHsl(h + 120, s, l), deHsl(h + 240, s, l)]]
+    ];
+    $('armonias').innerHTML = grupos.map(function (g) {
+      return '<div class="lab-armonia"><span>' + g[0] + '</span><span class="lab-armonia__colores">' +
+        g[1].map(function (c) { return '<button data-color="' + c + '" style="background:' + c + '" aria-label="Usar ' + c + ' como acento" title="' + c + '"></button>'; }).join('') +
+        '</span></div>';
+    }).join('');
+  }
+  $('armonias').addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-color]');
+    if (b) { fijarColor('acento', b.dataset.color); Util.aviso('Acento: ' + b.dataset.color, 'palette'); }
+  });
+
+  /* ---------- Foto: clic para tomar un color en el rol activo ---------- */
+  $('archivo-foto').addEventListener('change', function () {
+    var archivo = this.files[0];
+    if (!archivo) return;
+    var img = new Image();
+    img.onload = function () {
+      var lienzo = $('foto');
+      var ancho = 720, alto = Math.round(img.height * ancho / img.width);
+      lienzo.width = ancho; lienzo.height = alto;
+      lienzo.getContext('2d').drawImage(img, 0, 0, ancho, alto);
+      lienzo.hidden = false;
+      URL.revokeObjectURL(img.src);
+    };
+    img.src = URL.createObjectURL(archivo);
+  });
+  $('foto').addEventListener('click', function (ev) {
+    var r = this.getBoundingClientRect();
+    var x = Math.floor((ev.clientX - r.left) * this.width / r.width);
+    var y = Math.floor((ev.clientY - r.top) * this.height / r.height);
+    var d = this.getContext('2d').getImageData(x, y, 1, 1).data;
+    var hex = '#' + [d[0], d[1], d[2]].map(function (v) { return v.toString(16).padStart(2, '0'); }).join('').toUpperCase();
+    fijarColor(activo, hex);
+    Util.aviso(ROLES.filter(function (x) { return x.id === activo; })[0].nombre + ': ' + hex, 'pipette');
+  });
+
+  /* ---------- Paletas guardadas y equipos ---------- */
+  function pintarSelectores() {
+    var equipos = Marcador.obtener().equipos;
+    var opciones = '<option value="">Cargar paleta…</option><option value="codigo">Pegar código de un equipo…</option>' +
+      Object.keys(PRESETS).map(function (k) { return '<option value="p:' + k + '">' + PRESETS[k].nombre + '</option>'; }).join('') +
+      equipos.filter(function (e) { return e.labColores; }).map(function (e) { return '<option value="e:' + Util.escapar(e.id) + '">' + Util.escapar(e.nombre) + '</option>'; }).join('');
+    $('sel-paleta').innerHTML = opciones;
+    $('sel-equipo').innerHTML = equipos.map(function (e) { return '<option value="' + Util.escapar(e.id) + '">' + Util.escapar(e.nombre) + '</option>'; }).join('');
+  }
+
+  $('sel-paleta').addEventListener('change', function () {
+    var v = this.value;
+    if (!v) return;
+    if (v === 'codigo') {
+      var pegado = window.prompt('Pega el código del equipo (empieza por OJO-)');
+      this.value = '';
+      if (pegado === null) return;
+      var leidos = leerCodigo(pegado);
+      if (!leidos) { Util.aviso('Ese código no está completo.', 'triangle-alert'); return; }
+      colores = Object.assign({}, colores, leidos);
+      Util.Almacen.guardar(CLAVE, { colores: colores });
+      pintarRoles();
+      pintar();
+      Util.aviso('Paleta cargada. Ahora guárdala en el equipo.', 'circle-check');
+      return;
+    }
+    var nuevos = v.indexOf('p:') === 0 ? PRESETS[v.slice(2)].colores
+      : Marcador.obtener().equipos.filter(function (e) { return e.id === v.slice(2); })[0].labColores;
+    colores = Object.assign({}, colores, nuevos);
+    Util.Almacen.guardar(CLAVE, { colores: colores });
+    pintarRoles();
+    pintar();
+    this.value = '';
+  });
+
+  $('btn-guardar').addEventListener('click', function () {
+    var id = $('sel-equipo').value;
+    var equipo = Marcador.obtener().equipos.filter(function (e) { return e.id === id; })[0];
+    if (!equipo) return;
+    Marcador.actualizarEquipo(id, {
+      color: colores.primario,
+      paleta: [colores.primario, colores.acento, colores.fondo, colores.texto],
+      labColores: Object.assign({}, colores)
+    });
+    pintarSelectores();
+    Util.aviso('Paleta guardada en ' + equipo.nombre, 'circle-check');
+  });
+
+  /* ---------- Código de paleta ----------
+   * En los computadores de los equipos (la versión publicada) el marcador no es el de la
+   * facilitadora: cada navegador guarda lo suyo. El equipo copia un código corto, lo manda
+   * por chat y la facilitadora lo pega en su laboratorio con "Pegar código de un equipo". */
+  function codigoPaleta() {
+    return 'OJO-' + ROLES.map(function (r) { return colores[r.id].slice(1).toUpperCase(); }).join('-');
+  }
+  function leerCodigo(texto) {
+    var hex = (texto || '').toUpperCase().match(/[0-9A-F]{6}/g);
+    if (!hex || hex.length < ROLES.length) return null;
+    var nuevos = {};
+    ROLES.forEach(function (r, i) { nuevos[r.id] = '#' + hex[i]; });
+    return nuevos;
+  }
+  function copiar(texto) {
+    function viejo() {
+      var t = document.createElement('textarea');
+      t.value = texto;
+      t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t);
+      t.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      t.remove();
+      return ok;
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(texto).then(function () { return true; }, viejo);
+    }
+    return Promise.resolve(viejo());
+  }
+  $('btn-codigo').addEventListener('click', function () {
+    var codigo = codigoPaleta();
+    copiar(codigo).then(function (ok) {
+      Util.aviso(ok ? 'Código copiado. Mándaselo a la facilitadora por el chat.' : 'Copia este código a mano: ' + codigo, ok ? 'circle-check' : 'triangle-alert');
+    });
+  });
+
+  /* ---------- Todo ---------- */
+  function pintar() { pintarVista(); pintarContraste(); pintarEscala(); pintarArmonias(); }
+
+  pintarRoles();
+  pintarSelectores();
+  pintar();
+})();

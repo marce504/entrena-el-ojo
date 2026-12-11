@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laboratorio de color — Entrena el ojo</title>
+  <link rel="stylesheet" href="../../../assets/fuentes/fuentes.css">
+  <link rel="stylesheet" href="../../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../../assets/css/base.css">
+  <link rel="stylesheet" href="../../../assets/css/componentes.css">
+  <link rel="stylesheet" href="lab.css">
+</head>
+<body>
+  <!-- Filtros SVG para simular deficiencias de la visión del color (aproximaciones) -->
+  <svg class="solo-lector" aria-hidden="true" focusable="false">
+    <filter id="protanopia"><feColorMatrix type="matrix" values="0.567 0.433 0 0 0  0.558 0.442 0 0 0  0 0.242 0.758 0 0  0 0 0 1 0"/></filter>
+    <filter id="deuteranopia"><feColorMatrix type="matrix" values="0.625 0.375 0 0 0  0.7 0.3 0 0 0  0 0.3 0.7 0 0  0 0 0 1 0"/></filter>
+    <filter id="tritanopia"><feColorMatrix type="matrix" values="0.95 0.05 0 0 0  0 0.433 0.567 0 0  0 0.475 0.525 0 0  0 0 0 1 0"/></filter>
+    <filter id="grises"><feColorMatrix type="saturate" values="0"/></filter>
+  </svg>
+
+  <header class="barra-app">
+    <a class="barra-app__inicio" href="../../index.html"><span data-icono="house"></span>Inicio</a>
+    <h1 class="barra-app__titulo">Laboratorio de color</h1>
+    <div class="barra-app__acciones lab-guardar">
+      <label class="solo-lector" for="sel-paleta">Cargar paleta</label>
+      <select class="campo__control" id="sel-paleta"></select>
+      <label class="solo-lector" for="sel-equipo">Equipo</label>
+      <select class="campo__control" id="sel-equipo"></select>
+      <button class="boton boton--primario" id="btn-guardar"><span data-icono="save"></span>Guardar en el equipo</button>
+      <button class="boton boton--secundario" id="btn-codigo"><span data-icono="copy"></span>Copiar código</button>
+    </div>
+  </header>
+
+  <main class="lab">
+    <!-- ============ Columna 1: roles de la paleta ============ -->
+    <section class="lab-col" aria-labelledby="t-paleta">
+      <h2 class="lab-titulo" id="t-paleta">1. Tu paleta</h2>
+      <p class="lab-ayuda">Elige el rol activo y escribe el color, usa el selector o tómalo de tu foto.</p>
+      <div class="lab-roles" id="roles" role="radiogroup" aria-label="Rol activo"></div>
+
+      <div class="lab-foto">
+        <div class="lab-foto__cabeza">
+          <h3 class="lab-subtitulo">Tomar colores de una foto</h3>
+          <label class="boton boton--secundario" for="archivo-foto"><span data-icono="image"></span>Abrir foto</label>
+          <input class="solo-lector" type="file" id="archivo-foto" accept="image/*">
+        </div>
+        <canvas class="lab-foto__lienzo" id="foto" width="360" height="200" hidden></canvas>
+        <p class="lab-ayuda" id="foto-ayuda">La foto no sale del computador. Haz clic en ella para tomar un color.</p>
+      </div>
+    </section>
+
+    <!-- ============ Columna 2: vista previa con 60-30-10 ============ -->
+    <section class="lab-col lab-col--centro" aria-labelledby="t-vista">
+      <div class="lab-vista__cabeza">
+        <h2 class="lab-titulo" id="t-vista">2. Así se ve</h2>
+        <label class="lab-interruptor"><input type="checkbox" id="chk-invertir"> Invertir (10-30-60)</label>
+      </div>
+
+      <div class="lab-sim" role="group" aria-label="Simular visión">
+        <button class="lab-sim__op es-activa" data-sim="">Normal</button>
+        <button class="lab-sim__op" data-sim="protanopia">Protanopia</button>
+        <button class="lab-sim__op" data-sim="deuteranopia">Deuteranopia</button>
+        <button class="lab-sim__op" data-sim="tritanopia">Tritanopia</button>
+        <button class="lab-sim__op" data-sim="grises">Grises</button>
+      </div>
+
+      <div class="lab-vista" id="vista">
+        <!-- Pantalla de ejemplo: app inventada "Mercadito" -->
+        <div class="tel" id="tel">
+          <div class="tel__cabeza"><span data-icono="menu"></span><b>Mercadito</b><span data-icono="shopping-cart"></span></div>
+          <div class="tel__cuerpo">
+            <div class="tel__buscar"><span data-icono="search"></span>Buscar frutas, pan, café…</div>
+            <div class="tel__chips"><span class="tel__chip es-activo">Frutas</span><span class="tel__chip">Panadería</span><span class="tel__chip">Café</span></div>
+            <div class="tel__producto"><span class="tel__foto"></span><span><b>Mango de azúcar</b><br>Libra · $6.500</span><span class="tel__oferta">−20 %</span></div>
+            <div class="tel__producto"><span class="tel__foto tel__foto--2"></span><span><b>Pan de bono</b><br>6 unidades · $9.000</span></div>
+            <div class="tel__alerta tel__alerta--exito"><span data-icono="circle-check"></span>Cupón aplicado</div>
+            <div class="tel__alerta tel__alerta--error"><span data-icono="circle-alert"></span>Revisa la dirección de entrega</div>
+            <div class="tel__boton">Pagar $48.000</div>
+          </div>
+          <div class="tel__nav"><span data-icono="house"></span><span data-icono="search"></span><span data-icono="heart"></span><span data-icono="user"></span></div>
+        </div>
+      </div>
+
+      <div class="lab-proporcion" aria-label="Proporción 60, 30 y 10">
+        <span class="lab-proporcion__b" id="prop-60">60 %<small>dominante</small></span>
+        <span class="lab-proporcion__b" id="prop-30">30 %<small>secundario</small></span>
+        <span class="lab-proporcion__b" id="prop-10">10<small>acento</small></span>
+      </div>
+    </section>
+
+    <!-- ============ Columna 3: contraste, escalas y armonías ============ -->
+    <section class="lab-col" aria-labelledby="t-contraste">
+      <h2 class="lab-titulo" id="t-contraste">3. ¿Se lee?</h2>
+      <table class="lab-tabla">
+        <thead><tr><th scope="col">Pareja</th><th scope="col">Relación</th><th scope="col">AA</th><th scope="col">AAA</th></tr></thead>
+        <tbody id="contraste"></tbody>
+      </table>
+      <p class="lab-ayuda">AA: 4.5 : 1 en texto normal; 3 : 1 en texto grande y componentes. AAA: 7 : 1.</p>
+
+      <h3 class="lab-subtitulo">Escala del primario (50–900)</h3>
+      <div class="lab-escala" id="escala"></div>
+
+      <h3 class="lab-subtitulo">Armonías del primario <span class="lab-ayuda">· clic para usar como acento</span></h3>
+      <div class="lab-armonias" id="armonias"></div>
+    </section>
+  </main>
+
+  <script src="../../../assets/iconos/iconos.js"></script>
+  <script src="../../../assets/js/utilidades.js"></script>
+  <script src="../../../assets/js/marcador-datos.js"></script>
+  <script src="lab.js"></script>
+</body>
+</html>

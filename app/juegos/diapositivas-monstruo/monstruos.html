@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diapositivas monstruo — Entrena el ojo</title>
+  <link rel="stylesheet" href="../../../assets/fuentes/fuentes.css">
+  <link rel="stylesheet" href="../../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../../assets/css/base.css">
+  <link rel="stylesheet" href="../../../assets/css/componentes.css">
+  <link rel="stylesheet" href="../../../assets/css/juego.css">
+  <link rel="stylesheet" href="../../../assets/css/monstruos.css">
+  <link rel="stylesheet" href="monstruos-app.css">
+</head>
+<body class="pagina-juego">
+  <header class="barra-app">
+    <a class="barra-app__inicio" href="../../index.html"><span data-icono="house"></span>Inicio</a>
+    <h1 class="barra-app__titulo">Diapositivas monstruo</h1>
+    <nav class="mon-pestanas" id="pestanas" aria-label="Escoge el monstruo de tu equipo"></nav>
+    <div class="barra-app__acciones">
+      <button class="boton boton--primario" id="btn-copiar"><span data-icono="copy"></span>Copiar textos</button>
+      <button class="boton boton--terciario" id="btn-completa"><span data-icono="maximize"></span>Pantalla completa</button>
+    </div>
+  </header>
+
+  <main class="mon">
+    <div class="area-lienzo" id="area"><div class="lienzo" id="lienzo"></div></div>
+    <aside class="mon-panel">
+      <p class="rotulo" id="mon-numero"></p>
+      <h2 class="mon-panel__tema" id="mon-tema"></h2>
+      <p class="mon-panel__ayuda">Rescátenla en Slides, Canva, PowerPoint o papel. Con "Copiar textos" se llevan el contenido limpio, sin el formato feo.</p>
+      <details class="mon-pistas">
+        <summary>Ver pistas: ¿qué está mal?</summary>
+        <ul id="mon-pecados"></ul>
+      </details>
+      <div class="mon-reglas">
+        <p class="mon-reglas__titulo">Al presentar, nombren 3 reglas que aplicaron</p>
+        <p>Jerarquía · Espacio · Tipografía · Color</p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../../assets/iconos/iconos.js"></script>
+  <script src="../../../assets/js/utilidades.js"></script>
+  <script src="../../../assets/js/monstruos.js"></script>
+  <script src="monstruos-app.js"></script>
+</body>
+</html>

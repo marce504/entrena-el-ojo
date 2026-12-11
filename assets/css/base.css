@@ -1,0 +1,77 @@
+/* base.css — Reinicio mínimo y estilos de texto. Requiere tokens.css y fuentes.css. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-1);
+  line-height: var(--interlineado-texto);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-family: var(--fuente-titulos);
+  font-weight: 600;
+  line-height: var(--interlineado-titulo);
+  font-optical-sizing: auto;  /* Fraunces ajusta sus trazos según el tamaño */
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+h1 { font-size: var(--texto-6); }
+h2 { font-size: var(--texto-4); }
+h3 { font-size: var(--texto-2); }
+h4 { font-size: var(--texto-1); }
+
+p { margin: 0; max-width: var(--ancho-lectura); text-wrap: pretty; }
+ul, ol { margin: 0; padding-left: var(--espacio-3); }
+
+a { color: var(--color-primario); text-underline-offset: 0.15em; }
+a:hover { color: var(--color-primario-hover); }
+
+img, svg { display: block; max-width: 100%; }
+
+code, kbd, pre { font-family: var(--fuente-codigo); font-size: 0.9em; }
+kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0 var(--espacio-1);
+  border: var(--borde-fuerte);
+  border-bottom-width: 3px;
+  border-radius: var(--radio-1);
+  background: var(--color-fondo);
+  text-align: center;
+  line-height: 1.4;
+}
+
+button, input, select, textarea { font: inherit; color: inherit; }
+
+/* Foco visible para teclado, siempre (heurística: visibilidad) */
+:focus-visible {
+  outline: 3px solid var(--color-foco);
+  outline-offset: 3px;
+  border-radius: var(--radio-1);
+}
+
+/* El atributo hidden siempre gana, aunque la clase diga display: grid o flex */
+[hidden] { display: none !important; }
+
+/* Solo para lectores de pantalla */
+.solo-lector {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
+}
