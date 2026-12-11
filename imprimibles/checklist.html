@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checklist — Entrena el ojo</title>
+  <link rel="stylesheet" href="../assets/fuentes/fuentes.css">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/componentes.css">
+  <link rel="stylesheet" href="imprimible.css">
+  <style>
+    /* Checklist de una página: el resumen de las dos jornadas.
+     * Se imprime y también se usa en pantalla: las casillas se pueden marcar. */
+    .ck-cabeza { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 16px; padding-bottom: 14px; margin-bottom: 18px; border-bottom: 3px solid var(--neutro-900); }
+    .ck-rotulo { font-size: 9pt; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-primario); }
+    .ck-titulo { font-family: var(--fuente-titulos); font-size: 32pt; font-weight: 600; line-height: 1; margin-top: 4px; }
+    .ck-lema { font-family: var(--fuente-titulos); font-style: italic; font-size: 12pt; color: var(--neutro-700); margin-top: 6px; }
+    .ck-uso { max-width: 2.4in; padding: 10px 12px; border-radius: 8px; background: var(--color-acento); font-size: 9.5pt; font-weight: 600; line-height: 1.3; }
+
+    .ck-rejilla { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 28px; }
+    .ck-grupo { break-inside: avoid; }
+    .ck-grupo h2 { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font-family: var(--fuente-texto); font-size: 12.5pt; font-weight: 700; }
+    .ck-grupo h2 .ck-n { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 6px; background: var(--color-primario); color: #FFFFFF; font-size: 10pt; }
+    .ck-grupo ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .ck-grupo label { display: grid; grid-template-columns: 18px 1fr; gap: 9px; align-items: start; font-size: 11pt; line-height: 1.35; cursor: pointer; }
+    .ck-grupo input { appearance: none; -webkit-appearance: none; width: 16px; height: 16px; margin: 2px 0 0; border: 2px solid var(--neutro-900); border-radius: 3px; background: #FFFFFF; cursor: pointer; }
+    .ck-grupo input:checked { background: var(--color-primario); border-color: var(--color-primario); box-shadow: inset 0 0 0 2px #FFFFFF; }
+    .ck-grupo input:focus-visible { outline: 3px solid var(--color-primario); outline-offset: 2px; }
+    .ck-grupo strong { font-weight: 700; }
+
+    .ck-cajas { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 22px; }
+    .ck-caja { padding: 12px 14px; border: 2px solid var(--neutro-900); border-radius: 10px; }
+    .ck-caja h3 { font-family: var(--fuente-texto); font-size: 10.5pt; font-weight: 700; margin-bottom: 4px; }
+    .ck-caja p, .ck-caja li { font-size: 9.5pt; line-height: 1.35; }
+    .ck-caja ul { margin: 0; padding-left: 16px; }
+    .ck-caja code { font-family: var(--fuente-codigo); font-size: 9pt; }
+  </style>
+</head>
+<body>
+  <header class="barra-impresion">
+    <div>
+      <h1>Checklist · una página</h1>
+      <p>Imprime 25 (una por persona). En pantalla también se pueden marcar las casillas.</p>
+    </div>
+    <button class="boton boton--acento" onclick="window.print()"><span data-icono="printer"></span>Imprimir</button>
+  </header>
+
+  <section class="hoja" aria-label="Checklist">
+    <div class="ck-cabeza">
+      <div>
+        <p class="ck-rotulo">Entrena el ojo · Taller de diseño para desarrolladores</p>
+        <h1 class="ck-titulo">Checklist del ojo entrenado</h1>
+        <p class="ck-lema">Que se vea tan bien como funciona.</p>
+      </div>
+      <p class="ck-uso">Revísala antes de entregar una app o de subir a exponer.</p>
+    </div>
+
+    <div class="ck-rejilla">
+      <div class="ck-grupo">
+        <h2><span class="ck-n">1</span>Jerarquía</h2>
+        <ul>
+          <li><label><input type="checkbox"><span>Cada pantalla tiene <strong>una sola acción principal</strong> y es lo más visible.</span></label></li>
+          <li><label><input type="checkbox"><span>Pasa la <strong>prueba de entrecerrar los ojos</strong>: se ve qué va primero.</span></label></li>
+        </ul>
+      </div>
+      <div class="ck-grupo">
+        <h2><span class="ck-n">2</span>Espacio y alineación</h2>
+        <ul>
+          <li><label><input type="checkbox"><span>Todos los espacios son <strong>múltiplos de 8</strong> (o de 4 en ajustes finos).</span></label></li>
+          <li><label><input type="checkbox"><span>Lo relacionado está cerca y lo distinto, separado.</span></label></li>
+          <li><label><input type="checkbox"><span>Todo está alineado a un eje; nada flota.</span></label></li>
+        </ul>
+      </div>
+      <div class="ck-grupo">
+        <h2><span class="ck-n">3</span>Tipografía</h2>
+        <ul>
+          <li><label><input type="checkbox"><span>Máximo <strong>dos familias</strong> tipográficas.</span></label></li>
+          <li><label><input type="checkbox"><span>Texto base de <strong>16 px o más</strong>, con interlineado de 1.4 a 1.6.</span></label></li>
+          <li><label><input type="checkbox"><span>En diapositivas, nada por debajo de <strong>24 pt</strong>.</span></label></li>
+        </ul>
+      </div>
+      <div class="ck-grupo">
+        <h2><span class="ck-n">4</span>Color</h2>
+        <ul>
+          <li><label><input type="checkbox"><span>Paleta con roles: primario, acento, neutros y estados.</span></label></li>
+          <li><label><input type="checkbox"><span>Contraste de texto de <strong>4.5 : 1</strong> o más (3 : 1 en texto grande y componentes).</span></label></li>
+          <li><label><input type="checkbox"><span>Ningún mensaje depende <strong>solo del color</strong>.</span></label></li>
+          <li><label><input type="checkbox"><span>Proporción aproximada de <strong>60-30-10</strong>.</span></label></li>
+        </ul>
+      </div>
+      <div class="ck-grupo">
+        <h2><span class="ck-n">5</span>Uso (UX)</h2>
+        <ul>
+          <li><label><input type="checkbox"><span>Botones táctiles de al menos <strong>44 px</strong>.</span></label></li>
+          <li><label><input type="checkbox"><span>Formularios con <strong>etiquetas visibles</strong> y errores junto al campo.</span></label></li>
+          <li><label><input type="checkbox"><span>Estados diseñados: vacío, cargando, error y éxito.</span></label></li>
+          <li><label><input type="checkbox"><span>Los botones dicen lo que hacen ("Guardar cambios", no "OK").</span></label></li>
+          <li><label><input type="checkbox"><span>Alguien que no hizo la app <strong>la probó sin ayuda</strong>.</span></label></li>
+        </ul>
+      </div>
+      <div class="ck-grupo">
+        <h2><span class="ck-n">6</span>Código</h2>
+        <ul>
+          <li><label><input type="checkbox"><span>Colores, tamaños y espacios en <strong>variables</strong>, no escritos a mano en cada archivo.</span></label></li>
+          <li><label><input type="checkbox"><span>Revisada en celular y con el emulador de daltonismo de DevTools.</span></label></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ck-cajas">
+      <div class="ck-caja">
+        <h3>Herramientas gratis</h3>
+        <ul>
+          <li><strong>Color:</strong> Coolors, Realtime Colors, el selector de color de DevTools.</li>
+          <li><strong>Contraste:</strong> WebAIM Contrast Checker.</li>
+          <li><strong>Fuentes e íconos:</strong> Google Fonts, Lucide, Material Symbols.</li>
+          <li><strong>Diseñar:</strong> Figma, Penpot, Canva.</li>
+        </ul>
+      </div>
+      <div class="ck-caja">
+        <h3>En DevTools (F12)</h3>
+        <ul>
+          <li><strong>Celular:</strong> Ctrl + Shift + M.</li>
+          <li><strong>Daltonismo:</strong> Ctrl + Shift + P → escribe <code>vision</code>.</li>
+          <li><strong>Contraste:</strong> inspecciona un texto y mira el selector de color.</li>
+          <li><strong>Red lenta:</strong> pestaña Network → "Slow 4G".</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="hoja__pie"><span>Entrena el ojo · ADSO · 14 y 15 de diciembre de 2026</span><span>Fuentes: WCAG 2.2, Nielsen Norman Group, Laws of UX</span></div>
+  </section>
+
+  <script src="../assets/iconos/iconos.js"></script>
+</body>
+</html>
