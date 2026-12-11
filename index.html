@@ -24,6 +24,9 @@
     .est__icono .icono { width: 28px; height: 28px; }
     .est__tarjeta h2 { font-size: var(--texto-3); margin-top: var(--espacio-1); }
     .est__tarjeta p { color: var(--color-texto-suave); }
+    .est__externo { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; font-weight: 700; color: var(--color-primario); }
+    .est__externo .icono { width: 18px; height: 18px; }
+    .est__rejilla--una { grid-template-columns: minmax(280px, 520px); }
   </style>
 </head>
 <body>
@@ -74,6 +77,16 @@
         <span class="est__icono"><span data-icono="award"></span></span>
         <h2>Reconocimiento "Ojo entrenado"</h2>
         <p>Al final del día 2: escribe tu nombre y guárdalo en PDF.</p>
+      </a>
+    </div>
+
+    <h2 class="est__dia">Para seguir aprendiendo</h2>
+    <div class="est__rejilla est__rejilla--una">
+      <a class="est__tarjeta" href="https://openaccess.uoc.edu/handle/10609/77225" target="_blank" rel="noopener">
+        <span class="est__icono"><span data-icono="book-open"></span></span>
+        <h2>Diseño gráfico · UOC</h2>
+        <p>Material de la Universitat Oberta de Catalunya, en español, gratis y con licencia libre. Composición, tipografía y color explicados desde cero.</p>
+        <span class="est__externo">Abrir en la UOC <span data-icono="external-link"></span></span>
       </a>
     </div>
   </main>
