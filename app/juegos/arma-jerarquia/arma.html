@@ -16,7 +16,7 @@
     <h1 class="barra-app__titulo">Arma la jerarquía</h1>
     <div class="barra-app__acciones">
       <button class="boton boton--terciario" id="btn-reiniciar"><span data-icono="rotate-ccw"></span>Empezar de nuevo</button>
-      <button class="boton boton--terciario" id="btn-solucion"><span data-icono="lightbulb"></span>Ver una solución</button>
+      <button class="boton boton--terciario" id="btn-solucion" hidden><span data-icono="lightbulb"></span>Ver una solución</button>
       <button class="boton boton--secundario" id="btn-mostrar"><span data-icono="eye"></span>Mostrar la tarjeta</button>
     </div>
   </header>
@@ -38,19 +38,12 @@
       <button class="boton boton--primario" id="btn-revisar"><span data-icono="list-checks"></span>Revisar mi tarjeta</button>
     </section>
 
-    <!-- Así se califica: 7 criterios, 1 punto cada uno. Al revisar, aquí sale el resultado. -->
+    <!-- Antes de revisar no se muestran los criterios: la idea es que el estudio piense.
+         Al tocar "Revisar mi tarjeta", aquí sale el resultado con los 7 criterios. -->
     <section class="aj-revision" id="revision" aria-live="polite">
-      <h2 class="aj-revision__titulo">Así se califica</h2>
-      <p class="aj-revision__ayuda">Cada criterio vale 1. Cuando terminen, toquen <strong>Revisar mi tarjeta</strong>.</p>
-      <ol class="aj-criterios aj-criterios--guia">
-        <li>Foto grande arriba</li>
-        <li>Orden: nombre, precio y al final el botón</li>
-        <li>Una sola acción principal</li>
-        <li>Lo importante se lee y nada grita</li>
-        <li>Cada dato una sola vez</li>
-        <li>Todo alineado a un eje</li>
-        <li>Nada se choca y hay aire en los bordes</li>
-      </ol>
+      <h2 class="aj-revision__titulo">Piensen como diseñadores</h2>
+      <p class="aj-revision__ayuda">¿Qué debe ver primero quien va a comprar? ¿Qué sobra? ¿Qué pasa si todo grita?</p>
+      <p class="aj-revision__ayuda">Cuando terminen, toquen <strong>Revisar mi tarjeta</strong>: les dirá qué tan bien quedó y por qué.</p>
     </section>
   </main>
 

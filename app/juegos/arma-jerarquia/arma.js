@@ -249,7 +249,7 @@
   }
 
   var panel = document.getElementById('revision');
-  var estatico = panel.innerHTML;   // la lista de criterios sin calificar
+  var estatico = panel.innerHTML;   // las preguntas para pensar, sin los criterios
   function volverAlInicio() { panel.innerHTML = estatico; }
   function pintarRevision() {
     var r = revisar();
@@ -260,6 +260,8 @@
           '<div><strong>' + x.titulo + '</strong>' + (x.ok ? '' : '<p>' + Util.escapar(x.mal) + '</p>') + '</div></li>';
       }).join('') + '</ol>';
     Iconos.pintar(panel);
+    // La solución solo aparece después de revisar, para que primero piensen ellos
+    document.getElementById('btn-solucion').hidden = false;
   }
   document.getElementById('btn-revisar').addEventListener('click', pintarRevision);
 

@@ -73,9 +73,7 @@ body { min-height: 100vh; background: var(--color-superficie); }
 .aj-nota { font-family: var(--fuente-titulos); font-size: 24px; }
 .aj-nota strong { font-size: 56px; line-height: 1; }
 .aj-criterios { display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 0; list-style: none; font-size: 16px; }
-.aj-criterios--guia { list-style: decimal; padding-left: 24px; }
 .aj-criterios li { display: flex; gap: 8px; align-items: flex-start; }
-.aj-criterios--guia li { display: list-item; }
 .aj-criterios .icono { flex: none; width: 22px; height: 22px; margin-top: 1px; }
 .aj-criterios .es-ok .icono { color: var(--exito); }
 .aj-criterios .es-mal .icono { color: var(--error); }
