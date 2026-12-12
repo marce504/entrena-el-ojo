@@ -1,0 +1,43 @@
+/* circulo.css — Herramienta "Círculo cromático" */
+
+.cc { display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); gap: var(--espacio-5); padding-top: var(--espacio-4); padding-bottom: var(--espacio-5); max-width: 1280px; }
+.cc-titulo { font-family: var(--fuente-texto); font-size: var(--texto-1); font-weight: 700; margin: var(--espacio-3) 0 var(--espacio-2); }
+.cc-titulo:first-child { margin-top: 0; }
+
+.cc-rueda { display: flex; flex-direction: column; align-items: center; }
+.cc-rueda .cc-titulo { align-self: flex-start; }
+.rueda { max-width: 100%; height: auto; }
+.rueda__sector { cursor: pointer; transition: opacity var(--duracion-rapida); }
+.rueda__sector:hover { opacity: 1 !important; }
+.rueda__sector:focus-visible { outline: none; stroke: #16132B; stroke-width: 6; }
+.cc-base { margin-top: var(--espacio-2); font-size: var(--texto-1); }
+
+.cc-armonias { display: flex; flex-wrap: wrap; gap: var(--espacio-1); }
+.cc-armonia { min-height: var(--toque-min); padding: var(--espacio-1) var(--espacio-3); border: 2px solid var(--color-borde); border-radius: 999px; background: var(--color-fondo); font: inherit; font-weight: 600; color: var(--color-texto); cursor: pointer; }
+.cc-armonia:hover { border-color: var(--color-primario); }
+.cc-armonia.es-activo { border-color: var(--color-primario); background: var(--color-primario); color: var(--color-sobre-primario); }
+.cc-explica { margin-top: var(--espacio-2); color: var(--color-texto-suave); max-width: 60ch; }
+
+.cc-paleta { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--espacio-1); }
+.cc-paleta li { display: flex; flex-direction: column; gap: 6px; }
+.cc-muestra { height: 88px; border-radius: var(--radio-2); border: 1px solid rgba(22, 19, 43, .12); }
+.cc-rol { font-size: var(--texto-base); font-weight: 600; }
+.cc-copiar { display: inline-flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 40px; padding: 4px 8px; border: 1px solid var(--color-borde); border-radius: var(--radio-1); background: var(--color-fondo); color: var(--color-texto); cursor: pointer; }
+.cc-copiar:hover { border-color: var(--color-primario); }
+.cc-copiar code { font-family: var(--fuente-codigo); font-size: 15px; }
+.cc-copiar .icono { width: 16px; height: 16px; }
+
+/* Mini app: fondo 60, primario 30 (la barra), acento 10 (solo el botón) */
+.cc-app { max-width: 420px; border-radius: 20px; overflow: hidden; border: 1px solid rgba(22, 19, 43, .12); background: var(--f); color: var(--t); }
+.cc-app__barra { padding: 16px 20px; background: var(--p); color: var(--sobre-p); font-family: var(--fuente-titulos); font-size: var(--texto-2); font-weight: 600; }
+.cc-app__cuerpo { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 20px; }
+.cc-app__titulo { font-size: var(--texto-2); font-weight: 700; }
+.cc-app__texto { line-height: 1.5; }
+.cc-app__chip { padding: 2px 10px; border-radius: 999px; background: var(--s); color: var(--sobre-s); font-size: var(--texto-base); font-weight: 700; }
+.cc-app__boton { align-self: stretch; margin-top: 8px; padding: 14px; border-radius: 12px; background: var(--a); color: var(--sobre-a); text-align: center; font-weight: 700; }
+.cc-nota { margin-top: var(--espacio-2); font-size: var(--texto-base); color: var(--color-texto-suave); max-width: 60ch; }
+
+@media (max-width: 900px) {
+  .cc { grid-template-columns: 1fr; }
+  .cc-paleta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

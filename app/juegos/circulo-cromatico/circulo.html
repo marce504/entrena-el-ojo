@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Círculo cromático — Entrena el ojo</title>
+  <link rel="stylesheet" href="../../../assets/fuentes/fuentes.css">
+  <link rel="stylesheet" href="../../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../../assets/css/base.css">
+  <link rel="stylesheet" href="../../../assets/css/componentes.css">
+  <link rel="stylesheet" href="circulo.css">
+</head>
+<body>
+  <header class="barra-app">
+    <a class="barra-app__inicio" href="../../index.html"><span data-icono="house"></span>Inicio</a>
+    <h1 class="barra-app__titulo">Círculo cromático</h1>
+  </header>
+
+  <main class="cc contenedor">
+    <!-- Izquierda: el círculo. Tocar un color lo vuelve el color base. -->
+    <section class="cc-rueda" aria-labelledby="t-rueda">
+      <h2 class="cc-titulo" id="t-rueda">1. Toquen su color base</h2>
+      <div id="rueda"></div>
+      <p class="cc-base">Base: <strong id="nombre-base"></strong></p>
+    </section>
+
+    <!-- Derecha: la armonía, la paleta y cómo se vería en una app -->
+    <section class="cc-panel">
+      <h2 class="cc-titulo">2. Escojan una armonía</h2>
+      <div class="cc-armonias" id="armonias" role="radiogroup" aria-label="Armonías"></div>
+      <p class="cc-explica" id="explica"></p>
+
+      <h2 class="cc-titulo">3. Su paleta</h2>
+      <ol class="cc-paleta" id="paleta"></ol>
+
+      <h2 class="cc-titulo">4. Así se vería en una app (60 · 30 · 10)</h2>
+      <div class="cc-app" id="app">
+        <div class="cc-app__barra">Huerta Viva</div>
+        <div class="cc-app__cuerpo">
+          <p class="cc-app__titulo">Canasta de la semana</p>
+          <p class="cc-app__texto">Frutas y verduras de Fusagasugá, a la puerta de su casa.</p>
+          <span class="cc-app__chip">Nuevo</span>
+          <span class="cc-app__boton">Pedir ahora</span>
+        </div>
+      </div>
+      <p class="cc-nota" id="contraste"></p>
+    </section>
+  </main>
+
+  <script src="../../../assets/iconos/iconos.js"></script>
+  <script src="../../../assets/js/utilidades.js"></script>
+  <script src="../../../assets/js/rueda.js"></script>
+  <script src="circulo.js"></script>
+</body>
+</html>
