@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hoja de auditoría — Entrena el ojo</title>
+  <link rel="stylesheet" href="../../../assets/fuentes/fuentes.css">
+  <link rel="stylesheet" href="../../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../../assets/css/base.css">
+  <link rel="stylesheet" href="../../../assets/css/componentes.css">
+  <link rel="stylesheet" href="auditoria.css">
+</head>
+<body>
+  <header class="barra-app">
+    <a class="barra-app__inicio" href="../../index.html"><span data-icono="house"></span>Inicio</a>
+    <h1 class="barra-app__titulo">Hoja de auditoría</h1>
+    <div class="barra-app__acciones">
+      <button class="boton boton--terciario" id="btn-limpiar" type="button"><span data-icono="rotate-ccw"></span>Empezar de nuevo</button>
+    </div>
+  </header>
+
+  <main class="au contenedor">
+    <!-- Paso 1: quién audita a quién (la rotación de la diapositiva) -->
+    <section class="au-paso">
+      <h2 class="au-titulo"><b>1</b>¿Quiénes son y a quién auditan?</h2>
+      <div class="au-quien">
+        <label>Somos el
+          <select id="auditor"></select>
+        </label>
+        <span data-icono="arrow-right" aria-hidden="true"></span>
+        <p>Auditamos la pantalla del <strong id="auditado"></strong></p>
+      </div>
+      <p class="au-ayuda">Abran la captura que ese estudio subió al chat del curso. Mírenla 5 segundos, como en el test del lunes, y luego con calma.</p>
+    </section>
+
+    <!-- Paso 2: revisar regla por regla -->
+    <section class="au-paso">
+      <h2 class="au-titulo"><b>2</b><span>Revisen regla por regla. Marquen lo que <em>falla</em>.</span></h2>
+      <div class="au-reglas" id="reglas"></div>
+    </section>
+
+    <!-- Paso 3: los tres hallazgos más graves -->
+    <section class="au-paso">
+      <h2 class="au-titulo"><b>3</b>Escojan los 3 hallazgos más graves</h2>
+      <p class="au-ayuda">Un buen hallazgo dice <strong>dónde</strong> se ve, <strong>qué regla</strong> rompe y <strong>cómo</strong> se arregla. "Se ve feo" no es un hallazgo.</p>
+      <ol class="au-hallazgos" id="hallazgos"></ol>
+    </section>
+
+    <!-- Paso 4: el informe -->
+    <section class="au-paso">
+      <h2 class="au-titulo"><b>4</b>Entreguen el informe</h2>
+      <p class="au-ayuda">Copien el informe y péguenlo en el chat del curso para el estudio auditado.</p>
+      <pre class="au-informe" id="informe"></pre>
+      <button class="boton boton--primario" id="btn-copiar" type="button"><span data-icono="copy"></span>Copiar informe</button>
+    </section>
+  </main>
+
+  <script src="../../../assets/iconos/iconos.js"></script>
+  <script src="../../../assets/js/utilidades.js"></script>
+  <script src="auditoria.js"></script>
+</body>
+</html>
