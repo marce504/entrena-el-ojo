@@ -1,6 +1,6 @@
 /* arma.js — Arma la jerarquía: arrastrar piezas de una tarjeta de producto a la tarjeta.
  * Cada pieza se usa una sola vez (como el sobre de papel). Las posiciones se acomodan a una
- * rejilla de 8 px y se guardan en este navegador. "Mostrar la tarjeta" deja solo la tarjeta,
+ * rejilla de 8 px. No se guarda nada: cada vez que se abre, la tarjeta empieza en blanco. "Mostrar la tarjeta" deja solo la tarjeta,
  * grande, para que los otros equipos le hagan la prueba de los 5 segundos. */
 (function () {
   'use strict';
@@ -38,7 +38,10 @@
 
   var bandeja = document.getElementById('piezas');
   var tarjeta = document.getElementById('tarjeta');
-  var colocadas = Util.Almacen.leer(CLAVE, {}); // id → { x, y }
+  // Siempre empieza en blanco. Se borra lo que guardaban versiones anteriores del juego,
+  // que hacía que al abrirlo aparecieran piezas puestas o un resultado viejo.
+  Util.Almacen.borrar(CLAVE);
+  var colocadas = {}; // id → { x, y }
 
   function crearPieza(p) {
     var el = document.createElement('div');
@@ -66,7 +69,7 @@
     });
   }
 
-  function guardar() { Util.Almacen.guardar(CLAVE, colocadas); }
+  function guardar() { /* a propósito no se guarda: el juego siempre abre en blanco */ }
 
   /* ---------- Arrastrar ---------- */
   var arrastre = null;
