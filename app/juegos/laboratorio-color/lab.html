@@ -32,13 +32,18 @@
     </div>
   </header>
 
+  <!-- Guía rápida: por dónde empezar -->
+  <ol class="lab-guia" aria-label="Cómo se usa">
+    <li><b>1</b><span><strong>Abran su foto</strong>en la columna 1, botón "Abrir foto"</span></li>
+    <li><b>2</b><span><strong>Toquen un rol y hagan clic en la foto</strong>ese rol toma el color; repitan con cada uno</span></li>
+    <li><b>3</b><span><strong>Miren el celular y "¿Se lee?"</strong>busquen que diga 9 de 9</span></li>
+    <li><b>4</b><span><strong>Toquen "Copiar código"</strong>y péguenlo en el chat del curso</span></li>
+  </ol>
+
   <main class="lab">
     <!-- ============ Columna 1: roles de la paleta ============ -->
     <section class="lab-col" aria-labelledby="t-paleta">
       <h2 class="lab-titulo" id="t-paleta">1. Tu paleta</h2>
-      <p class="lab-ayuda">Elige el rol activo y escribe el color, usa el selector o tómalo de tu foto.</p>
-      <div class="lab-roles" id="roles" role="radiogroup" aria-label="Rol activo"></div>
-
       <div class="lab-foto">
         <div class="lab-foto__cabeza">
           <h3 class="lab-subtitulo">Tomar colores de una foto</h3>
@@ -48,6 +53,9 @@
         <canvas class="lab-foto__lienzo" id="foto" width="360" height="200" hidden></canvas>
         <p class="lab-ayuda" id="foto-ayuda">La foto no sale del computador. Haz clic en ella para tomar un color.</p>
       </div>
+      <p class="lab-ayuda">Toca un rol y luego haz clic en la foto. También puedes escribir el color o usar el selector.</p>
+      <div class="lab-roles" id="roles" role="radiogroup" aria-label="Rol activo"></div>
+
     </section>
 
     <!-- ============ Columna 2: vista previa con 60-30-10 ============ -->
@@ -99,11 +107,13 @@
       </table>
       <p class="lab-ayuda">AA: 4.5 : 1 en texto normal; 3 : 1 en texto grande y componentes. AAA: 7 : 1.</p>
 
-      <h3 class="lab-subtitulo">Escala del primario (50–900)</h3>
-      <div class="lab-escala" id="escala"></div>
-
-      <h3 class="lab-subtitulo">Armonías del primario <span class="lab-ayuda">· clic para usar como acento</span></h3>
-      <div class="lab-armonias" id="armonias"></div>
+      <details class="lab-extra">
+        <summary>Para curiosos: escala y armonías del primario</summary>
+        <h3 class="lab-subtitulo">Escala del primario (50–900)</h3>
+        <div class="lab-escala" id="escala"></div>
+        <h3 class="lab-subtitulo">Armonías del primario <span class="lab-ayuda">· clic para usar como acento</span></h3>
+        <div class="lab-armonias" id="armonias"></div>
+      </details>
     </section>
   </main>
 

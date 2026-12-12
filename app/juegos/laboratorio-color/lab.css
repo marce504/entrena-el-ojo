@@ -35,7 +35,7 @@ body { min-height: 100vh; background: var(--color-superficie); }
 .lab-rol__hex { width: 96px; min-height: 40px; padding: 4px 8px; font-family: var(--fuente-codigo); font-size: var(--texto-base); border: 2px solid var(--color-borde-fuerte); border-radius: var(--radio-1); }
 .lab-rol__hex[aria-invalid='true'] { border-color: var(--error); }
 
-.lab-foto { display: flex; flex-direction: column; gap: var(--espacio-1); padding-top: var(--espacio-2); border-top: var(--borde); }
+.lab-foto { display: flex; flex-direction: column; gap: var(--espacio-1); padding-bottom: var(--espacio-2); border-bottom: var(--borde); }
 .lab-foto__cabeza { display: flex; align-items: center; justify-content: space-between; gap: var(--espacio-1); }
 .lab-foto__lienzo { width: 100%; height: auto; border-radius: var(--radio-2); cursor: crosshair; }
 
@@ -113,3 +113,16 @@ body { min-height: 100vh; background: var(--color-superficie); }
 /* Resumen de contraste (sirve para calificar la actividad) */
 .lab-resumen { padding: 8px 12px; border-radius: var(--radio-2); background: var(--advertencia-suave); color: var(--neutro-900); }
 .lab-resumen.es-ok { background: var(--exito-suave, #E3F4EC); }
+
+/* Guía rápida de 4 pasos */
+.lab-guia { list-style: none; margin: 0; padding: var(--espacio-2) var(--espacio-2) 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--espacio-2); }
+.lab-guia li { display: flex; align-items: flex-start; gap: 12px; padding: 12px 16px; border-radius: var(--radio-2); background: var(--color-fondo); border: 2px solid var(--violeta-100); }
+.lab-guia b { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--color-primario); color: #FFFFFF; font-size: var(--texto-base); }
+.lab-guia span { display: flex; flex-direction: column; font-size: var(--texto-base); line-height: 1.35; color: var(--color-texto-suave); }
+.lab-guia strong { color: var(--color-texto); }
+@media (max-width: 1100px) { .lab-guia { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Extras escondidos */
+.lab-extra { margin-top: var(--espacio-1); border-top: 1px solid var(--neutro-200, #E4E2EE); padding-top: var(--espacio-1); }
+.lab-extra summary { cursor: pointer; font-weight: 700; padding: 8px 0; }
+.lab-extra[open] summary { margin-bottom: var(--espacio-1); }
