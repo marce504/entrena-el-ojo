@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pantallas de reserva — Entrena el ojo</title>
+  <link rel="stylesheet" href="../../../assets/fuentes/fuentes.css">
+  <link rel="stylesheet" href="../../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../../assets/css/base.css">
+  <link rel="stylesheet" href="../../../assets/css/componentes.css">
+  <link rel="stylesheet" href="reserva.css">
+</head>
+<body>
+  <header class="barra-app">
+    <a class="barra-app__inicio" href="auditoria.html"><span data-icono="arrow-left"></span>Hoja de auditoría</a>
+    <h1 class="barra-app__titulo">Pantallas de reserva</h1>
+  </header>
+
+  <main class="rv contenedor">
+    <div class="rv-intro">
+      <p>Para el estudio que todavía no tiene una pantalla de su proyecto. Escojan una (cada estudio una distinta), díganlo en el chat del curso, por ejemplo <strong>"Estudio Guadua: reserva 1, PeluditosVet"</strong>, y después la rescatan: la rehacen en HTML o en Figma arreglando los 3 hallazgos que reciban.</p>
+      <p>Si los están auditando a ellos: revísenla con la Hoja de auditoría como si fuera una captura del chat.</p>
+    </div>
+
+    <nav class="rv-pestanas" aria-label="Pantalla de reserva">
+      <a href="#1" data-id="1">Reserva 1 · PeluditosVet</a>
+      <a href="#2" data-id="2">Reserva 2 · ParcheFusa</a>
+    </nav>
+
+    <!-- Estas pantallas tienen errores de diseño A PROPÓSITO: son para auditarlas y rescatarlas.
+         Las respuestas están en el instructivo de la facilitadora, no aquí. -->
+    <div class="rv-telefono">
+
+      <section class="r1" id="r1" aria-label="Reserva 1: PeluditosVet, agendar cita">
+        <div class="r1-top"><span data-icono="menu"></span><span class="r1-logo">PeluditosVet</span><span class="r1-mini">salir</span></div>
+        <h2 class="r1-titulo">AGENDA LA CITA DE TU MASCOTA AQUÍ</h2>
+        <p class="r1-texto">Recuerda que para agendar una cita debes llenar todos los datos del formulario que aparece a continuación y llegar quince minutos antes de la hora indicada con el carné de vacunas.</p>
+        <input class="r1-campo" placeholder="Nombre" aria-label="Campo sin etiqueta 1">
+        <input class="r1-campo r1-campo--mal" placeholder="Especie" aria-label="Campo sin etiqueta 2">
+        <input class="r1-campo" placeholder="dd/mm/aaaa" aria-label="Campo sin etiqueta 3">
+        <div class="r1-botones">
+          <span class="r1-b r1-b--1">Cancelar</span>
+          <span class="r1-b r1-b--2">Ver precios</span>
+          <span class="r1-b r1-b--3">Enviar</span>
+        </div>
+        <p class="r1-nota">Promoción: baño gratis por la segunda cita del mes</p>
+        <a class="r1-ok">ok</a>
+      </section>
+
+      <section class="r2" id="r2" aria-label="Reserva 2: ParcheFusa, eventos del fin de semana" hidden>
+        <div class="r2-top"><b>ParcheFusa</b><span data-icono="search"></span></div>
+        <div class="r2-chips">
+          <span>Todos</span><span>Música</span><span>Cine</span><span>Teatro</span><span>Ferias</span><span>Deporte</span><span>Comida</span><span>Niños</span><span>Gratis</span><span>Talleres</span><span>Bares</span><span>Otros</span>
+        </div>
+        <h2 class="r2-h">Este fin de semana</h2>
+        <div class="r2-ev">
+          <p class="r2-ev__t">Concierto en el parque principal</p>
+          <p class="r2-ev__d">Sábado · 7:00 p. m.</p>
+        </div>
+        <p class="r2-precio">$15.000</p>
+        <div class="r2-ev r2-ev--c">
+          <p class="r2-ev__t">Feria de emprendedores</p>
+          <p class="r2-ev__d">Domingo · todo el día</p>
+          <p class="r2-precio2">Gratis</p>
+        </div>
+        <div class="r2-ev">
+          <p class="r2-ev__t r2-ev__t--g">Cine al aire libre</p>
+          <p class="r2-ev__d">undefined</p>
+        </div>
+        <div class="r2-acc">
+          <span class="r2-a r2-a--1">Comprar</span><span class="r2-a r2-a--2">Compartir</span><span class="r2-a r2-a--3">Favorito</span>
+        </div>
+        <span class="r2-flotante"><span data-icono="layout-grid"></span></span>
+      </section>
+    </div>
+  </main>
+
+  <script src="../../../assets/iconos/iconos.js"></script>
+  <script>
+    // Muestra la reserva que diga el enlace (#1 o #2)
+    (function () {
+      function mostrar() {
+        var id = location.hash === '#2' ? '2' : '1';
+        document.getElementById('r1').hidden = id !== '1';
+        document.getElementById('r2').hidden = id !== '2';
+        document.querySelectorAll('.rv-pestanas a').forEach(function (a) {
+          a.setAttribute('aria-current', String(a.dataset.id === id));
+        });
+      }
+      window.addEventListener('hashchange', mostrar);
+      mostrar();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+/* reserva.css — Pantallas de reserva para la auditoría cruzada.
+ * La página sigue el sistema del taller; las pantallas .r1 y .r2 tienen errores A PROPÓSITO
+ * (fuentes de sistema, espacios al ojo, colores sin roles) para que haya qué auditar. */
+
+.rv { max-width: 760px; padding-top: var(--espacio-4); padding-bottom: var(--espacio-6); display: flex; flex-direction: column; align-items: center; gap: var(--espacio-3); }
+.rv-intro { padding: var(--espacio-3); border-radius: var(--radio-3); background: var(--color-superficie); }
+.rv-intro p { margin: 0; max-width: 66ch; }
+.rv-intro p + p { margin-top: var(--espacio-1); color: var(--color-texto-suave); }
+.rv-pestanas { display: flex; flex-wrap: wrap; gap: var(--espacio-1); }
+.rv-pestanas a { display: inline-flex; align-items: center; min-height: var(--toque-min); padding: 0 var(--espacio-2); border: 2px solid var(--color-borde-fuerte); border-radius: var(--radio-2); color: var(--color-texto); font-weight: 600; text-decoration: none; }
+.rv-pestanas a[aria-current='true'] { border-color: var(--color-primario); background: var(--color-primario); color: var(--color-sobre-primario); }
+
+.rv-telefono { position: relative; width: 390px; max-width: 100%; height: 720px; border: 12px solid #000000; border-radius: 44px; background: #FFFFFF; overflow: hidden; }
+.rv-telefono > section { position: absolute; inset: 0; overflow: hidden; }
+.rv-telefono .icono { width: 22px; height: 22px; }
+
+/* ---------- Reserva 1: PeluditosVet (formulario) ---------- */
+.r1 { padding: 0 14px; font-family: Georgia, serif; color: #333333; }
+.r1-top { display: flex; align-items: center; justify-content: space-between; margin: 0 -14px; padding: 18px 14px 11px; background: #8FD3C8; }
+.r1-logo { font-family: Impact, 'Arial Black', sans-serif; font-size: 25px; color: #FFFFFF; }
+.r1-mini { font-size: 10px; color: #FFFFFF; }
+.r1-titulo { margin: 23px 0 5px; font-family: Impact, 'Arial Black', sans-serif; font-size: 21px; font-weight: 400; text-align: center; color: #333333; }
+.r1-texto { margin: 0 0 31px; font-family: 'Courier New', monospace; font-size: 12px; line-height: 1.3; text-align: justify; color: #AAAAAA; }
+.r1-campo { display: block; width: 100%; margin: 0 0 7px; padding: 9px; border: 1px solid #DDDDDD; font: 14px Georgia, serif; }
+.r1-campo--mal { border: 2px solid #E53935; margin-bottom: 19px; }
+.r1-botones { display: flex; gap: 6px; margin: 26px 0 9px 22px; }
+.r1-b { flex: 1; padding: 12px 4px; border-radius: 6px; text-align: center; font-size: 14px; font-weight: 700; color: #FFFFFF; }
+.r1-b--1 { background: #E53935; }
+.r1-b--2 { background: #FB8C00; }
+.r1-b--3 { background: #43A047; }
+.r1-nota { margin: 40px 0 0; padding: 12px; background: #FFEB3B; font-family: Impact, 'Arial Black', sans-serif; font-size: 18px; text-align: right; color: #FFFFFF; }
+.r1-ok { position: absolute; right: 10px; bottom: 10px; font-size: 11px; color: #8FD3C8; text-decoration: underline; }
+
+/* ---------- Reserva 2: ParcheFusa (lista de eventos) ---------- */
+.r2 { font-family: Verdana, sans-serif; color: #222222; background: #FFF4F8; }
+.r2-top { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; background: #7B1FA2; color: #FFEB3B; font-size: 22px; }
+.r2-chips { display: flex; flex-wrap: wrap; gap: 4px; padding: 10px 6px; }
+.r2-chips span { padding: 3px 7px; border-radius: 3px; background: #00BCD4; color: #FFFFFF; font-size: 11px; }
+.r2-chips span:nth-child(3n) { background: #FF5722; }
+.r2-chips span:nth-child(4n) { background: #8BC34A; }
+.r2-h { margin: 6px 0 4px; font-family: 'Times New Roman', serif; font-size: 34px; text-align: center; color: #E91E63; }
+.r2-ev { margin: 0 20px; padding: 10px; background: #FFFFFF; }
+.r2-ev--c { margin-top: 28px; text-align: center; }
+.r2-ev__t { margin: 0; font-size: 19px; font-weight: 700; }
+.r2-ev__t--g { color: #C9C9C9; }
+.r2-ev__d { margin: 2px 0 0; font-size: 13px; color: #999999; }
+.r2-precio { margin: 22px 26px 0 0; text-align: right; font-size: 15px; font-weight: 700; color: #7B1FA2; }
+.r2-precio2 { margin: 6px 0 0; color: #8BC34A; font-size: 12px; }
+.r2-ev + .r2-ev { margin-top: 9px; }
+.r2-acc { display: flex; gap: 3px; margin: 14px 20px 0; }
+.r2-a { flex: 1; padding: 7px 0; text-align: center; font-size: 12px; font-weight: 700; color: #FFFFFF; }
+.r2-a--1 { background: #FF5722; }
+.r2-a--2 { background: #00BCD4; }
+.r2-a--3 { background: #E91E63; }
+.r2-flotante { position: absolute; right: 18px; bottom: 18px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #FFEB3B; color: #7B1FA2; }

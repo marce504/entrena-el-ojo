@@ -34,3 +34,7 @@
 @media (max-width: 800px) {
   .au-reglas, .au-hallazgo { grid-template-columns: 1fr; }
 }
+
+/* Qué pantalla se revisa: la del proyecto o una de reserva */
+.au-pantalla { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espacio-1); margin-bottom: var(--espacio-1); font-weight: 600; }
+.au-pantalla select { min-height: var(--toque-min); padding: 0 var(--espacio-2); border: 2px solid var(--color-borde); border-radius: var(--radio-2); font: inherit; font-weight: 400; }

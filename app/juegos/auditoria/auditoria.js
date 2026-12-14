@@ -57,6 +57,17 @@
   }
   selAuditor.addEventListener('change', pintarQuien);
 
+  // Si el estudio auditado no tiene pantalla de su proyecto, usa una de reserva
+  var selPantalla = document.getElementById('pantalla');
+  function pintarPantalla() {
+    var r = selPantalla.value;
+    document.getElementById('ayuda-pantalla').innerHTML = r
+      ? 'Ábranla aquí: <a href="reserva.html#' + r + '" target="_blank" rel="noopener">reserva ' + r + '</a>. Mírenla 5 segundos, como en el test del lunes, y luego con calma.'
+      : 'Abran la captura que ese estudio subió al chat del curso. Mírenla 5 segundos, como en el test del lunes, y luego con calma. ¿El estudio no tiene pantalla? Usa una <a href="reserva.html" target="_blank" rel="noopener">pantalla de reserva</a>: escójanla arriba.';
+    pintarInforme();
+  }
+  selPantalla.addEventListener('change', pintarPantalla);
+
   /* ---------- Paso 2 ---------- */
   var cajaReglas = document.getElementById('reglas');
   REGLAS.forEach(function (g) {
@@ -113,7 +124,8 @@
     var i = Number(selAuditor.value);
     var lineas = [
       'INFORME DE AUDITORÍA · Entrena el ojo',
-      'Audita: Estudio ' + ESTUDIOS[i] + '  →  Pantalla del Estudio ' + ESTUDIOS[(i + 1) % ESTUDIOS.length],
+      'Audita: Estudio ' + ESTUDIOS[i] + '  →  Pantalla del Estudio ' + ESTUDIOS[(i + 1) % ESTUDIOS.length] +
+        (selPantalla.value ? ' (reserva ' + selPantalla.options[selPantalla.selectedIndex].text.split('· ')[1] + ')' : ''),
       '',
       'Reglas que fallan: ' + (Object.keys(fallas).length ? TODAS.filter(function (r) { return fallas[r.id]; }).map(function (r) { return r.corta; }).join(', ') : '(ninguna marcada)'),
       '',
@@ -155,7 +167,7 @@
   // Empezar de nuevo
   document.getElementById('btn-limpiar').addEventListener('click', function () {
     if (!window.confirm('¿Borrar todo lo que marcaron y escribieron?')) return;
-    fallas = {}; hallazgos = [{}, {}, {}];
+    fallas = {}; hallazgos = [{}, {}, {}]; selPantalla.value = ''; pintarPantalla();
     cajaReglas.querySelectorAll('input').forEach(function (c) { c.checked = false; c.closest('.au-regla').classList.remove('es-falla'); });
     listaHallazgos.querySelectorAll('input').forEach(function (c) { c.value = ''; });
     pintarOpciones(); pintarInforme();
@@ -168,4 +180,5 @@
 
   pintarOpciones();
   pintarQuien();
+  pintarPantalla();
 })();

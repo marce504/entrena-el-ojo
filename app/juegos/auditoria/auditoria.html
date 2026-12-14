@@ -30,7 +30,14 @@
         <span data-icono="arrow-right" aria-hidden="true"></span>
         <p>Auditamos la pantalla del <strong id="auditado"></strong></p>
       </div>
-      <p class="au-ayuda">Abran la captura que ese estudio subió al chat del curso. Mírenla 5 segundos, como en el test del lunes, y luego con calma.</p>
+      <label class="au-pantalla">La pantalla que revisan es
+        <select id="pantalla">
+          <option value="">la captura de su proyecto (está en el chat)</option>
+          <option value="1">la reserva 1 · PeluditosVet</option>
+          <option value="2">la reserva 2 · ParcheFusa</option>
+        </select>
+      </label>
+      <p class="au-ayuda" id="ayuda-pantalla"></p>
     </section>
 
     <!-- Paso 2: revisar regla por regla -->
