@@ -115,6 +115,8 @@
     tel.setProperty('--p-sobre-acento', sobre(acento));
     tel.setProperty('--p-exito', colores.exito);
     tel.setProperty('--p-error', colores.error);
+    tel.setProperty('--p-advertencia', colores.advertencia);
+    tel.setProperty('--p-info', colores.info);
 
     var partes = invertir
       ? [['prop-60', colores.acento, '60 %', 'acento'], ['prop-30', colores.primario, '30 %', 'secundario'], ['prop-10', colores.fondo, '10 %', 'fondo']]
@@ -134,8 +136,50 @@
     if (!b) return;
     document.querySelectorAll('.lab-sim__op').forEach(function (x) { x.classList.toggle('es-activa', x === b); });
     $('vista').style.filter = b.dataset.sim ? 'url(#' + b.dataset.sim + ')' : '';
+    pintarPregunta(b.dataset.sim);
   });
+
+  // Qué revisar en cada vista (para que la simulación tenga un propósito)
+  var PREGUNTAS_SIM = {
+    '': 'Prueba las otras dos vistas: así revisas tu paleta como la ven otras personas.',
+    deuteranopia: 'Así ve los colores 1 de cada 12 hombres: el rojo y el verde se le parecen. Revisa: ¿encuentras el botón de pagar? ¿Distingues "Cupón aplicado" de "Revisa la dirección"? Si sí, es gracias al ícono y al texto, no al color.',
+    grises: 'Sin ningún color. Revisa: ¿"Pagar" sigue siendo lo que más destaca? Si sí, tu jerarquía no depende del color. Es como entrecerrar los ojos.'
+  };
+  function pintarPregunta(sim) { $('sim-pregunta').textContent = PREGUNTAS_SIM[sim || '']; }
+  pintarPregunta('');
   $('chk-invertir').addEventListener('change', pintarVista);
+
+  /* ---------- Dónde se ve cada pareja ---------- */
+  var senalada = null;
+  var DONDE = {
+    tf: 'Texto sobre fondo: los nombres y precios de los productos y los chips "Panadería" y "Café".',
+    tp: 'Texto sobre primario: el título "Mercadito", el chip "Frutas" y los íconos de abajo. El título es grande y en negrita: con 3 le basta. El chip "Frutas" es letra pequeña: necesita 4.5. Si dice "Solo títulos", el que falla es el chip.',
+    ta: 'Texto sobre acento: el botón "Pagar" y la etiqueta "−20 %".',
+    pf: 'Primario sobre fondo: el enlace "Ver todas las frutas". Es texto pequeño: necesita 4.5.',
+    af: 'Acento sobre fondo: el corazón de favoritos. Es un ícono, no texto: le basta con 3.',
+    ex: 'Éxito sobre fondo: el mensaje "Cupón aplicado".',
+    er: 'Error sobre fondo: el mensaje "Revisa la dirección de entrega".',
+    ad: 'Advertencia sobre fondo: el mensaje "Quedan solo 2 panes de bono".',
+    in: 'Información sobre fondo: el mensaje "Llega mañana entre 8 y 12 a. m.".'
+  };
+  function senalar(clave) {
+    senalada = senalada === clave ? null : clave;
+    document.querySelectorAll('#tel [data-p]').forEach(function (el) {
+      el.classList.toggle('es-senalado', !!senalada && el.getAttribute('data-p') === senalada);
+    });
+    document.querySelectorAll('#contraste tr').forEach(function (tr) {
+      tr.classList.toggle('es-senalada', tr.getAttribute('data-p') === senalada);
+    });
+    $('donde').innerHTML = senalada ? Iconos.svg('scan-eye') + '<span>' + DONDE[senalada] + '</span>' : 'Toca una fila para ver en el celular dónde aparece esa pareja.';
+  }
+  $('contraste').addEventListener('click', function (ev) {
+    var tr = ev.target.closest('tr[data-p]');
+    if (tr) senalar(tr.getAttribute('data-p'));
+  });
+  $('contraste').addEventListener('keydown', function (ev) {
+    var tr = ev.target.closest('tr[data-p]');
+    if (tr && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); senalar(tr.getAttribute('data-p')); }
+  });
 
   /* ---------- Contraste ---------- */
   function nota(r, minimo, etiqueta) {
@@ -144,22 +188,23 @@
   }
 
   function pintarContraste() {
+    // [nombre, color de adelante, color de atrás, ¿es borde o ícono?, clave en el celular]
     var parejas = [
-      ['Texto sobre fondo', colores.texto, colores.fondo, false],
-      ['Texto sobre primario', sobre(colores.primario), colores.primario, false],
-      ['Texto sobre acento', sobre(colores.acento), colores.acento, false],
-      ['Primario sobre fondo (enlaces)', colores.primario, colores.fondo, false],
-      ['Acento sobre fondo (bordes, íconos)', colores.acento, colores.fondo, true],
-      ['Éxito sobre fondo', colores.exito, colores.fondo, false],
-      ['Error sobre fondo', colores.error, colores.fondo, false],
-      ['Advertencia sobre fondo', colores.advertencia, colores.fondo, false],
-      ['Información sobre fondo', colores.info, colores.fondo, false]
+      ['Texto sobre fondo', colores.texto, colores.fondo, false, 'tf'],
+      ['Texto sobre primario', sobre(colores.primario), colores.primario, false, 'tp'],
+      ['Texto sobre acento', sobre(colores.acento), colores.acento, false, 'ta'],
+      ['Primario sobre fondo (enlaces)', colores.primario, colores.fondo, false, 'pf'],
+      ['Acento sobre fondo (íconos)', colores.acento, colores.fondo, true, 'af'],
+      ['Éxito sobre fondo', colores.exito, colores.fondo, false, 'ex'],
+      ['Error sobre fondo', colores.error, colores.fondo, false, 'er'],
+      ['Advertencia sobre fondo', colores.advertencia, colores.fondo, false, 'ad'],
+      ['Información sobre fondo', colores.info, colores.fondo, false, 'in']
     ];
     $('contraste').innerHTML = parejas.map(function (p) {
       var r = C.contraste(p[1], p[2]);
       // Texto: mínimo 4.5 (WCAG AA). Bordes e íconos: mínimo 3. Entre 3 y 4.5 el texto solo sirve en títulos grandes.
       var aa = p[3] ? nota(r, 3, r >= 3 ? 'Sí' : 'No') : (r >= 4.5 ? nota(r, 4.5, 'Sí') : (r >= 3 ? '<span class="lab-nota lab-nota--medio">' + Iconos.svg('triangle-alert') + 'Solo títulos</span>' : nota(r, 4.5, 'No')));
-      return '<tr><td><span class="lab-muestra" style="background:' + p[2] + ';color:' + p[1] + '">Aa</span>' + p[0] + '</td>' +
+      return '<tr tabindex="0" data-p="' + p[4] + '"' + (p[4] === senalada ? ' class="es-senalada"' : '') + '><td><span class="lab-muestra" style="background:' + p[2] + ';color:' + p[1] + '">Aa</span>' + p[0] + '</td>' +
         '<td class="lab-relacion">' + r.toFixed(1) + '</td><td>' + aa + '</td></tr>';
     }).join('');
     // Resumen para la calificación: cuántas parejas pasan AA (texto 4.5:1, componentes 3:1)

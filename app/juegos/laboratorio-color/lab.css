@@ -130,3 +130,23 @@ body { min-height: 100vh; background: var(--color-superficie); }
 .lab-relacion { font-size: var(--texto-1, 1.25rem); }
 .lab-leyenda strong { color: var(--color-texto); }
 .lab-tabla th:nth-child(3) { white-space: nowrap; }
+
+/* Mensajes de advertencia e información, enlace y favorito del celular */
+.tel__alerta--adv { color: var(--p-advertencia); background: color-mix(in srgb, var(--p-advertencia) 12%, var(--p-fondo)); }
+.tel__alerta--info { color: var(--p-info); background: color-mix(in srgb, var(--p-info) 12%, var(--p-fondo)); }
+.tel__enlace { align-self: flex-start; color: var(--p-primario); font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.tel__fav { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); display: inline-flex; color: var(--p-acento); }
+.tel__fav .icono { width: 24px; height: 24px; fill: currentColor; }
+
+/* Señalar en el celular la pareja que se tocó en la tabla */
+#tel [data-p] { transition: box-shadow var(--duracion-rapida); }
+#tel .es-senalado { box-shadow: 0 0 0 3px #FFFFFF, 0 0 0 6px #E0218A; border-radius: 8px; position: relative; z-index: 1; }
+#tel .tel__fav.es-senalado { border-radius: 50%; }
+#contraste tr[data-p] { cursor: pointer; }
+#contraste tr[data-p]:hover td { background: var(--color-superficie); }
+#contraste tr.es-senalada td { background: var(--violeta-50); }
+#contraste tr[data-p]:focus-visible { outline: 3px solid var(--color-foco); outline-offset: -3px; }
+.lab-donde { display: flex; gap: 8px; align-items: flex-start; margin: var(--espacio-1) 0 0; padding: 10px 12px; border-radius: var(--radio-2); background: var(--violeta-50); color: var(--violeta-900); font-size: var(--texto-base); line-height: 1.45; }
+.lab-donde .icono { width: 20px; height: 20px; flex: none; margin-top: 2px; }
+.lab-pregunta { margin: 0; max-width: 46ch; text-align: center; color: var(--color-texto-suave); font-size: var(--texto-base); line-height: 1.45; }
+#tel .tel__cabeza.es-senalado, #tel .tel__nav.es-senalado { box-shadow: inset 0 0 0 3px #FFFFFF, inset 0 0 0 6px #E0218A; border-radius: 0; }

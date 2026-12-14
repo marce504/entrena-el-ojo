@@ -67,26 +67,28 @@
 
       <div class="lab-sim" role="group" aria-label="Simular visión">
         <button class="lab-sim__op es-activa" data-sim="">Normal</button>
-        <button class="lab-sim__op" data-sim="protanopia">Protanopia</button>
-        <button class="lab-sim__op" data-sim="deuteranopia">Deuteranopia</button>
-        <button class="lab-sim__op" data-sim="tritanopia">Tritanopia</button>
+        <button class="lab-sim__op" data-sim="deuteranopia">Daltonismo (rojo-verde)</button>
         <button class="lab-sim__op" data-sim="grises">Grises</button>
       </div>
 
+      <p class="lab-pregunta" id="sim-pregunta" aria-live="polite"></p>
       <div class="lab-vista" id="vista">
         <!-- Pantalla de ejemplo: app inventada "Mercadito" -->
         <div class="tel" id="tel">
-          <div class="tel__cabeza"><span data-icono="menu"></span><b>Mercadito</b><span data-icono="shopping-cart"></span></div>
+          <div class="tel__cabeza" data-p="tp"><span data-icono="menu"></span><b>Mercadito</b><span data-icono="shopping-cart"></span></div>
           <div class="tel__cuerpo">
             <div class="tel__buscar"><span data-icono="search"></span>Buscar frutas, pan, café…</div>
-            <div class="tel__chips"><span class="tel__chip es-activo">Frutas</span><span class="tel__chip">Panadería</span><span class="tel__chip">Café</span></div>
-            <div class="tel__producto"><span class="tel__foto"></span><span><b>Mango de azúcar</b><br>Libra · $6.500</span><span class="tel__oferta">−20 %</span></div>
-            <div class="tel__producto"><span class="tel__foto tel__foto--2"></span><span><b>Pan de bono</b><br>6 unidades · $9.000</span></div>
-            <div class="tel__alerta tel__alerta--exito"><span data-icono="circle-check"></span>Cupón aplicado</div>
-            <div class="tel__alerta tel__alerta--error"><span data-icono="circle-alert"></span>Revisa la dirección de entrega</div>
-            <div class="tel__boton">Pagar $48.000</div>
+            <div class="tel__chips"><span class="tel__chip es-activo" data-p="tp">Frutas</span><span class="tel__chip" data-p="tf">Panadería</span><span class="tel__chip" data-p="tf">Café</span></div>
+            <div class="tel__producto"><span class="tel__foto"></span><span data-p="tf"><b>Mango de azúcar</b><br>Libra · $6.500</span><span class="tel__oferta" data-p="ta">−20 %</span></div>
+            <div class="tel__producto"><span class="tel__foto tel__foto--2"></span><span data-p="tf"><b>Pan de bono</b><br>6 unidades · $9.000</span><span class="tel__fav" data-p="af" data-icono="heart" aria-label="Guardado en favoritos"></span></div>
+            <a class="tel__enlace" data-p="pf">Ver todas las frutas</a>
+            <div class="tel__alerta tel__alerta--exito" data-p="ex"><span data-icono="circle-check"></span>Cupón aplicado</div>
+            <div class="tel__alerta tel__alerta--adv" data-p="ad"><span data-icono="triangle-alert"></span>Quedan solo 2 panes de bono</div>
+            <div class="tel__alerta tel__alerta--info" data-p="in"><span data-icono="info"></span>Llega mañana entre 8 y 12 a. m.</div>
+            <div class="tel__alerta tel__alerta--error" data-p="er"><span data-icono="circle-alert"></span>Revisa la dirección de entrega</div>
+            <div class="tel__boton" data-p="ta">Pagar $48.000</div>
           </div>
-          <div class="tel__nav"><span data-icono="house"></span><span data-icono="search"></span><span data-icono="heart"></span><span data-icono="user"></span></div>
+          <div class="tel__nav" data-p="tp"><span data-icono="house"></span><span data-icono="search"></span><span data-icono="heart"></span><span data-icono="user"></span></div>
         </div>
       </div>
 
@@ -105,6 +107,7 @@
         <thead><tr><th scope="col">Pareja</th><th scope="col">¿Qué tanto se diferencian?</th><th scope="col">¿Se lee?</th></tr></thead>
         <tbody id="contraste"></tbody>
       </table>
+      <p class="lab-donde" id="donde" aria-live="polite">Toca una fila para ver en el celular dónde aparece esa pareja.</p>
       <p class="lab-ayuda lab-leyenda">Más alto, mejor: 1 es invisible y 21 es negro sobre blanco. <strong>El texto necesita 4.5 o más</strong>; bordes e íconos, 3 o más. Entre 3 y 4.5 solo sirve para títulos grandes.</p>
 
       <details class="lab-extra">
