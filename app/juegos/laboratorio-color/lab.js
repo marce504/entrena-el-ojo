@@ -157,15 +157,15 @@
     ];
     $('contraste').innerHTML = parejas.map(function (p) {
       var r = C.contraste(p[1], p[2]);
-      // Para componentes (no texto) el mínimo es 3:1
-      var aa = p[3] ? nota(r, 3, '3:1') : (r >= 4.5 ? nota(r, 4.5, 'Sí') : (r >= 3 ? '<span class="lab-nota lab-nota--medio">' + Iconos.svg('triangle-alert') + 'Grande</span>' : nota(r, 4.5, 'No')));
+      // Texto: mínimo 4.5 (WCAG AA). Bordes e íconos: mínimo 3. Entre 3 y 4.5 el texto solo sirve en títulos grandes.
+      var aa = p[3] ? nota(r, 3, r >= 3 ? 'Sí' : 'No') : (r >= 4.5 ? nota(r, 4.5, 'Sí') : (r >= 3 ? '<span class="lab-nota lab-nota--medio">' + Iconos.svg('triangle-alert') + 'Solo títulos</span>' : nota(r, 4.5, 'No')));
       return '<tr><td><span class="lab-muestra" style="background:' + p[2] + ';color:' + p[1] + '">Aa</span>' + p[0] + '</td>' +
-        '<td class="lab-relacion">' + r.toFixed(1) + ':1</td><td>' + aa + '</td><td>' + nota(r, 7, '') + '</td></tr>';
+        '<td class="lab-relacion">' + r.toFixed(1) + '</td><td>' + aa + '</td></tr>';
     }).join('');
     // Resumen para la calificación: cuántas parejas pasan AA (texto 4.5:1, componentes 3:1)
     var pasan = parejas.filter(function (p) { return C.contraste(p[1], p[2]) >= (p[3] ? 3 : 4.5); }).length;
-    $('contraste-resumen').innerHTML = '<strong>' + pasan + ' de ' + parejas.length + '</strong> parejas pasan AA' +
-      (pasan === parejas.length ? ' · ¡todo se lee!' : ' · arreglen las que dicen "No" o "Grande"');
+    $('contraste-resumen').innerHTML = '<strong>' + pasan + ' de ' + parejas.length + '</strong> parejas se leen' +
+      (pasan === parejas.length ? ' · ¡todo se lee!' : ' · arreglen las que dicen "No" o "Solo títulos": oscurezcan o aclaren uno de los dos colores');
     $('contraste-resumen').className = 'lab-resumen' + (pasan === parejas.length ? ' es-ok' : '');
   }
 

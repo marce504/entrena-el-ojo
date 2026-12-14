@@ -126,3 +126,7 @@ body { min-height: 100vh; background: var(--color-superficie); }
 .lab-extra { margin-top: var(--espacio-1); border-top: 1px solid var(--neutro-200, #E4E2EE); padding-top: var(--espacio-1); }
 .lab-extra summary { cursor: pointer; font-weight: 700; padding: 8px 0; }
 .lab-extra[open] summary { margin-bottom: var(--espacio-1); }
+.lab-tabla th:nth-child(2) { width: 7em; }
+.lab-relacion { font-size: var(--texto-1, 1.25rem); }
+.lab-leyenda strong { color: var(--color-texto); }
+.lab-tabla th:nth-child(3) { white-space: nowrap; }
