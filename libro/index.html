@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrena el ojo · El libro — Diseño para quienes programan</title>
+  <meta name="description" content="Un libro corto e interactivo sobre jerarquía, espacio, tipografía, color, UX, componentes y design tokens, para desarrolladores.">
+  <link rel="stylesheet" href="../assets/fuentes/fuentes.css">
+  <link rel="stylesheet" href="../assets/fuentes/juego/fuentes-juego.css">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="libro.css">
+</head>
+<body>
+  <!-- Filtro para simular deuteranopia (no distinguir rojo y verde) -->
+  <svg class="solo-lector" aria-hidden="true" focusable="false">
+    <filter id="deuteranopia"><feColorMatrix type="matrix" values="0.625 0.375 0 0 0  0.7 0.3 0 0 0  0 0.3 0.7 0 0  0 0 0 1 0"/></filter>
+  </svg>
+
+  <header class="barra">
+    <button class="barra__boton barra__boton--indice" id="btn-indice" aria-expanded="false" aria-controls="indice"><span data-icono="menu"></span>Capítulos</button>
+    <a class="barra__marca" href="#portada">Entrena <em>el ojo</em></a>
+    <span class="barra__cap" id="cap-actual" aria-live="polite"></span>
+    <div class="progreso" id="progreso" aria-hidden="true"></div>
+  </header>
+
+  <nav class="indice" id="indice" aria-label="Capítulos">
+    <p class="indice__t">Contenido</p>
+    <ol>
+      <li><a href="#como-leer"><b>·</b>Cómo leer este libro</a></li>
+      <li><a href="#c1"><b>01</b>La primera impresión</a></li>
+      <li><a href="#c2"><b>02</b>Jerarquía visual</a></li>
+      <li><a href="#c3"><b>03</b>Espacio y orden</a></li>
+      <li><a href="#c4"><b>04</b>Tipografía</a></li>
+      <li><a href="#c5"><b>05</b>Color</a></li>
+      <li><a href="#c6"><b>06</b>UX: piensa en quien la usa</a></li>
+      <li><a href="#c7"><b>07</b>Las leyes de UX</a></li>
+      <li><a href="#c8"><b>08</b>Botones, formularios y estados</a></li>
+      <li><a href="#c9"><b>09</b>Del diseño al código</a></li>
+      <li><a href="#c10"><b>10</b>Audita con ojo de diseño</a></li>
+      <li><a href="#chuleta"><b>·</b>Chuleta de números</a></li>
+      <li><a href="#glosario"><b>·</b>Glosario</a></li>
+      <li><a href="#hecho"><b>·</b>Cómo está hecho este libro</a></li>
+    </ol>
+    <p class="indice__pie">Taller "Entrena el ojo" · ADSO · SENA Fusagasugá · 2026</p>
+  </nav>
+
+  <main class="contenido">
+
+    <!-- =============================== PORTADA =============================== -->
+    <section class="portada" id="portada" aria-labelledby="titulo-libro">
+      <div class="portada__texto">
+      <p class="portada__rotulo">El libro del taller</p>
+      <h1 id="titulo-libro">Entrena <em>el ojo</em></h1>
+      <p class="portada__lema">Diseño para quienes programan. Que se vea tan bien como funciona.</p>
+      <p class="portada__autora">Por <strong>Marcela Estrella</strong> · diseñadora gráfica y aprendiz de ADSO</p>
+      <div class="portada__acciones">
+        <a class="boton boton--acento" href="#como-leer"><span data-icono="book-open"></span>Empezar a leer</a>
+        <a class="boton boton--fantasma" href="#chuleta"><span data-icono="list-checks"></span>Ir a la chuleta</a>
+      </div>
+      </div>
+      <figure class="portada__rueda" aria-hidden="true"><div id="rueda-portada"></div><figcaption class="portada__pie">Violeta y lima: complementarios</figcaption></figure>
+    </section>
+
+    <!-- =============================== CÓMO LEER =============================== -->
+    <section class="pagina" id="como-leer" data-cap="Cómo leer este libro">
+      <h2>Antes de empezar</h2>
+      <p class="entrada">Ya sabes hacer que una app funcione. Este libro es para que, además, se entienda. No necesitas talento ni "buen gusto": el diseño de interfaces tiene reglas, y las reglas se aprenden igual que se aprende un lenguaje de programación.</p>
+      <p>Son diez capítulos cortos, en el mismo orden del taller. Cada uno se lee en unos 10 minutos y tiene cuatro tipos de cajas:</p>
+      <ul class="tarjetas">
+        <li class="tarjeta"><span class="tarjeta__n"><span data-icono="mouse-pointer-click"></span></span><h4>Pruébalo</h4><p>Ejemplos que puedes tocar, mover y romper. Aquí se aprende de verdad.</p></li>
+        <li class="tarjeta"><span class="tarjeta__n"><span data-icono="triangle-alert"></span></span><h4>Ojo</h4><p>El error más común sobre ese tema, para que no lo cometas.</p></li>
+        <li class="tarjeta"><span class="tarjeta__n"><span data-icono="file-text"></span></span><h4>En código</h4><p>Cómo se escribe la regla en HTML y CSS.</p></li>
+        <li class="tarjeta"><span class="tarjeta__n"><span data-icono="circle-help"></span></span><h4>Ponte a prueba</h4><p>Dos o tres preguntas al final. Respondes y te dice por qué.</p></li>
+      </ul>
+      <p>Un consejo: lee con tu proyecto abierto al lado. Cada vez que aprendas una regla, búscala en tu propia pantalla. Así es como se entrena el ojo.</p>
+      <p class="siguiente"><a href="#c1">Capítulo 1: La primera impresión <span data-icono="arrow-right"></span></a></p>
+    </section>
+
+    <!-- =============================== CAPÍTULO 1 =============================== -->
+    <section class="capitulo" id="c1" data-cap="01 · La primera impresión">
+      <header class="apertura">
+        <span class="apertura__num" aria-hidden="true">01</span>
+        <p class="apertura__rotulo">Capítulo 1</p>
+        <h2>La primera <em>impresión</em> dura cinco segundos</h2>
+        <ul class="apertura__aprendes" aria-label="Aprenderás">
+          <li>El test de 5 segundos</li><li>Por qué el orden visual se diseña</li><li>Funciona vs. se entiende</li>
+        </ul>
+      </header>
+      <div class="pagina">
+        <p class="entrada">Cuando alguien abre tu app, no la lee: la mira. En cinco segundos su cerebro ya decidió tres cosas: qué es, si es para él y qué tiene que hacer. Si no lo logra, se va, o se queda pero se equivoca.</p>
+        <p>Los equipos de producto miden esto con una prueba muy sencilla, el <strong>test de 5 segundos</strong>: se muestra una pantalla cinco segundos, se esconde y se pregunta "¿qué hace esta app?" y "¿qué fue lo primero que viste?". ¿Por qué cinco y no diez? Porque en cinco segundos el ojo alcanza a ver lo grande, lo de contraste y lo de arriba, pero no alcanza a leer. Mide justo lo que queremos medir: el orden visual.</p>
+
+        <div class="prueba ancho">
+          <div class="prueba__cabeza"><span data-icono="mouse-pointer-click"></span><p>Pruébalo · <span>haz el test con dos pantallas</span></p></div>
+          <div class="prueba__cuerpo">
+            <div class="lienzo t5" id="t5">
+              <div class="t5__tapa">
+                <p>Vas a ver una pantalla durante <strong>5 segundos</strong>. No intentes leer todo: solo mira.</p>
+                <div class="controles" style="justify-content:center;margin:0">
+                  <button class="boton boton--primario" data-t5="caos"><span data-icono="play"></span>Pantalla 1</button>
+                  <button class="boton boton--borde" data-t5="orden"><span data-icono="play"></span>Pantalla 2</button>
+                </div>
+              </div>
+            </div>
+            <p class="prueba__nota" id="t5-nota" hidden></p>
+          </div>
+        </div>
+
+        <p>Si hiciste las dos, notaste la diferencia: con la primera te quedó una mancha de colores; con la segunda sabes exactamente qué hace la app y qué botón tocar. No es que la segunda tenga mejor contenido. Es que alguien decidió <strong>qué se ve primero</strong>.</p>
+
+        <blockquote class="cita">En 5 segundos el usuario ya decidió si entiende tu app. Eso no es suerte: es jerarquía.<small>La idea que atraviesa todo este libro</small></blockquote>
+
+        <h3>Funciona no es lo mismo que se entiende</h3>
+        <p>Como desarrolladores medimos que el botón envíe, que la consulta traiga los datos, que no haya errores en consola. Eso es "funciona". Pero si la persona no encuentra el botón, o no sabe si ya se envió, para ella la app no funciona. El diseño cierra esa distancia.</p>
+
+        <div class="caja caja--ojo">
+          <p class="caja__t"><span data-icono="triangle-alert"></span>Ojo</p>
+          <p>"Pero mi app es interna, la usan porque les toca." Igual importa: aunque no se vayan, se equivocan más, tardan más y llaman más a soporte. El mal diseño también cuesta plata.</p>
+        </div>
+
+        <div class="quiz">
+          <p class="quiz__t"><span data-icono="circle-help"></span>Ponte a prueba</p>
+          <div class="preg" data-bien="b" data-por="Cinco segundos alcanzan para ver la jerarquía (lo grande, lo de contraste, lo de arriba) pero no para leer. Si das más tiempo, la gente lee y todos aciertan: se pierde lo que querías medir.">
+            <p>¿Por qué el test usa 5 segundos y no 15?</p>
+            <div class="preg__ops"><button data-op="a">Porque la gente es impaciente</button><button data-op="b">Para medir el orden visual antes de que alcancen a leer</button><button data-op="c">Porque así lo pide la ley</button></div>
+          </div>
+          <div class="preg" data-bien="a" data-por="Si en 5 segundos cada persona recuerda algo distinto, la pantalla no tiene un orden claro: todo compite. Es un problema de jerarquía, no de contenido.">
+            <p>Muestras tu pantalla a cinco compañeros y cada uno recuerda algo distinto. ¿Qué te dice eso?</p>
+            <div class="preg__ops"><button data-op="a">Que muchos elementos compiten y no hay un orden claro</button><button data-op="b">Que tus compañeros no prestaron atención</button><button data-op="c">Que falta más contenido</button></div>
+          </div>
+        </div>
+
+        <div class="caja caja--resumen">
+          <p class="caja__t"><span data-icono="check"></span>En resumen</p>
+          <ul>
+            <li>La primera impresión se forma en unos 5 segundos.</li>
+            <li>Lo que se ve primero no es casualidad: se diseña.</li>
+            <li>"Funciona" no basta: también tiene que entenderse.</li>
+          </ul>
+        </div>
+        <p class="siguiente"><a href="#c2">Capítulo 2: Jerarquía visual <span data-icono="arrow-right"></span></a></p>
+      </div>
+    </section>
+
+    <!-- =============================== CAPÍTULO 2 =============================== -->
+    <section class="capitulo" id="c2" data-cap="02 · Jerarquía visual">
+      <header class="apertura">
+        <span class="apertura__num" aria-hidden="true">02</span>
+        <p class="apertura__rotulo">Capítulo 2</p>
+        <h2>Si todo es importante, <em>nada lo es</em></h2>
+        <ul class="apertura__aprendes" aria-label="Aprenderás">
+          <li>Las cinco palancas</li><li>Una acción principal</li><li>La prueba de entrecerrar los ojos</li><li>Patrones F y Z</li>
+        </ul>
+      </header>
+      <div class="pagina">
+        <p class="entrada">La jerarquía visual es el orden en que el ojo recorre una pantalla. Toda pantalla tiene ese orden, lo hayas diseñado o no. Si no lo diseñas, lo decide el azar, y casi siempre lo primero que se ve no es lo más importante.</p>
+        <p>Diseñar la jerarquía es responder tres preguntas: ¿qué tiene que ver la persona <strong>primero</strong>?, ¿qué <strong>después</strong>? y ¿qué puede <strong>ignorar</strong>?</p>
+
+        <h3>Las cinco palancas</h3>
+        <p>Tienes cinco herramientas para subir o bajar un elemento en ese orden. Se suman: entre más palancas usas a favor de algo, más destaca.</p>
+        <ul class="tarjetas">
+          <li class="tarjeta"><span class="tarjeta__n">1</span><h4>Tamaño</h4><p>Lo grande se ve antes. Es la palanca más fuerte.</p></li>
+          <li class="tarjeta"><span class="tarjeta__n">2</span><h4>Peso</h4><p>El grosor de la letra. La negrita salta sobre la regular.</p></li>
+          <li class="tarjeta"><span class="tarjeta__n">3</span><h4>Color y contraste</h4><p>Lo que más se diferencia del fondo llama la atención.</p></li>
+          <li class="tarjeta"><span class="tarjeta__n">4</span><h4>Posición</h4><p>Leemos de arriba abajo y de izquierda a derecha: lo de arriba va primero.</p></li>
+          <li class="tarjeta"><span class="tarjeta__n">5</span><h4>Espacio</h4><p>Algo rodeado de aire destaca más que algo apretado.</p></li>
+        </ul>
+
+        <div class="prueba ancho">
+          <div class="prueba__cabeza"><span data-icono="mouse-pointer-click"></span><p>Pruébalo · <span>activa las palancas a favor de "Pagar"</span></p></div>
+          <div class="prueba__cuerpo">
+            <div class="controles" id="palancas">
+              <button class="palanca" aria-pressed="false" data-p="tamano">Tamaño</button>
+              <button class="palanca" aria-pressed="false" data-p="peso">Peso</button>
+              <button class="palanca" aria-pressed="false" data-p="color">Color</button>
+              <button class="palanca" aria-pressed="false" data-p="posicion">Posición</button>
+              <button class="palanca" aria-pressed="false" data-p="espacio">Espacio</button>
+              <label class="deslizador">Entrecierra los ojos <input type="range" id="desenfoque" min="0" max="8" value="0" step="1"><output id="desenfoque-v">0</output></label>
+            </div>
+            <div class="lienzo">
+              <div class="pal-demo" id="pal-demo">
+                <div class="pal-demo__item">Ver ofertas de la semana</div>
+                <div class="pal-demo__item">Agregar una nota al pedido</div>
+                <div class="pal-demo__item es-meta">Pagar $48.000</div>
+                <div class="pal-demo__item">Ayuda</div>
+              </div>
+              <p class="pal-cuenta" id="pal-cuenta">Palancas a favor de "Pagar": 0 de 5</p>
+            </div>
+            <p class="prueba__nota">Prueba esto: activa solo una palanca y mueve "Entrecierra los ojos" a 6. ¿Todavía se distingue "Pagar"? Ahora activa tres. Así funciona la jerarquía: <strong>las palancas se suman</strong>.</p>
+          </div>
+        </div>
+
+        <h3>Una sola acción principal</h3>
+        <p>Cada pantalla tiene una acción que importa más que las demás: comprar, enviar, guardar, pedir cita. Esa es la <strong>acción principal</strong> y debe ser lo más visible. Las otras acciones existen, pero más discretas. Si pones tres botones iguales, obligas a la persona a leerlos todos para decidir.</p>
+
+        <div class="versus">
+          <div class="versus__no"><span class="versus__etq"><span data-icono="x"></span>Así no</span><p>Tres botones iguales: "Registrarse", "Iniciar sesión", "Ver planes". Todos violetas, del mismo tamaño. ¿Cuál es el importante?</p></div>
+          <div class="versus__si"><span class="versus__etq"><span data-icono="check"></span>Así sí</span><p>"Registrarse" con relleno de color; "Iniciar sesión" solo con borde; "Ver planes" como enlace. Se entiende el orden sin leer.</p></div>
+        </div>
+
+        <h3>La prueba de entrecerrar los ojos</h3>
+        <p>Es la herramienta más barata del diseño: mira tu pantalla con los ojos entrecerrados (o aléjate del monitor). Los detalles desaparecen y solo quedan las manchas grandes y de contraste. Si lo que sigue destacando es lo importante, la jerarquía funciona. Si lo que destaca es un banner o un ícono decorativo, no. Sirve para apps, diapositivas, afiches y hojas de vida.</p>
+
+        <h3>Cómo lee la gente: los patrones F y Z</h3>
+        <p>Nadie lee una pantalla palabra por palabra: la <strong>escanea</strong>. Los estudios de seguimiento de la mirada de Nielsen Norman Group encontraron dos recorridos típicos.</p>
+        <div class="fz ancho">
+          <figure>
+            <svg viewBox="0 0 320 220" role="img" aria-label="Página con mucho texto y el recorrido de la mirada en forma de F">
+              <g fill="#E4E2EE"><rect x="24" y="24" width="272" height="14" rx="4"/><rect x="24" y="52" width="272" height="8" rx="4"/><rect x="24" y="68" width="250" height="8" rx="4"/><rect x="24" y="92" width="200" height="12" rx="4"/><rect x="24" y="116" width="272" height="8" rx="4"/><rect x="24" y="132" width="260" height="8" rx="4"/><rect x="24" y="156" width="272" height="8" rx="4"/><rect x="24" y="172" width="230" height="8" rx="4"/><rect x="24" y="188" width="250" height="8" rx="4"/></g>
+              <path d="M24 31 H290 M24 98 H200 M30 40 V200" stroke="#5B3DF5" stroke-width="10" stroke-linecap="round" fill="none" opacity="0.85"/>
+            </svg>
+            <figcaption><strong>Patrón F</strong>: pantallas con mucho texto (noticias, resultados, correos). Se lee la primera línea entera, un pedazo de la segunda y luego solo el borde izquierdo. Pon lo importante al comienzo de cada línea.</figcaption>
+          </figure>
+          <figure>
+            <svg viewBox="0 0 320 220" role="img" aria-label="Página de inicio con logo, imagen y botón, y el recorrido de la mirada en forma de Z">
+              <rect x="24" y="20" width="60" height="18" rx="4" fill="#16132B"/><g fill="#E4E2EE"><rect x="200" y="24" width="28" height="10" rx="4"/><rect x="236" y="24" width="28" height="10" rx="4"/><rect x="272" y="24" width="24" height="10" rx="4"/></g>
+              <rect x="80" y="70" width="160" height="80" rx="10" fill="#E3DDFF"/>
+              <rect x="24" y="176" width="120" height="12" rx="4" fill="#E4E2EE"/><rect x="216" y="168" width="80" height="28" rx="14" fill="#C6F24E"/>
+              <path d="M30 30 H290 L34 182 H284" stroke="#5B3DF5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.85"/>
+            </svg>
+            <figcaption><strong>Patrón Z</strong>: pantallas con poco texto (portadas, inicio, afiches). Arriba de izquierda a derecha, diagonal hacia abajo y otra raya abajo. El botón principal va donde termina la Z.</figcaption>
+          </figure>
+        </div>
+
+        <div class="caja caja--sabias">
+          <p class="caja__t"><span data-icono="lightbulb"></span>Compruébalo ahora</p>
+          <p>Abre tu correo o los resultados de Google y fíjate en tus ojos: hacen la F. Leen el comienzo de las líneas y se saltan el resto.</p>
+        </div>
+
+        <div class="quiz">
+          <p class="quiz__t"><span data-icono="circle-help"></span>Ponte a prueba</p>
+          <div class="preg" data-bien="c" data-por="La palanca más fuerte es el tamaño, pero ninguna sola alcanza si las demás juegan en contra. Lo que funciona es sumar varias a favor del mismo elemento.">
+            <p>Quieres que un botón destaque más. ¿Qué es lo más efectivo?</p>
+            <div class="preg__ops"><button data-op="a">Ponerle un borde de colores</button><button data-op="b">Escribirlo en MAYÚSCULAS</button><button data-op="c">Sumar varias palancas: más grande, con color y con aire alrededor</button></div>
+          </div>
+          <div class="preg" data-bien="b" data-por="Con poco texto y una imagen grande, el ojo recorre la pantalla en Z: arriba, diagonal y abajo. El botón al final de la Z queda justo donde termina la mirada.">
+            <p>Diseñas la portada de una app con una imagen grande y poco texto. ¿Dónde pones el botón principal?</p>
+            <div class="preg__ops"><button data-op="a">Arriba a la izquierda, junto al logo</button><button data-op="b">Abajo, donde termina el recorrido en Z</button><button data-op="c">Escondido en el menú</button></div>
+          </div>
+        </div>
+
+        <div class="caja caja--resumen">
+          <p class="caja__t"><span data-icono="check"></span>En resumen</p>
+          <ul>
+            <li>Cinco palancas: tamaño, peso, color y contraste, posición y espacio. Se suman.</li>
+            <li>Una sola acción principal por pantalla, y es lo más visible.</li>
+            <li>Entrecierra los ojos: lo que destaca debe ser lo importante.</li>
+            <li>Mucho texto: patrón F. Poco texto: patrón Z.</li>
+          </ul>
+        </div>
+        <p class="siguiente"><a href="#c3">Capítulo 3: Espacio y orden <span data-icono="arrow-right"></span></a></p>
+      </div>
+    </section>
+
+    <!-- =============================== CAPÍTULO 3 =============================== -->
+    <section class="capitulo" id="c3" data-cap="03 · Espacio y orden">
+      <header class="apertura">
+        <span class="apertura__num" aria-hidden="true">03</span>
+        <p class="apertura__rotulo">Capítulo 3</p>
+        <h2>El espacio vacío <em>también habla</em></h2>
+        <ul class="apertura__aprendes" aria-label="Aprenderás">
+          <li>Los cuatro principios</li><li>Proximidad</li><li>El sistema de 8</li><li>Dentro y fuera</li><li>Alinear a un eje</li>
+        </ul>
+      </header>
+      <div class="pagina">
+        <p class="entrada">El espacio en blanco no es espacio perdido. Es lo que separa, agrupa y deja respirar el contenido. Una pantalla apretada se siente difícil aunque tenga poco; la misma pantalla con aire se siente fácil. Para quien programa, el espacio tiene nombre propio: <code>margin</code>, <code>padding</code> y <code>gap</code>.</p>
+
+        <h3>Los cuatro principios</h3>
+        <p>Robin Williams los explicó en <em>The Non-Designer's Design Book</em>, un libro escrito justo para personas que no son diseñadoras. En inglés forman la sigla CRAP:</p>
+        <ul class="tarjetas">
+          <li class="tarjeta"><span class="tarjeta__n">C</span><h4>Contraste</h4><p>Si dos cosas son distintas, que se note mucho. Como el "Total a pagar" de un recibo de luz.</p></li>
+          <li class="tarjeta"><span class="tarjeta__n">R</span><h4>Repetición</h4><p>Lo igual se ve igual. Todos los chats de WhatsApp tienen la misma forma.</p></li>
+          <li class="tarjeta"><span class="tarjeta__n">A</span><h4>Alineación</h4><p>Nada se pone al azar: cada cosa se alinea con algo.</p></li>
+          <li class="tarjeta"><span class="tarjeta__n">P</span><h4>Proximidad</h4><p>Lo relacionado va junto; lo distinto, separado.</p></li>
+        </ul>
+
+        <h3>Proximidad: el ojo agrupa lo que está cerca</h3>
+        <p>La psicología de la Gestalt estudió cómo el cerebro organiza lo que ve, y una de sus leyes es esta: lo que está cerca se lee como un grupo. No hace falta dibujar cajas ni líneas: el espacio solo ya dice qué va con qué.</p>
+        <div class="prueba ancho">
+          <div class="prueba__cabeza"><span data-icono="mouse-pointer-click"></span><p>Pruébalo · <span>doce puntos iguales; mueve solo el espacio</span></p></div>
+          <div class="prueba__cuerpo">
+            <div class="controles"><label class="deslizador">Separación del medio <input type="range" id="sep" min="0" max="64" value="0" step="8"><output id="sep-v">0 px</output></label></div>
+            <div class="lienzo"><div class="puntos" id="puntos"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+            <p class="prueba__nota" id="sep-nota">Doce puntos iguales. Un solo grupo.</p>
+          </div>
+        </div>
+
+        <h3>El sistema de 8</h3>
+        <p>¿13 o 14 píxeles? ¿20 o 22? Si decides cada espacio "al ojo", la pantalla termina llena de medidas distintas que se notan aunque nadie sepa por qué. La solución es usar solo una lista corta: <strong>múltiplos de 8</strong>. Para ajustes finos, 4.</p>
+        <div class="regla8" aria-label="Escala de espacios: 8, 16, 24, 32, 48 y 64 píxeles">
+          <div><span style="width:8px;height:8px"></span>8</div><div><span style="width:16px;height:16px"></span>16</div><div><span style="width:24px;height:24px"></span>24</div><div><span style="width:32px;height:32px"></span>32</div><div><span style="width:48px;height:48px"></span>48</div><div><span style="width:64px;height:64px"></span>64</div>
+        </div>
+        <p>¿Por qué 8? Se divide fácil (8, 4, 2) y se ve bien en pantallas de cualquier densidad; casi todas las pantallas miden múltiplos de 8; y, lo más importante, <strong>te quita decisiones</strong>. Lo usan Material Design de Google y casi todos los sistemas de diseño. Tailwind usa pasos de 4, que es la misma idea.</p>
+
+        <h3>Dentro y fuera</h3>
+        <p>Esta es la regla que más se rompe: <strong>el espacio dentro de un grupo es menor que el espacio entre grupos</strong>. En un formulario, la etiqueta "Celular" debe estar más cerca de su campo que del campo de arriba. Si está a la misma distancia de los dos, el ojo no sabe de quién es.</p>
+        <div class="prueba ancho">
+          <div class="prueba__cabeza"><span data-icono="mouse-pointer-click"></span><p>Pruébalo · <span>¿de quién es cada etiqueta?</span></p></div>
+          <div class="prueba__cuerpo">
+            <div class="controles" role="group" aria-label="Versión del formulario">
+              <button class="palanca" aria-pressed="true" data-form="mal">Espacios iguales</button>
+              <button class="palanca" aria-pressed="false" data-form="bien">Dentro 8 · fuera 32</button>
+            </div>
+            <div class="lienzo"><div class="form-demo mal" id="form-demo"><label>Nombre</label><div class="campo"></div><label>Celular</label><div class="campo"></div><label>Correo</label><div class="campo"></div></div></div>
+          </div>
+        </div>
+
+        <h3>Un eje invisible</h3>
+        <p>Centrar todo es la salida fácil, pero el texto centrado tiene bordes irregulares a los dos lados y al ojo le cuesta encontrar dónde empieza cada línea.</p>
+        <ul>
+          <li>Alinea a la izquierda el texto que se lee.</li>
+          <li>Centra solo bloques cortos y solos: el título de una portada, un botón aislado, un mensaje de pantalla vacía.</li>
+          <li>Los números que se comparan (precios, totales) van a la derecha.</li>
+          <li>Usa una retícula: columnas y márgenes que se repiten en todas las pantallas.</li>
+        </ul>
+        <div class="prueba ancho">
+          <div class="prueba__cabeza"><span data-icono="mouse-pointer-click"></span><p>Pruébalo · <span>el mismo texto, dos alineaciones</span></p></div>
+          <div class="prueba__cuerpo">
+            <div class="controles" role="group" aria-label="Alineación">
+              <button class="palanca" aria-pressed="true" data-alin="centro">Centrado</button>
+              <button class="palanca" aria-pressed="false" data-alin="izq">A la izquierda</button>
+            </div>
+            <div class="lienzo"><div class="alin centro" id="alin"><h5>Tu cita quedó confirmada</h5><p>El martes 15 de diciembre a las 3:00 p. m., con la doctora Ramírez, en el consultorio 204 del segundo piso.</p><p>Llega 10 minutos antes con tu documento de identidad y la orden médica.</p></div></div>
+            <p class="prueba__nota">Lee las dos versiones. En la centrada, cada línea empieza en un lugar distinto y el ojo tiene que buscar. A la izquierda, baja derecho.</p>
+          </div>
+        </div>
+
+        <div class="caja caja--codigo">
+          <p class="caja__t"><span data-icono="file-text"></span>En código</p>
+<pre><code><span class="c">/* Los espacios se definen una vez y se reutilizan */</span>
+:root {
+  --espacio-1: <span class="v">8px</span>;  --espacio-2: <span class="v">16px</span>;
+  --espacio-3: <span class="v">24px</span>; --espacio-4: <span class="v">32px</span>;
+}
+.campo label { margin-bottom: var(--espacio-1); } <span class="c">/* dentro: 8 */</span>
+.campo       { margin-bottom: var(--espacio-4); } <span class="c">/* fuera: 32 */</span></code></pre>
+          <p>Truco: en Chrome DevTools, las insignias <code>grid</code> y <code>flex</code> junto a un elemento dibujan su retícula encima de la página.</p>
+        </div>
+
+        <div class="quiz">
+          <p class="quiz__t"><span data-icono="circle-help"></span>Ponte a prueba</p>
+          <div class="preg" data-bien="a" data-por="Dentro de un grupo, poco espacio; entre grupos, más. Así la etiqueta queda pegada a su campo y el ojo no duda.">
+            <p>En un formulario, ¿qué medidas tienen más sentido?</p>
+            <div class="preg__ops"><button data-op="a">Etiqueta a 8 px de su campo y 32 px entre un campo y el siguiente</button><button data-op="b">16 px en todos lados, para que sea parejo</button><button data-op="c">Etiqueta a 24 px de su campo y 8 px entre campos</button></div>
+          </div>
+          <div class="preg" data-bien="c" data-por="El texto largo centrado obliga al ojo a buscar el comienzo de cada línea. El centrado se reserva para bloques cortos y aislados.">
+            <p>¿Cuándo está bien centrar un texto?</p>
+            <div class="preg__ops"><button data-op="a">Siempre: se ve más ordenado</button><button data-op="b">En los párrafos largos</button><button data-op="c">En bloques cortos y solos, como el título de una portada</button></div>
+          </div>
+        </div>
+
+        <div class="caja caja--resumen">
+          <p class="caja__t"><span data-icono="check"></span>En resumen</p>
+          <ul>
+            <li>Contraste, repetición, alineación y proximidad.</li>
+            <li>Espacios de la escala de 8: 8, 16, 24, 32, 48, 64.</li>
+            <li>Dentro de un grupo, menos espacio que entre grupos.</li>
+            <li>Texto que se lee, a la izquierda.</li>
+          </ul>
+        </div>
+        <p class="siguiente"><a href="#c4">Capítulo 4: Tipografía <span data-icono="arrow-right"></span></a></p>
+      </div>
+    </section>
+
+    <!-- =============================== CAPÍTULO 4 =============================== -->
+    <section class="capitulo" id="c4" data-cap="04 · Tipografía">
+      <header class="apertura">
+        <span class="apertura__num" aria-hidden="true">04</span>
+        <p class="apertura__rotulo">Capítulo 4</p>
+        <h2>Las letras tienen <em>personalidad</em></h2>
+        <ul class="apertura__aprendes" aria-label="Aprenderás">
+          <li>Familias y tono</li><li>Máximo dos</li><li>Escala ×1.25</li><li>16 · 1.5 · 45–75</li><li>px, rem y em</li>
+        </ul>
+      </header>
+      <div class="pagina">
+        <p class="entrada">La misma frase dice cosas distintas según la fuente. Elegir una tipografía es elegir un tono de voz: una app de salud con letra infantil no da confianza, y un banco con letra de cómic tampoco.</p>
+
+        <div class="prueba ancho">
+          <div class="prueba__cabeza"><span data-icono="mouse-pointer-click"></span><p>Pruébalo · <span>escribe una frase y mira cómo cambia su tono</span></p></div>
+          <div class="prueba__cuerpo">
+            <div class="controles"><label class="solo-lector" for="frase">Tu frase</label><input class="campo-texto" id="frase" value="Tu pedido va en camino" maxlength="40"></div>
+            <div class="voces" id="voces">
+              <div class="voz"><p style="font-family:'Source Sans 3';font-weight:600">x</p><small><b>Sans serif</b> · moderna y neutra. La más usada en apps.</small></div>
+              <div class="voz"><p style="font-family:'Fraunces';font-weight:700">x</p><small><b>Serif</b> · tradición, seriedad, editorial.</small></div>
+              <div class="voz"><p style="font-family:'Bodoni Moda';font-style:italic;font-weight:500">x</p><small><b>Serif fina cursiva</b> · se siente cara, de lujo.</small></div>
+              <div class="voz"><p style="font-family:'Fredoka';font-weight:600">x</p><small><b>Redondeada</b> · infantil, juguetona.</small></div>
+              <div class="voz"><p style="font-family:'Bebas Neue';letter-spacing:0.02em">x</p><small><b>Display</b> · solo títulos grandes; mal para leer.</small></div>
+              <div class="voz"><p style="font-family:'IBM Plex Mono'">x</p><small><b>Monoespaciada</b> · código y datos.</small></div>
+            </div>
+          </div>
+        </div>
+
+        <h3>Las reglas</h3>
+        <ul>
+          <li><strong>Máximo dos familias</strong>: una para títulos y otra para texto, o una sola en varios pesos. Este libro usa dos: Fraunces para títulos y Source Sans 3 para el texto.</li>
+          <li><strong>El contraste sale del tamaño y del peso</strong>, no de cambiar de fuente.</li>
+          <li><strong>Texto largo a la izquierda.</strong> Justificado abre huecos; centrado cansa.</li>
+          <li><strong>MAYÚSCULAS solo en etiquetas cortas.</strong> En mayúsculas todas las palabras son rectángulos y se leen más lento; además se sienten como un grito.</li>
+        </ul>
+
+        <h3>Los tamaños no se inventan: se multiplican</h3>
+        <p>Empiezas con el tamaño del texto normal, 16 px. Para el siguiente nivel multiplicas por 1.25: 16 × 1.25 = 20. Para el siguiente, otra vez: 20 × 1.25 = 25. Y así: 31, 39, 49. A esa lista se le llama <strong>escala tipográfica</strong>. Como cada tamaño sale del anterior, todos se ven relacionados, y ya no tienes que decidir "¿18 o 19?".</p>
+        <div class="prueba ancho">
+          <div class="prueba__cabeza"><span data-icono="mouse-pointer-click"></span><p>Pruébalo · <span>arma tu escala</span></p></div>
+          <div class="prueba__cuerpo">
+            <div class="controles">
+              <label class="deslizador">Tamaño base <input type="range" id="esc-base" min="14" max="20" value="16"><output id="esc-base-v">16 px</output></label>
+              <label class="deslizador">Proporción
+                <select class="selector" id="esc-prop">
+                  <option value="1.125">×1.125 · suave</option>
+                  <option value="1.25" selected>×1.25 · tercera mayor</option>
+                  <option value="1.333">×1.333 · cuarta</option>
+                  <option value="1.5">×1.5 · dramática</option>
+                </select>
+              </label>
+            </div>
+            <div class="lienzo"><div class="escala" id="escala"></div></div>
+            <p class="prueba__nota">Una proporción pequeña sirve para apps con mucha información; una grande, para portadas y páginas con pocos títulos. 1.25 es un buen punto medio. El nombre "tercera mayor" viene de la música: son las mismas proporciones de los acordes.</p>
+          </div>
+        </div>
+
+        <h3>Texto para leer: 16 · 1.5 · 45–75</h3>
+        <div class="dato"><b>16</b><p>píxeles como mínimo para el texto. Menos se lee mal en el celular (y en iPhone, un campo con menos de 16 px hace zoom al tocarlo).</p></div>
+        <div class="dato"><b>1.5</b><p>de interlineado (<code>line-height</code>). Da aire para que el ojo no se pierda al volver al comienzo de la línea.</p></div>
+        <div class="dato"><b>45–75</b><p>caracteres por línea (<code>max-width: 65ch</code>). Las líneas muy largas cansan; las muy cortas cortan la lectura.</p></div>
+        <div class="prueba ancho">
+          <div class="prueba__cabeza"><span data-icono="mouse-pointer-click"></span><p>Pruébalo · <span>busca la línea cómoda</span></p></div>
+          <div class="prueba__cuerpo">
+            <div class="controles">
+              <label class="deslizador">Ancho <input type="range" id="lin-ancho" min="20" max="120" value="100"><output id="lin-ancho-v">100 ch</output></label>
+              <label class="deslizador">Interlineado <input type="range" id="lin-alto" min="1" max="2.2" value="1.1" step="0.1"><output id="lin-alto-v">1.1</output></label>
+            </div>
+            <div class="lienzo"><p class="lectura-demo" id="lectura">Leer en una pantalla cansa más que leer en papel. Por eso las líneas de texto no deben ser ni muy largas ni muy cortas. Cuando una línea es muy larga, al terminarla el ojo tiene que viajar demasiado para encontrar el comienzo de la siguiente, y a veces se salta una. Cuando es muy corta, el ojo salta de línea a cada rato y la lectura se vuelve cortada. El interlineado ayuda a que cada línea tenga su propio carril.</p></div>
+            <p class="prueba__nota" id="lin-nota"></p>
+          </div>
+        </div>
+
+        <h3>px, rem y em</h3>
+        <ul class="tarjetas">
+          <li class="tarjeta"><h4><code>px</code></h4><p>Medida fija: 16 px son 16 px siempre. Fácil para pensar.</p></li>
+          <li class="tarjeta"><h4><code>rem</code></h4><p>Relativa al tamaño de letra de la página (16 px por defecto). Si alguien con baja visión agranda la letra del navegador, todo en rem crece con ella.</p></li>
+          <li class="tarjeta"><h4><code>em</code></h4><p>Relativa a la letra del elemento papá. Para cosas que crecen con su propio texto, como el padding de un botón.</p></li>
+        </ul>
+        <blockquote class="cita">Pensamos en px, escribimos en rem y usamos em solo para lo que depende de su propio texto.</blockquote>
+
+        <div class="caja caja--ojo">
+          <p class="caja__t"><span data-icono="triangle-alert"></span>Ojo con las fuentes "gratis"</p>
+          <p>Técnicamente puedes cargar cualquier fuente con <code>@font-face</code>, pero revisa la licencia. Las de Google Fonts son libres (licencia OFL). Las "gratis para uso personal" de páginas como DaFont no se pueden usar en un proyecto público o comercial. Y cada peso es un archivo que se descarga: no cargues ocho.</p>
+        </div>
+
+        <div class="quiz">
+          <p class="quiz__t"><span data-icono="circle-help"></span>Ponte a prueba</p>
+          <div class="preg" data-bien="b" data-por="16 × 1.25 = 20; 20 × 1.25 = 25; 25 × 1.25 = 31 (redondeado). Cada nivel multiplica al anterior.">
+            <p>Con base 16 y proporción ×1.25, ¿cuál es el tercer tamaño después de 16?</p>
+            <div class="preg__ops"><button data-op="a">24</button><button data-op="b">31</button><button data-op="c">48</button></div>
+          </div>
+          <div class="preg" data-bien="a" data-por="Más de dos familias se ve desordenado. El contraste entre título y texto se logra con tamaño y peso.">
+            <p>Tu app usa cuatro fuentes. ¿Qué haces?</p>
+            <div class="preg__ops"><button data-op="a">Dejo dos (o una) y logro el contraste con tamaño y peso</button><button data-op="b">Agrego una quinta para los botones</button><button data-op="c">Las dejo: más fuentes, más personalidad</button></div>
+          </div>
+        </div>
+
+        <div class="caja caja--resumen">
+          <p class="caja__t"><span data-icono="check"></span>En resumen</p>
+          <ul>
+            <li>La fuente es el tono de voz de tu app.</li>
+            <li>Máximo dos familias; contraste con tamaño y peso.</li>
+            <li>Escala ×1.25: 16, 20, 25, 31, 39.</li>
+            <li>Texto de lectura: 16 px, interlineado 1.5, líneas de 45 a 75 caracteres.</li>
+          </ul>
+        </div>
+        <p class="siguiente"><a href="#c5">Capítulo 5: Color <span data-icono="arrow-right"></span></a></p>
+      </div>
+    </section>
+
+    <!-- =============================== CAPÍTULO 5 =============================== -->
+    <section class="capitulo" id="c5" data-cap="05 · Color">
+      <header class="apertura">
+        <span class="apertura__num" aria-hidden="true">05</span>
+        <p class="apertura__rotulo">Capítulo 5</p>
+        <h2>Una paleta es un <em>sistema</em>, no cinco colores bonitos</h2>
+        <ul class="apertura__aprendes" aria-label="Aprenderás">
+          <li>El círculo cromático</li><li>Armonías</li><li>Roles</li><li>60 · 30 · 10</li><li>Contraste 4.5 : 1</li><li>Nunca solo con color</li>
+        </ul>
+      </header>
+      <div class="pagina">
+        <p class="entrada">En una interfaz, cada color tiene un trabajo. Si no sabes qué trabajo hace un color, sobra. Este capítulo responde cuatro preguntas, en orden: qué colores combinan, dónde va cada uno, cuánto de cada uno y si se lee.</p>
+
+        <h3>El círculo cromático: el mapa de los colores</h3>
+        <p>Son 12 tonos puestos en círculo según cómo se mezclan. En la pantalla se mezcla <strong>luz</strong>, así que los primarios son <strong>rojo, verde y azul</strong>: las tres parejas de un <code>#RRGGBB</code>. Mezclados de a dos dan amarillo, cian y magenta. Entre cada uno hay un tono intermedio.</p>
+        <div class="caja caja--sabias">
+          <p class="caja__t"><span data-icono="lightbulb"></span>¿No eran rojo, amarillo y azul?</p>
+          <p>Ese es el círculo de la pintura (pigmentos), el del colegio. En la pantalla se mezcla luz, por eso cambian los primarios. Consecuencia práctica: en pantalla, el opuesto del rojo es el cian, no el verde.</p>
+        </div>
+
+        <h3>Armonías: colores que combinan sin adivinar</h3>
+        <div class="prueba ancho">
+          <div class="prueba__cabeza"><span data-icono="mouse-pointer-click"></span><p>Pruébalo · <span>toca un color del círculo y escoge una armonía</span></p></div>
+          <div class="prueba__cuerpo">
+            <div class="controles" role="group" aria-label="Armonía">
+              <button class="palanca" aria-pressed="false" data-arm="mono">Monocromática</button>
+              <button class="palanca" aria-pressed="false" data-arm="analoga">Análoga</button>
+              <button class="palanca" aria-pressed="true" data-arm="comp">Complementaria</button>
+              <button class="palanca" aria-pressed="false" data-arm="triada">Triádica</button>
+            </div>
+            <div class="rueda-lab">
+              <div id="rueda-libro"></div>
+              <div>
+                <p style="margin:0;font-weight:700;font-size:20px" id="arm-titulo"></p>
+                <div class="paleta-res" id="arm-paleta"></div>
+                <p style="margin:0;color:var(--color-texto-suave)" id="arm-texto"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="fotos3 ancho">
+          <figure><img src="img/rana.jpg" alt="Rana venenosa azul sobre una hoja" loading="lazy"><figcaption><strong>Monocromática</strong>Un solo tono en claros y oscuros. Seria y elegante; el botón se puede perder: dale el tono más fuerte.</figcaption></figure>
+          <figure><img src="img/bosque.jpg" alt="Bosque en otoño con hojas rojas, naranjas y amarillas" loading="lazy"><figcaption><strong>Análoga</strong>Dos o tres vecinos. Tranquila, nunca choca. Buena para fondos e ilustraciones.</figcaption></figure>
+          <figure><img src="img/guacamaya.jpg" alt="Guacamaya azul y amarilla" loading="lazy" style="object-position:50% 22%"><figcaption><strong>Complementaria</strong>Dos opuestos. Mucho contraste: uno manda y el otro es el acento que salta.</figcaption></figure>
+        </div>
+        <p>¿Ves el violeta y el lima de este libro? Son casi opuestos en el círculo: una armonía complementaria. Por eso el lima salta cada vez que aparece.</p>
+
+        <h3>Roles: dónde va cada color</h3>
+        <ul class="tarjetas">
+          <li class="tarjeta"><div class="muestras"><span style="background:#5B3DF5"></span></div><h4 style="margin-top:12px">Primario</h4><p>El color de la marca y de las acciones principales.</p></li>
+          <li class="tarjeta"><div class="muestras"><span style="background:#C6F24E"></span></div><h4 style="margin-top:12px">Acento</h4><p>Poco y a propósito: lo que quieres que toquen o noten.</p></li>
+          <li class="tarjeta"><div class="muestras"><span style="background:#FFFFFF"></span><span style="background:#E4E2EE"></span><span style="background:#16132B"></span></div><h4 style="margin-top:12px">Neutros</h4><p>Blancos, grises y casi negro. Son la mayor parte de la pantalla.</p></li>
+          <li class="tarjeta"><div class="muestras"><span style="background:#0E7A4E"></span><span style="background:#C42B2B"></span><span style="background:#8A5800"></span><span style="background:#1F5FCC"></span></div><h4 style="margin-top:12px">Estados</h4><p>Éxito, error, advertencia e información. Tienen significado: no son decoración.</p></li>
+        </ul>
+
+        <h3>60 · 30 · 10: cuánto de cada uno</h3>
+        <figure class="figura"><img src="img/sala.jpg" alt="Sala con paredes blancas, muebles de madera y plantas verdes" loading="lazy"><figcaption>Blanco 60 · madera 30 · verde 10. La regla viene de la decoración: paredes, muebles y cojines.</figcaption></figure>
+        <p>Las paredes y el piso son el 60 %: un color tranquilo. El sofá y las cortinas, el 30 %: el color con personalidad. Los cojines y las plantas, el 10 %: lo que llama la atención. En una pantalla: 60 % neutro, 30 % primario y 10 % acento. <strong>El acento funciona porque es escaso</strong>: si está en todas partes, deja de ser acento.</p>
+        <div class="prueba ancho">
+          <div class="prueba__cabeza"><span data-icono="mouse-pointer-click"></span><p>Pruébalo · <span>respeta o rompe el 60-30-10</span></p></div>
+          <div class="prueba__cuerpo">
+            <div class="controles" role="group" aria-label="Proporción">
+              <button class="palanca" aria-pressed="true" data-603="bien">60 · 30 · 10</button>
+              <button class="palanca" aria-pressed="false" data-603="caos">Acento en todas partes</button>
+            </div>
+            <div class="app603010">
+              <div class="mini" id="mini" style="--f:#FFFFFF;--p:#5B3DF5;--a:#C6F24E;--s:#F3F2F8">
+                <div class="mini__barra"><span>Huerta Viva</span><span data-icono="shopping-cart"></span></div>
+                <div class="mini__cuerpo">
+                  <div class="mini__tarj"><b>Tomates chonto</b>Libra · $3.200</div>
+                  <div class="mini__tarj"><b>Lechuga crespa</b>Unidad · $2.500</div>
+                  <div class="mini__tarj"><b>Cilantro</b>Atado · $1.000</div>
+                  <div class="mini__btn">Pagar $6.700</div>
+                </div>
+              </div>
+              <div>
+                <div class="barra603010" id="barra603" aria-hidden="true"><span style="width:60%;background:#FFFFFF">60 %</span><span style="width:30%;background:#5B3DF5;color:#FFFFFF">30 %</span><span style="width:10%;background:#C6F24E">10</span></div>
+                <p class="prueba__nota" id="nota603">El lima solo está en "Pagar". Por eso, sin leer nada, ya sabes dónde tocar.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3>Contraste: ¿se lee?</h3>
+        <p>Que dos colores combinen no quiere decir que se lean. El contraste se mide con un número que va de <strong>1</strong> (el mismo color, invisible) a <strong>21</strong> (negro sobre blanco). Lo define la norma internacional de accesibilidad web (WCAG). Los mínimos:</p>
+        <div class="dato"><b>4.5</b><p>para texto normal. Es el mínimo que se pide en casi todos los proyectos (nivel AA).</p></div>
+        <div class="dato"><b>3</b><p>para texto grande (títulos) y para bordes, íconos y botones, que se ven pero no se leen letra por letra.</p></div>
+        <div class="prueba ancho">
+          <div class="prueba__cabeza"><span data-icono="mouse-pointer-click"></span><p>Pruébalo · <span>mide el contraste de dos colores</span></p></div>
+          <div class="prueba__cuerpo">
+            <div class="contraste-lab">
+              <div>
+                <div class="colores-in">
+                  <label><input type="color" id="c-texto" value="#9E9E9E">Color del texto <code id="c-texto-v">#9E9E9E</code></label>
+                  <label><input type="color" id="c-fondo" value="#FFFFFF">Color del fondo <code id="c-fondo-v">#FFFFFF</code></label>
+                </div>
+                <div class="veredicto" id="veredicto" aria-live="polite"><b></b><span></span></div>
+                <div class="presets">
+                  <button class="palanca" data-par="#9E9E9E,#FFFFFF">Gris claro sobre blanco</button>
+                  <button class="palanca" data-par="#FFFFFF,#C6F24E">Blanco sobre lima</button>
+                  <button class="palanca" data-par="#16132B,#C6F24E">Tinta sobre lima</button>
+                  <button class="palanca" data-par="#FFFFFF,#5B3DF5">Blanco sobre violeta</button>
+                </div>
+              </div>
+              <div class="contraste-lab__muestra" id="muestra"><b>Tu cita está confirmada</b><span>Martes 15 de diciembre · 3:00 p. m.</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="caja caja--ojo">
+          <p class="caja__t"><span data-icono="triangle-alert"></span>Ojo</p>
+          <p>El gris claro sobre blanco "se ve elegante" en el monitor de quien diseña y es invisible en un celular al sol o para una persona mayor. No lo decidas al ojo: <strong>mídelo</strong>. En Chrome: clic derecho → Inspeccionar → en Estilos, clic en el cuadrito de <code>color</code> → aparece "Contrast ratio".</p>
+        </div>
+
+        <h3>Nunca comuniques algo solo con color</h3>
+        <p>Uno de cada 12 hombres ve los colores distinto (en mujeres es mucho menos: 1 de cada 200). Lo más común es que el rojo y el verde se les parezcan (por eso los semáforos tienen las luces en posiciones fijas). En un salón de 25 personas, lo más probable es que haya al menos una. Si un error se marca solo con un borde rojo, para esa persona no hay error.</p>
+        <div class="prueba ancho">
+          <div class="prueba__cabeza"><span data-icono="mouse-pointer-click"></span><p>Pruébalo · <span>míralo como lo ve una persona con deuteranopia</span></p></div>
+          <div class="prueba__cuerpo">
+            <div class="controles"><button class="palanca" aria-pressed="false" id="btn-dalt"><span data-icono="eye"></span>Simular deuteranopia</button></div>
+            <div class="lienzo"><div class="dalt" id="dalt">
+              <div><h5>Solo con color</h5><div class="campo verde">ana@correo.com</div><div style="height:12px"></div><div class="campo rojo">ana@correo</div></div>
+              <div><h5>Color + ícono + texto</h5><div class="campo verde">ana@correo.com</div><p class="msg ok"><span data-icono="circle-check"></span>Correo válido</p><div class="campo rojo">ana@correo</div><p class="msg"><span data-icono="circle-alert"></span>Falta el final, por ejemplo .com</p></div>
+            </div></div>
+            <p class="prueba__nota">Con la simulación activa, en la izquierda los dos campos se ven casi iguales. En la derecha el ícono y el texto siguen diciendo cuál está bien y cuál no.</p>
+          </div>
+        </div>
+
+        <blockquote class="cita">La armonía dice qué colores combinan; los roles, dónde va cada uno; el 60-30-10, cuánto; y el contraste, si se lee.</blockquote>
+
+        <div class="quiz">
+          <p class="quiz__t"><span data-icono="circle-help"></span>Ponte a prueba</p>
+          <div class="preg" data-bien="c" data-por="Blanco sobre lima da 1.2 : 1, casi invisible. El lima solo funciona como relleno con texto oscuro encima (tinta sobre lima: 14 : 1).">
+            <p>Tu acento es un lima muy claro. ¿Cómo lo usas en un botón?</p>
+            <div class="preg__ops"><button data-op="a">Botón lima con texto blanco</button><button data-op="b">Texto lima sobre fondo blanco</button><button data-op="c">Botón lima con texto casi negro</button></div>
+          </div>
+          <div class="preg" data-bien="b" data-por="El acento llama la atención porque es escaso. Si lo pones en todo, la pantalla grita y nada destaca.">
+            <p>¿Por qué el acento debe ser solo el 10 %?</p>
+            <div class="preg__ops"><button data-op="a">Porque las tintas de colores son caras</button><button data-op="b">Porque destaca justamente por ser escaso</button><button data-op="c">Porque así lo pide Google</button></div>
+          </div>
+          <div class="preg" data-bien="a" data-por="Si solo el color dice que hay un error, una persona daltónica no lo ve. Siempre suma ícono y texto.">
+            <p>Un campo con error tiene solo el borde rojo. ¿Qué le falta?</p>
+            <div class="preg__ops"><button data-op="a">Un ícono y un texto que digan qué pasó</button><button data-op="b">Un rojo más fuerte</button><button data-op="c">Nada, el rojo ya dice error</button></div>
+          </div>
+        </div>
+
+        <div class="caja caja--resumen">
+          <p class="caja__t"><span data-icono="check"></span>En resumen</p>
+          <ul>
+            <li>En pantalla los primarios son rojo, verde y azul.</li>
+            <li>Armonías: monocromática, análoga, complementaria, triádica.</li>
+            <li>Roles: primario, acento, neutros y estados.</li>
+            <li>60 % neutro, 30 % primario, 10 % acento.</li>
+            <li>Texto: 4.5 : 1 o más. Bordes e íconos: 3 : 1.</li>
+            <li>Color + ícono + texto, nunca solo color.</li>
+          </ul>
+        </div>
+        <p class="siguiente"><a href="#c6">Capítulo 6: UX <span data-icono="arrow-right"></span></a></p>
+      </div>
+    </section>
+
+    <!-- =============================== CAPÍTULO 6 =============================== -->
+    <section class="capitulo" id="c6" data-cap="06 · UX: piensa en quien la usa">
+      <header class="apertura">
+        <span class="apertura__num" aria-hidden="true">06</span>
+        <p class="apertura__rotulo">Capítulo 6</p>
+        <h2>Tú <em>no eres</em> tu usuario</h2>
+        <ul class="apertura__aprendes" aria-label="Aprenderás">
+          <li>UI y UX</li><li>La regla número uno</li><li>Tres preguntas antes de diseñar</li>
+        </ul>
+      </header>
+      <div class="pagina">
+        <p class="entrada">Hasta aquí vimos cómo se ve una pantalla. Ahora toca cómo se usa. Son dos cosas distintas, y una app puede fallar en cualquiera de las dos.</p>
+        <div class="versus">
+          <div style="background:var(--violeta-50)"><span class="versus__etq" style="color:var(--color-primario)"><span data-icono="palette"></span>UI · interfaz</span><p>Cómo se ve y con qué se interactúa: colores, letras, botones, íconos, espacios. Los capítulos 2 a 5.</p></div>
+          <div style="background:var(--color-superficie)"><span class="versus__etq" style="color:var(--color-texto)"><span data-icono="user"></span>UX · experiencia</span><p>Cómo se usa y cómo se siente: ¿entiendo qué hacer?, ¿lo logro rápido?, ¿me equivoco?, ¿me da confianza?</p></div>
+        </div>
+        <p>Una app puede ser bonita y confusa (buena UI, mala UX) o funcional y fea (al revés). Y, como verás en el próximo capítulo, las dos se afectan entre sí.</p>
+
+        <h3>La regla número uno</h3>
+        <p>Quien programó la app sabe dónde está todo, qué significa cada ícono y en qué orden van las cosas. El usuario no sabe nada de eso. Por eso, cuando le pides a alguien de afuera que use tu app, encuentra en dos minutos problemas que tu equipo no vio en dos meses.</p>
+        <blockquote class="cita">Tú no eres tu usuario. Lo que para ti es obvio, para él es un misterio.</blockquote>
+
+        <h3>Tres preguntas antes de diseñar</h3>
+        <ul class="tarjetas">
+          <li class="tarjeta"><span class="tarjeta__n"><span data-icono="users"></span></span><h4>¿Quién la usa?</h4><p>Edad, experiencia con tecnología, cómo ve, cuánta paciencia tiene.</p></li>
+          <li class="tarjeta"><span class="tarjeta__n"><span data-icono="flag"></span></span><h4>¿Para qué?</h4><p>La tarea principal, en una sola frase.</p></li>
+          <li class="tarjeta"><span class="tarjeta__n"><span data-icono="map-pin"></span></span><h4>¿En qué situación?</h4><p>De pie en el bus, con una mano, al sol, con pocos datos. Es la que más se olvida y la que más cambia el diseño.</p></li>
+        </ul>
+        <div class="caja caja--sabias">
+          <p class="caja__t"><span data-icono="lightbulb"></span>Ejercicio de 2 minutos</p>
+          <p>Responde las tres preguntas para tu proyecto. Ahora imagina a esa persona, en esa situación, abriendo tu pantalla principal. ¿Qué cambiarías primero?</p>
+        </div>
+
+        <div class="quiz">
+          <p class="quiz__t"><span data-icono="circle-help"></span>Ponte a prueba</p>
+          <div class="preg" data-bien="b" data-por="Que se vea bien es UI; que se entienda qué hacer y se logre sin errores es UX. Esta app tiene buena UI y mala UX.">
+            <p>Una app se ve preciosa, pero nadie encuentra cómo pagar. ¿Qué falla?</p>
+            <div class="preg__ops"><button data-op="a">La UI</button><button data-op="b">La UX</button><button data-op="c">El servidor</button></div>
+          </div>
+          <div class="preg" data-bien="c" data-por="La situación (en movimiento, con una mano, al sol) cambia el tamaño de los botones, el contraste y la cantidad de pasos. Es la pregunta que más se olvida.">
+            <p>¿Cuál de las tres preguntas suele cambiar más el diseño?</p>
+            <div class="preg__ops"><button data-op="a">¿Quién la usa?</button><button data-op="b">¿Para qué?</button><button data-op="c">¿En qué situación?</button></div>
+          </div>
+        </div>
+        <div class="caja caja--resumen">
+          <p class="caja__t"><span data-icono="check"></span>En resumen</p>
+          <ul><li>UI es cómo se ve; UX es cómo se usa y se siente.</li><li>Tú no eres tu usuario: prueba con personas de afuera.</li><li>Antes de diseñar: quién, para qué y en qué situación.</li></ul>
+        </div>
+        <p class="siguiente"><a href="#c7">Capítulo 7: Las leyes de UX <span data-icono="arrow-right"></span></a></p>
+      </div>
+    </section>
+
+    <!-- =============================== CAPÍTULO 7 =============================== -->
+    <section class="capitulo" id="c7" data-cap="07 · Las leyes de UX">
+      <header class="apertura">
+        <span class="apertura__num" aria-hidden="true">07</span>
+        <p class="apertura__rotulo">Capítulo 7</p>
+        <h2>Las leyes de la <em>mente</em> que usa tu app</h2>
+        <ul class="apertura__aprendes" aria-label="Aprenderás">
+          <li>Jakob</li><li>Hick</li><li>Fitts</li><li>Estética-usabilidad</li><li>Cinco heurísticas de Nielsen</li>
+        </ul>
+      </header>
+      <div class="pagina">
+        <p class="entrada">No son leyes de la física: son patrones de cómo funciona la mente de las personas, comprobados en estudios. Su gran ventaja es que te dan argumentos. En vez de decir "se ve feo", dices "esto rompe la ley de Hick", y la conversación cambia.</p>
+
+        <h3>Ley de Jakob: la gente espera lo que ya conoce</h3>
+        <p>La gente pasa la mayor parte de su tiempo en <em>otras</em> apps, así que espera que la tuya funcione igual. La lupa busca, la casita lleva al inicio, el carrito está arriba a la derecha y el menú va abajo en el celular. <strong>Sé original en tu contenido, no en dónde van las cosas.</strong></p>
+        <div class="tarjetas tarjetas--iconos">
+          <div class="tarjeta" style="text-align:center"><span data-icono="house" style="width:36px;height:36px;color:var(--color-primario)"></span><p style="margin-top:8px">Inicio</p></div>
+          <div class="tarjeta" style="text-align:center"><span data-icono="search" style="width:36px;height:36px;color:var(--color-primario)"></span><p style="margin-top:8px">Buscar</p></div>
+          <div class="tarjeta" style="text-align:center"><span data-icono="shopping-cart" style="width:36px;height:36px;color:var(--color-primario)"></span><p style="margin-top:8px">Carrito</p></div>
+          <div class="tarjeta" style="text-align:center"><span data-icono="user" style="width:36px;height:36px;color:var(--color-primario)"></span><p style="margin-top:8px">Mi cuenta</p></div>
+        </div>
+        <p>Nadie te explicó qué significan estos cuatro íconos. Los aprendiste en otras apps. Esa es la ley de Jakob trabajando a tu favor.</p>
+
+        <h3>Ley de Hick: más opciones, más tiempo para decidir</h3>
+        <p>Cada opción extra suma tiempo de decisión. Una carta de 40 platos contra una de 6. En la práctica: menús de 5 o 6 opciones, lo demás agrupado en "Más", y una acción principal por pantalla.</p>
+        <div class="prueba ancho">
+          <div class="prueba__cabeza"><span data-icono="mouse-pointer-click"></span><p>Pruébalo · <span>encuentra "Mis pedidos" lo más rápido que puedas</span></p></div>
+          <div class="prueba__cuerpo juego">
+            <div class="controles" style="justify-content:center">
+              <button class="boton boton--primario boton--chico" data-hick="16"><span data-icono="play"></span>Menú de 16 opciones</button>
+              <button class="boton boton--borde boton--chico" data-hick="5"><span data-icono="play"></span>Menú de 5 opciones</button>
+            </div>
+            <div class="menu-hick" id="menu-hick" aria-live="polite"></div>
+            <div class="tiempos"><div>Con 16 opciones<b id="hick-16">—</b></div><div>Con 5 opciones<b id="hick-5">—</b></div></div>
+          </div>
+        </div>
+
+        <h3>Ley de Fitts: grande y cerca es más fácil</h3>
+        <p>El tiempo para tocar algo depende de su <strong>tamaño</strong> y de qué tan <strong>lejos</strong> está. Lo grande y cercano se toca más rápido y con menos errores.</p>
+        <div class="prueba ancho">
+          <div class="prueba__cabeza"><span data-icono="mouse-pointer-click"></span><p>Pruébalo · <span>toca 5 círculos pequeños y luego 5 grandes</span></p></div>
+          <div class="prueba__cuerpo juego">
+            <div class="controles" style="justify-content:center">
+              <button class="boton boton--primario boton--chico" data-fitts="18"><span data-icono="play"></span>Círculos de 18 px</button>
+              <button class="boton boton--borde boton--chico" data-fitts="56"><span data-icono="play"></span>Círculos de 56 px</button>
+            </div>
+            <div class="fitts" id="fitts"><p>Escoge un tamaño para empezar.</p></div>
+            <div class="tiempos"><div>Pequeños<b id="fitts-18">—</b></div><div>Grandes<b id="fitts-56">—</b></div></div>
+          </div>
+        </div>
+        <div class="zona-pulgar">
+          <svg viewBox="0 0 200 360" role="img" aria-label="Celular con la zona fácil del pulgar abajo al centro en verde y la zona difícil arriba a la izquierda en rojo">
+            <rect x="6" y="6" width="188" height="348" rx="28" fill="#FFFFFF" stroke="#16132B" stroke-width="8"/>
+            <path d="M14 34 H120 Q60 60 14 140 Z" fill="#FCE9E9"/>
+            <ellipse cx="130" cy="290" rx="90" ry="80" fill="#E3F4EC"/>
+            <text x="22" y="64" font-size="15" font-weight="700" fill="#C42B2B" font-family="Source Sans 3">Difícil</text>
+            <text x="100" y="296" font-size="15" font-weight="700" fill="#0E7A4E" font-family="Source Sans 3">Fácil</text>
+            <rect x="40" y="318" width="120" height="22" rx="11" fill="#5B3DF5"/>
+          </svg>
+          <div>
+            <p><strong>En el celular:</strong> los botones deben medir al menos <strong>44 a 48 px</strong> (Apple pide 44 puntos; Material Design, 48). Y la acción principal va en la <strong>zona del pulgar</strong>: abajo y al centro. Arriba a la izquierda es lo más difícil de alcanzar con una sola mano.</p>
+            <p>Por eso en tantas apps el botón de "Pagar" está pegado abajo.</p>
+          </div>
+        </div>
+
+        <h3>Efecto estética-usabilidad</h3>
+        <p>En 1995, dos investigadores japoneses (Kurosu y Kashimura) estudiaron cajeros automáticos y encontraron algo curioso: la gente percibe como <strong>más fácil de usar</strong> lo que se ve más cuidado, aunque funcione igual. Y le perdona más errores. Por eso el diseño visual no es "carreta": genera confianza. Una app de pagos descuidada hace dudar aunque funcione perfecto.</p>
+
+        <h3>Cinco heurísticas de Nielsen</h3>
+        <p>Jakob Nielsen propuso diez principios generales de usabilidad. Estos cinco cubren casi todo lo que vas a encontrar:</p>
+        <ul class="tarjetas">
+          <li class="tarjeta"><span class="tarjeta__n">1</span><h4>Mostrar qué está pasando</h4><p>Cargando, guardado, enviado, paso 2 de 3. La app nunca deja a la persona adivinando.</p></li>
+          <li class="tarjeta"><span class="tarjeta__n">2</span><h4>Consistencia</h4><p>Lo igual se ve y funciona igual, y se respetan las convenciones.</p></li>
+          <li class="tarjeta"><span class="tarjeta__n">3</span><h4>Prevenir errores</h4><p>Mejor evitarlos que explicarlos: confirmar lo grave, limitar lo que se escribe, poder deshacer.</p></li>
+          <li class="tarjeta"><span class="tarjeta__n">4</span><h4>Reconocer, no recordar</h4><p>Mostrar las opciones en vez de obligar a memorizar: etiquetas visibles, listas, sugerencias.</p></li>
+          <li class="tarjeta"><span class="tarjeta__n">5</span><h4>Ayudar con los errores</h4><p>El error dice qué pasó y cómo arreglarlo, en palabras humanas.</p></li>
+        </ul>
+
+        <div class="quiz">
+          <p class="quiz__t"><span data-icono="circle-help"></span>Ponte a prueba</p>
+          <div class="preg" data-bien="a" data-por="Hick: cada opción suma tiempo de decisión. Deja las 5 o 6 más usadas y agrupa el resto en 'Más'.">
+            <p>El menú de tu app tiene 12 opciones. ¿Qué ley rompe y qué haces?</p>
+            <div class="preg__ops"><button data-op="a">Hick: dejo 5 o 6 y el resto en "Más"</button><button data-op="b">Fitts: hago las opciones más grandes</button><button data-op="c">Jakob: las ordeno alfabéticamente</button></div>
+          </div>
+          <div class="preg" data-bien="c" data-por="Fitts: lo pequeño y lejano es difícil de tocar. Un botón de 24 px arriba a la izquierda es lo peor para una mano en el bus.">
+            <p>El botón "Enviar" mide 24 px y está arriba a la izquierda. ¿Qué ley rompe?</p>
+            <div class="preg__ops"><button data-op="a">Jakob</button><button data-op="b">Hick</button><button data-op="c">Fitts</button></div>
+          </div>
+        </div>
+        <div class="caja caja--resumen">
+          <p class="caja__t"><span data-icono="check"></span>En resumen</p>
+          <ul>
+            <li>Jakob: haz que funcione como las apps que ya conocen.</li>
+            <li>Hick: pocas opciones; 5 o 6 en un menú.</li>
+            <li>Fitts: botones de 44–48 px, en la zona del pulgar.</li>
+            <li>Lo que se ve cuidado se siente más fácil y da confianza.</li>
+          </ul>
+        </div>
+        <p class="siguiente"><a href="#c8">Capítulo 8: Botones, formularios y estados <span data-icono="arrow-right"></span></a></p>
+      </div>
+    </section>
+
+    <!-- =============================== CAPÍTULO 8 =============================== -->
+    <section class="capitulo" id="c8" data-cap="08 · Botones, formularios y estados">
+      <header class="apertura">
+        <span class="apertura__num" aria-hidden="true">08</span>
+        <p class="apertura__rotulo">Capítulo 8</p>
+        <h2>Cada pantalla tiene <em>cinco caras</em></h2>
+        <ul class="apertura__aprendes" aria-label="Aprenderás">
+          <li>Botones con jerarquía</li><li>Seis estados</li><li>Formularios</li><li>Las 5 caras</li><li>Microcopy</li>
+        </ul>
+      </header>
+      <div class="pagina">
+        <p class="entrada">Los componentes son las piezas con las que se arma toda app: botones, campos, listas, mensajes. Cuando están bien hechos, nadie los nota. Cuando están mal, la persona se equivoca y cree que la culpa es suya.</p>
+
+        <h3>Botones con jerarquía</h3>
+        <div class="lienzo"><div class="botones-demo">
+          <span class="boton boton--primario">Pagar</span>
+          <span class="boton boton--borde">Guardar para después</span>
+          <span class="b-ter">Cancelar</span>
+          <span class="boton b-dest"><span data-icono="trash-2"></span>Eliminar cuenta</span>
+        </div></div>
+        <ul style="margin-top:16px">
+          <li><strong>Primario</strong> (relleno): la acción principal. Uno por pantalla.</li>
+          <li><strong>Secundario</strong> (borde): acciones alternativas.</li>
+          <li><strong>Terciario</strong> (solo texto): acciones menores, como cancelar.</li>
+          <li><strong>Destructivo</strong> (rojo, con ícono): siempre pide confirmación.</li>
+        </ul>
+        <div class="caja caja--ojo">
+          <p class="caja__t"><span data-icono="triangle-alert"></span>Ojo con los trucos</p>
+          <p>Un "¡Sí, quiero el seguro!" enorme y un "no" diminuto escondido es un patrón engañoso. Cada botón pesa según su trabajo, no según lo que le conviene a la empresa.</p>
+        </div>
+
+        <h3>Los seis estados de un botón</h3>
+        <p>Un botón no es una imagen quieta: le responde a la persona. Cada estado le dice algo:</p>
+        <div class="lienzo"><div class="estados">
+          <figure><span class="boton boton--primario">Pagar</span><figcaption><b>Normal</b>"Aquí estoy."</figcaption></figure>
+          <figure><span class="boton boton--primario e-hover">Pagar</span><figcaption><b>Hover</b>"Esto se puede tocar."</figcaption></figure>
+          <figure><span class="boton boton--primario e-pres">Pagar</span><figcaption><b>Presionado</b>"Te escuché."</figcaption></figure>
+          <figure><span class="boton boton--primario e-desh">Pagar</span><figcaption><b>Deshabilitado</b>"Aún no" (mejor si dice por qué).</figcaption></figure>
+          <figure><span class="boton boton--primario"><span class="giro"></span>Pagando</span><figcaption><b>Cargando</b>"Estoy en eso, no toques otra vez."</figcaption></figure>
+          <figure><span class="boton boton--primario e-foco">Pagar</span><figcaption><b>Foco</b>"Estás aquí" (para quien usa teclado).</figcaption></figure>
+        </div></div>
+        <div class="prueba ancho">
+          <div class="prueba__cabeza"><span data-icono="mouse-pointer-click"></span><p>Pruébalo · <span>un botón de verdad: pasa el mouse, haz clic o llega con la tecla Tab</span></p></div>
+          <div class="prueba__cuerpo" style="text-align:center">
+            <button class="boton boton--primario" id="btn-pagar" style="min-width:220px">Pagar $48.000</button>
+            <p class="prueba__nota" id="pagar-nota" style="text-align:left">El estado "cargando" evita algo grave: que la persona toque dos veces y pague doble.</p>
+          </div>
+        </div>
+        <div class="caja caja--codigo">
+          <p class="caja__t"><span data-icono="file-text"></span>En código</p>
+<pre><code>.boton:hover         { background: var(--primario-hover); }
+.boton:active        { transform: scale(<span class="v">0.97</span>); }
+.boton:disabled      { background: var(--neutro-200); }
+.boton:focus-visible { outline: <span class="v">3px</span> solid var(--color-foco); }
+<span class="c">/* Nunca: outline: none sin poner otro foco */</span></code></pre>
+        </div>
+
+        <h3>Formularios bien hechos</h3>
+        <div class="versus">
+          <div class="versus__no"><span class="versus__etq"><span data-icono="x"></span>Así no</span>
+            <div class="form-ok" style="padding:16px">
+              <div class="campo ph">Celular</div><p class="ayuda" style="color:#C42B2B">Datos inválidos</p>
+              <div class="btn-f gris">OK</div>
+            </div>
+          </div>
+          <div class="versus__si"><span class="versus__etq"><span data-icono="check"></span>Así sí</span>
+            <div class="form-ok" style="padding:16px">
+              <label>Celular</label><div class="campo err">310 555 12</div>
+              <p class="error"><span data-icono="circle-alert"></span>Faltan 2 números: son 10 en total</p>
+              <div class="btn-f">Enviar mi pedido</div>
+            </div>
+          </div>
+        </div>
+        <ul>
+          <li><strong>El placeholder no es una etiqueta</strong>: desaparece al escribir y suele tener poco contraste. Usa una etiqueta visible arriba del campo.</li>
+          <li><strong>El error va junto al campo</strong>, en palabras humanas, con ícono además del color.</li>
+          <li><strong>El tipo correcto abre el teclado correcto</strong>: <code>type="tel"</code> trae los números, <code>type="email"</code> la @.</li>
+          <li><strong>Las reglas se dicen antes</strong> (como las de la contraseña), no después de fallar.</li>
+          <li><strong>El botón dice lo que hace</strong>: "Enviar mi pedido", no "OK".</li>
+        </ul>
+        <div class="caja caja--codigo">
+          <p class="caja__t"><span data-icono="file-text"></span>En código</p>
+<pre><code>&lt;label for="<span class="v">cel</span>"&gt;Celular&lt;/label&gt;
+&lt;input id="<span class="v">cel</span>" type="<span class="v">tel</span>" autocomplete="<span class="v">tel</span>"&gt;</code></pre>
+          <p><code>for</code> e <code>id</code> amarran la etiqueta a su campo: si tocas la palabra se activa el campo, y un lector de pantalla sabe qué es.</p>
+        </div>
+
+        <h3>Las 5 caras de una pantalla</h3>
+        <p>Scott Hurff lo explicó así: toda pantalla con datos tiene cinco estados, y casi siempre solo se diseña el primero.</p>
+        <div class="prueba ancho">
+          <div class="prueba__cabeza"><span data-icono="mouse-pointer-click"></span><p>Pruébalo · <span>la misma pantalla, cinco caras</span></p></div>
+          <div class="prueba__cuerpo">
+            <div class="pestanas" role="tablist" aria-label="Caras de la pantalla" id="caras-tabs">
+              <button class="palanca" role="tab" aria-pressed="true" data-cara="ideal">Ideal</button>
+              <button class="palanca" role="tab" aria-pressed="false" data-cara="vacia">Vacía</button>
+              <button class="palanca" role="tab" aria-pressed="false" data-cara="cargando">Cargando</button>
+              <button class="palanca" role="tab" aria-pressed="false" data-cara="error">Error</button>
+              <button class="palanca" role="tab" aria-pressed="false" data-cara="parcial">Parcial</button>
+            </div>
+            <div class="caras">
+              <div class="tel"><div class="tel__barra" style="background:var(--color-primario);color:#FFFFFF"><span>Mis citas</span><span data-icono="calendar"></span></div><div class="tel__cuerpo" id="cara"></div></div>
+              <p class="prueba__nota" id="cara-nota" style="margin:0"></p>
+            </div>
+          </div>
+        </div>
+
+        <h3>Microcopy: las palabras pequeñas</h3>
+        <p>Los textos cortos de la interfaz (botones, errores, ayudas) se llaman <em>microcopy</em>. Un buen mensaje de error dice <strong>qué pasó</strong> y <strong>cómo arreglarlo</strong>, sin culpar a nadie.</p>
+        <div class="voltear ancho" id="voltear">
+          <button data-otro="Algo falló de nuestro lado. Tus datos están guardados; intenta de nuevo en un minuto."><b>Error 500</b><small><span data-icono="rotate-ccw"></span>Toca para reescribirlo</small></button>
+          <button data-otro="La fecha debe ir así: 15/12/2026."><b>Datos inválidos</b><small><span data-icono="rotate-ccw"></span>Toca para reescribirlo</small></button>
+          <button data-otro="No pudimos enviar el pago. Revisa tu conexión y toca Reintentar."><b>Operación fallida</b><small><span data-icono="rotate-ccw"></span>Toca para reescribirlo</small></button>
+          <button data-otro="Escribe tu celular para avisarte cuando llegue el pedido."><b>Campo requerido</b><small><span data-icono="rotate-ccw"></span>Toca para reescribirlo</small></button>
+        </div>
+
+        <div class="quiz">
+          <p class="quiz__t"><span data-icono="circle-help"></span>Ponte a prueba</p>
+          <div class="preg" data-bien="b" data-por="La vacía es la primera que ve un usuario nuevo: debe explicar qué va ahí y ofrecer un botón para empezar. Es la más importante y la más olvidada.">
+            <p>¿Cuál de las cinco caras es la más olvidada y la primera que ve un usuario nuevo?</p>
+            <div class="preg__ops"><button data-op="a">Ideal</button><button data-op="b">Vacía</button><button data-op="c">Cargando</button></div>
+          </div>
+          <div class="preg" data-bien="c" data-por="Dice qué pasó y cómo arreglarlo, sin culpar a la persona. Las otras dos no ayudan a resolver nada.">
+            <p>¿Cuál es el mejor mensaje de error para un correo mal escrito?</p>
+            <div class="preg__ops"><button data-op="a">"Error: formato no válido"</button><button data-op="b">"Escribiste mal tu correo"</button><button data-op="c">"Al correo le falta el final, por ejemplo .com"</button></div>
+          </div>
+        </div>
+        <div class="caja caja--resumen">
+          <p class="caja__t"><span data-icono="check"></span>En resumen</p>
+          <ul>
+            <li>Botones: primario, secundario, terciario y destructivo.</li>
+            <li>Seis estados: normal, hover, presionado, deshabilitado, cargando y foco.</li>
+            <li>Etiqueta visible, error junto al campo, tipo correcto.</li>
+            <li>Cinco caras: ideal, vacía, cargando, error y parcial.</li>
+            <li>Un buen error dice qué pasó y cómo arreglarlo.</li>
+          </ul>
+        </div>
+        <p class="siguiente"><a href="#c9">Capítulo 9: Del diseño al código <span data-icono="arrow-right"></span></a></p>
+      </div>
+    </section>
+
+    <!-- =============================== CAPÍTULO 9 =============================== -->
+    <section class="capitulo" id="c9" data-cap="09 · Del diseño al código">
+      <header class="apertura">
+        <span class="apertura__num" aria-hidden="true">09</span>
+        <p class="apertura__rotulo">Capítulo 9</p>
+        <h2>Cambias una línea, <em>cambia toda la app</em></h2>
+        <ul class="apertura__aprendes" aria-label="Aprenderás">
+          <li>Design tokens</li><li>Un sistema mínimo</li><li>Mobile first</li><li>Una familia de íconos</li>
+        </ul>
+      </header>
+      <div class="pagina">
+        <p class="entrada">Todo lo que viste hasta aquí son decisiones: este violeta, 16 px de espacio, esquinas de 12 px. Si esas decisiones viven escritas a mano en cuarenta archivos, cambiar la marca toma una semana. Si viven en un solo lugar, toma un minuto.</p>
+
+        <h3>Design tokens</h3>
+        <p>Un <strong>token</strong> es una decisión de diseño con nombre: <code>--color-primario: #5B3DF5</code>. Se define una sola vez y el resto del código solo lo usa. Es como una constante de configuración: si mañana cambia la marca, cambias una línea.</p>
+        <div class="prueba ancho">
+          <div class="prueba__cabeza"><span data-icono="mouse-pointer-click"></span><p>Pruébalo · <span>cambia los tokens y mira la tarjeta</span></p></div>
+          <div class="prueba__cuerpo">
+            <div class="tokens-lab">
+              <div class="colores-in">
+                <label><input type="color" id="tk-color" value="#5B3DF5">--color-primario</label>
+                <label class="deslizador">--radio <input type="range" id="tk-radio" min="0" max="32" value="12" step="4"><output id="tk-radio-v">12px</output></label>
+                <label class="deslizador">--espacio <input type="range" id="tk-esp" min="8" max="40" value="24" step="8"><output id="tk-esp-v">24px</output></label>
+              </div>
+              <div>
+                <div class="tk-tarjeta" id="tk-tarjeta" style="--tk-color:#5B3DF5;--tk-sobre:#FFFFFF;--tk-radio:12px;--tk-esp:24px">
+                  <h5>Cita confirmada</h5><p>Martes 15 de diciembre, 3:00 p. m.</p>
+                  <div><span class="tk-btn">Ver detalles</span><span class="tk-btn2">Cambiar</span></div>
+                </div>
+                <pre class="tk-codigo" id="tk-codigo"></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p>Un sistema de diseño mínimo son tokens de cinco cosas: <strong>colores</strong> (con roles), <strong>tamaños de letra</strong> (la escala), <strong>espacios</strong> (el sistema de 8), <strong>radios</strong> y <strong>sombras</strong>. Este libro está hecho así.</p>
+
+        <h3>Mobile first</h3>
+        <p>Diseña primero para la pantalla pequeña y luego amplía. Obliga a priorizar: en un celular no cabe todo, así que decides qué es lo importante. Al revés casi nunca sale bien.</p>
+        <div class="mf" aria-label="Los mismos bloques en un celular (una columna), una tableta (dos) y un computador (tres)">
+          <figure><div class="mf__pant" style="width:90px;grid-template-columns:1fr"><span></span><span></span><span></span></div>Celular · 1 columna</figure>
+          <figure><div class="mf__pant" style="width:170px;grid-template-columns:1fr 1fr"><span style="grid-column:span 2"></span><span></span><span></span></div>Tableta · 2</figure>
+          <figure><div class="mf__pant" style="width:260px;grid-template-columns:1fr 1fr 1fr"><span style="grid-column:span 3"></span><span></span><span></span><span></span></div>Computador · 3</figure>
+        </div>
+        <div class="caja caja--codigo">
+          <p class="caja__t"><span data-icono="file-text"></span>En código</p>
+<pre><code><span class="c">/* Base: celular */</span>
+.rejilla { display: grid; gap: var(--espacio-2); }
+<span class="c">/* Y al crecer la pantalla, más columnas */</span>
+@media (min-width: <span class="v">768px</span>)  { .rejilla { grid-template-columns: 1fr 1fr; } }
+@media (min-width: <span class="v">1100px</span>) { .rejilla { grid-template-columns: 1fr 1fr 1fr; } }</code></pre>
+        </div>
+
+        <h3>Una sola familia de íconos</h3>
+        <p>Mezclar estilos de íconos se ve descuidado. Escoge una familia, como <strong>Lucide</strong> o Material Symbols: todos sus íconos tienen el mismo grosor, la misma cuadrícula y las mismas esquinas, así que combinan. Y nunca uses emojis como íconos: cambian según el celular y no los puedes controlar. Todos los íconos de este libro son de Lucide.</p>
+
+        <div class="quiz">
+          <p class="quiz__t"><span data-icono="circle-help"></span>Ponte a prueba</p>
+          <div class="preg" data-bien="a" data-por="El token se define una vez en :root y todo lo que lo usa cambia a la vez. Ese es todo el poder del sistema.">
+            <p>Tu app escribe <code>#5B3DF5</code> en 40 archivos y la marca cambia de color. ¿Qué te habría ahorrado el trabajo?</p>
+            <div class="preg__ops"><button data-op="a">Un token: <code>--color-primario</code></button><button data-op="b">Usar !important</button><button data-op="c">Un comentario en cada archivo</button></div>
+          </div>
+        </div>
+        <div class="caja caja--resumen">
+          <p class="caja__t"><span data-icono="check"></span>En resumen</p>
+          <ul><li>Un token es una decisión de diseño con nombre.</li><li>Tokens de colores, letras, espacios, radios y sombras.</li><li>Primero el celular, luego más columnas.</li><li>Una sola familia de íconos; nada de emojis.</li></ul>
+        </div>
+        <p class="siguiente"><a href="#c10">Capítulo 10: Audita con ojo de diseño <span data-icono="arrow-right"></span></a></p>
+      </div>
+    </section>
+
+    <!-- =============================== CAPÍTULO 10 =============================== -->
+    <section class="capitulo" id="c10" data-cap="10 · Audita con ojo de diseño">
+      <header class="apertura">
+        <span class="apertura__num" aria-hidden="true">10</span>
+        <p class="apertura__rotulo">Capítulo 10</p>
+        <h2>"Se ve feo" <em>no es</em> un hallazgo</h2>
+        <ul class="apertura__aprendes" aria-label="Aprenderás">
+          <li>Auditar una pantalla</li><li>Las tres partes de un hallazgo</li><li>La checklist completa</li>
+        </ul>
+      </header>
+      <div class="pagina">
+        <p class="entrada">Ya tienes las reglas. Ahora toca usarlas para mirar una pantalla con ojo de diseño. A eso se le llama <strong>auditar</strong>: revisar una pantalla con reglas conocidas y encontrar lo que falla. Casi siempre lo hace alguien que no la diseñó, porque en lo ajeno se ven mejor los errores.</p>
+
+        <h3>Las tres partes de un hallazgo</h3>
+        <p>Un hallazgo no es una opinión. Si le falta una de estas tres partes, no sirve para arreglar nada:</p>
+        <ul class="tarjetas">
+          <li class="tarjeta"><span class="tarjeta__n">1</span><h4>La regla</h4><p>Con su nombre: "Color · contraste 4.5 : 1".</p></li>
+          <li class="tarjeta"><span class="tarjeta__n">2</span><h4>Dónde</h4><p>Algo que se pueda señalar: "el texto gris del botón Registrarme".</p></li>
+          <li class="tarjeta"><span class="tarjeta__n">3</span><h4>Cómo arreglarlo</h4><p>Algo que se pueda hacer: "texto blanco y un verde más oscuro, #0E7A4E".</p></li>
+        </ul>
+        <div class="versus">
+          <div class="versus__no"><span class="versus__etq"><span data-icono="x"></span>Así no</span><p>"No nos gusta el menú."</p></div>
+          <div class="versus__si"><span class="versus__etq"><span data-icono="check"></span>Así sí</span><p>"Uso · ley de Hick. El menú tiene 9 opciones. Dejar 4 y el resto en 'Más'."</p></div>
+        </div>
+
+        <h3>La checklist: audita tu propia pantalla</h3>
+        <p>Abre una pantalla de tu proyecto y revisa regla por regla. Marca las que <strong>cumple</strong>. Las que queden sin marcar son tus hallazgos.</p>
+        <div class="prueba ancho">
+          <div class="prueba__cabeza"><span data-icono="list-checks"></span><p>Pruébalo · <span>16 reglas, todo el libro en una lista</span></p></div>
+          <div class="prueba__cuerpo">
+            <div class="chequeo" id="chequeo"></div>
+            <div class="chequeo__total" style="margin-top:24px"><span>Tu pantalla cumple</span><b id="chequeo-n">0 de 16</b></div>
+          </div>
+        </div>
+
+        <blockquote class="cita">El ojo no nace entrenado: se entrena. Cada pantalla que miras con estas reglas es una repetición.</blockquote>
+        <p class="siguiente"><a href="#chuleta">Chuleta de números <span data-icono="arrow-right"></span></a></p>
+      </div>
+    </section>
+
+    <!-- =============================== CHULETA =============================== -->
+    <section class="pagina" id="chuleta" data-cap="Chuleta de números">
+      <h2>Chuleta: todos los números</h2>
+      <p>Para tener a mano mientras diseñas o programas.</p>
+      <ul class="numeros ancho">
+        <li><b>1</b><span>Acción principal por pantalla.</span></li>
+        <li><b>5 s</b><span>Lo que tarda la primera impresión.</span></li>
+        <li><b>5</b><span>Palancas: tamaño, peso, color, posición, espacio.</span></li>
+        <li><b>8 px</b><span>Base de los espacios: 8, 16, 24, 32, 48, 64.</span></li>
+        <li><b>2</b><span>Máximo de familias tipográficas.</span></li>
+        <li><b>×1.25</b><span>Escala de letra: 16, 20, 25, 31, 39.</span></li>
+        <li><b>16 · 1.5</b><span>Texto mínimo y su interlineado.</span></li>
+        <li><b>45–75</b><span>Caracteres por línea.</span></li>
+        <li><b>12 · 180°</b><span>Tonos del círculo; el complementario está al frente.</span></li>
+        <li><b>60·30·10</b><span>Neutro, primario y acento.</span></li>
+        <li><b>4.5 : 1</b><span>Contraste mínimo para texto.</span></li>
+        <li><b>3 : 1</b><span>Para títulos grandes, bordes e íconos.</span></li>
+        <li><b>1 de 12</b><span>Hombres que ven los colores distinto.</span></li>
+        <li><b>44–48 px</b><span>Tamaño mínimo para tocar (Fitts).</span></li>
+        <li><b>5 o 6</b><span>Opciones máximas en un menú (Hick).</span></li>
+        <li><b>6</b><span>Estados de un botón.</span></li>
+        <li><b>5</b><span>Caras de una pantalla.</span></li>
+        <li><b>3</b><span>Partes de un hallazgo: regla, dónde, cómo.</span></li>
+      </ul>
+    </section>
+
+    <!-- =============================== GLOSARIO =============================== -->
+    <section class="pagina" id="glosario" data-cap="Glosario">
+      <h2>Glosario</h2>
+      <dl class="glosario">
+        <dt>Acento</dt><dd>El color escaso (el 10 %) que se usa para lo que quieres que noten o toquen.</dd>
+        <dt>Armonía de color</dt><dd>Una forma de escoger colores que combinan según su lugar en el círculo cromático.</dd>
+        <dt>Auditoría de diseño</dt><dd>Revisar una pantalla con reglas conocidas para encontrar lo que falla. Termina en hallazgos.</dd>
+        <dt>Círculo cromático</dt><dd>Los 12 tonos puestos en círculo según cómo se mezclan. En pantalla, sus primarios son rojo, verde y azul.</dd>
+        <dt>Complementarios</dt><dd>Dos colores opuestos en el círculo. Juntos dan mucho contraste.</dd>
+        <dt>Contraste</dt><dd>Qué tanto se diferencian dos colores en claridad. Se mide de 1 a 21.</dd>
+        <dt>Design token</dt><dd>Una decisión de diseño con nombre, definida una sola vez, como <code>--color-primario</code>.</dd>
+        <dt>Hallazgo</dt><dd>Un problema concreto de una pantalla, con regla, dónde y cómo arreglarlo.</dd>
+        <dt>Heurística</dt><dd>Un principio general que ayuda a evaluar si algo es fácil de usar.</dd>
+        <dt>Jerarquía visual</dt><dd>El orden en que el ojo recorre una pantalla.</dd>
+        <dt>Microcopy</dt><dd>Los textos cortos de la interfaz: botones, errores, ayudas.</dd>
+        <dt>Mobile first</dt><dd>Diseñar primero para el celular y luego ampliar.</dd>
+        <dt>Placeholder</dt><dd>El texto gris dentro de un campo vacío. No reemplaza a la etiqueta.</dd>
+        <dt>Proximidad</dt><dd>Lo que está cerca se lee como un grupo.</dd>
+        <dt>UI</dt><dd>Interfaz de usuario: cómo se ve y con qué se interactúa.</dd>
+        <dt>UX</dt><dd>Experiencia de usuario: cómo se usa y cómo se siente.</dd>
+        <dt>WCAG</dt><dd>Las pautas internacionales de accesibilidad web. El nivel AA es el mínimo que se pide.</dd>
+      </dl>
+    </section>
+
+    <!-- =============================== CÓMO ESTÁ HECHO =============================== -->
+    <section class="pagina" id="hecho" data-cap="Cómo está hecho este libro">
+      <h2>Cómo está hecho este libro</h2>
+      <p>Este libro sigue todas las reglas que enseña. Puedes comprobarlo:</p>
+      <div class="hecho ancho">
+        <div><h4>Tipografía</h4><p><span style="font-family:var(--fuente-titulos);font-weight:700;font-size:22px">Fraunces</span> para títulos y Source Sans 3 para el texto. Dos familias. Texto de 18 px, interlineado 1.6 y líneas de menos de 75 caracteres.</p></div>
+        <div><h4>Color</h4><p>60 % blanco y grises, 30 % violeta, 10 % lima. Violeta y lima son complementarios.</p><div class="muestras"><span style="background:#FFFFFF;flex:6"></span><span style="background:#5B3DF5;flex:3"></span><span style="background:#C6F24E;flex:1"></span></div></div>
+        <div><h4>Espacio</h4><p>Todos los márgenes salen de la escala de 8: 8, 16, 24, 32, 48, 64, 96.</p></div>
+        <div><h4>Contraste</h4><p>Todo el texto pasa 4.5 : 1. El lima solo va como fondo, con tinta encima.</p></div>
+        <div><h4>Íconos</h4><p>Una sola familia: Lucide. Ningún emoji.</p></div>
+        <div><h4>Código</h4><p>HTML, CSS y JavaScript sin librerías, con los mismos tokens del taller.</p></div>
+      </div>
+      <h3>Para seguir aprendiendo</h3>
+      <ul>
+        <li><a href="https://openaccess.uoc.edu/handle/10609/77225" target="_blank" rel="noopener">"Diseño gráfico", de la Universitat Oberta de Catalunya</a> <span data-icono="external-link"></span>: material abierto y gratis, en español. Composición, tipografía y color desde cero.</li>
+        <li><a href="https://lawsofux.com" target="_blank" rel="noopener">Laws of UX</a> <span data-icono="external-link"></span>: las leyes de UX, una por tarjeta (en inglés; se entiende bien con el traductor de Chrome).</li>
+        <li><em>Diseño gráfico. Principios de diseño y tipografía</em>, de Robin Williams (Anaya Multimedia): el libro de los cuatro principios. Búscalo en la biblioteca del SENA o en una biblioteca pública.</li>
+      </ul>
+      <p>Las fotos de la naturaleza son de Unsplash. Las fuentes son libres, con licencia OFL.</p>
+    </section>
+
+    <footer class="pie">
+      <p><strong>Que se vea tan bien como funciona.</strong></p>
+      <p>Entrena el ojo · Taller de diseño para desarrolladores · ADSO · SENA Fusagasugá · Diciembre de 2026</p>
+      <p><a href="../index.html">Volver a la página del taller</a></p>
+    </footer>
+  </main>
+
+  <script src="../assets/iconos/iconos.js"></script>
+  <script src="../assets/js/utilidades.js"></script>
+  <script src="../assets/js/rueda.js"></script>
+  <script src="libro.js"></script>
+</body>
+</html>
